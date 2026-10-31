@@ -1,0 +1,38 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local validation output (isolated saves, logs and diagnostic captures)
+.validation/
+
+# Disposable editor/OS files
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Local Python cache and credentials
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.godot/export_credentials.cfg
+
+# Private credentials and signing material (never publish)
+.aws/
+.ssh/
+.npmrc
+.pypirc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*credentials*.json
+*credentials*.cfg
+*secrets*.json
+*secrets*.toml

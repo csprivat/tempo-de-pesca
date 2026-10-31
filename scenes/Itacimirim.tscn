@@ -1,0 +1,394 @@
+[gd_scene load_steps=34 format=3]
+
+[ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
+[ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="2_controller"]
+[ext_resource type="PackedScene" path="res://scenes/ArthurAct2Visual.tscn" id="3_visual"]
+[ext_resource type="Script" path="res://scripts/ArthurFishingFoundation.gd" id="4_fishing"]
+[ext_resource type="Script" path="res://scripts/TrajectoryPreview.gd" id="5_preview"]
+[ext_resource type="Script" path="res://scripts/ItacimirimCameraController.gd" id="6_camera"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_far_sky_ocean_v1.png" id="7_far"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_mid_coast_v1.png" id="8_mid"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_near_foam_v2.png" id="9_foam"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_near_playable_ground_v1.png" id="10_ground"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_foreground_atmospheric_v1.png" id="11_foreground"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/effects/foam_motion/itacimirim_foam_left_sheet_8x1_v1.png" id="12_foam_left"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/effects/foam_motion/itacimirim_foam_right_sheet_8x1_v1.png" id="13_foam_right"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/parallax/itacimirim_underwater_far_water_v1.png" id="14_under_far"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/parallax/itacimirim_underwater_mid_seabed_v1.png" id="15_under_mid"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/seagrass_rock_sheet_v1.png" id="15_seagrass"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/sea_lettuce_rock_sheet_v1.png" id="15_sea_lettuce"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/brown_seaweed_rock_sheet_v1.png" id="15_brown_seaweed"]
+[ext_resource type="Script" path="res://scripts/SeabedVegetation.gd" id="15_vegetation_script"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/parallax/itacimirim_underwater_foreground_v1.png" id="16_under_foreground"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/effects/ambient/itacimirim_underwater_moonlight_overlay_v1.png" id="17_moonlight"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/underwater/effects/ambient/itacimirim_underwater_particles_atlas_4x3_v1.png" id="18_particles"]
+[ext_resource type="Script" path="res://scripts/ArthurAct2EquipmentRig.gd" id="19_equipment"]
+[ext_resource type="Script" path="res://scripts/ItacimirimCarapicuEncounter.gd" id="20_carapicu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FishingFightHUD.tscn" id="21_fight_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SharedRuntimeUI.tscn" id="22_runtime_ui"]
+[ext_resource type="SpriteFrames" path="res://assets/acts/act_2/characters/fabio/resources/fabio_sprite_frames.tres" id="25_fabio_idle"]
+
+[ext_resource type="Script" path="res://scripts/FabioVisual.gd" id="fabio_visual"]
+[ext_resource type="Shader" path="res://shaders/ocean_horizon_layer.gdshader" id="ocean_mask"]
+[ext_resource type="Shader" path="res://shaders/coastal_surface_clip.gdshader" id="surface_clip"]
+
+[sub_resource type="ShaderMaterial" id="SkyLayerMaterial"]
+shader = ExtResource("surface_clip")
+
+[sub_resource type="ShaderMaterial" id="OceanLayerMaterial"]
+shader = ExtResource("ocean_mask")
+
+[sub_resource type="RectangleShape2D" id="PlayerShape"]
+size = Vector2(40, 64)
+
+
+
+
+
+
+[node name="Itacimirim" type="Node2D"]
+script = ExtResource("1_environment")
+
+[node name="Underwater" type="Node2D" parent="."]
+visible = false
+z_index = -2
+
+[node name="FarWater" type="Sprite2D" parent="Underwater"]
+position = Vector2(1920, 1400)
+texture = ExtResource("14_under_far")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1080)
+
+[node name="Moonlight" type="Sprite2D" parent="Underwater"]
+position = Vector2(1920, 1400)
+texture = ExtResource("17_moonlight")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1080)
+
+[node name="MidSeabed" type="Sprite2D" parent="Underwater"]
+position = Vector2(1920, 1080)
+texture = ExtResource("15_under_mid")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1080)
+
+[node name="SeabedVegetation" type="Node2D" parent="Underwater"]
+script = ExtResource("15_vegetation_script")
+
+[node name="SeaLettuceLeft" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+modulate = Color(0.6, 0.75, 0.7, 0.9)
+position = Vector2(1060, 1465)
+scale = Vector2(0.3625, 0.3625)
+texture = ExtResource("15_sea_lettuce")
+hframes = 5
+vframes = 5
+
+[node name="SeagrassLeft" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+position = Vector2(1300, 1470)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("15_seagrass")
+hframes = 5
+vframes = 5
+
+[node name="BrownSeaweedLeft" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+modulate = Color(0.7, 0.76, 0.8, 0.9)
+position = Vector2(1630, 1475)
+scale = Vector2(0.345, 0.345)
+texture = ExtResource("15_brown_seaweed")
+hframes = 5
+vframes = 5
+
+[node name="SeagrassCenter" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+position = Vector2(1950, 1475)
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("15_seagrass")
+hframes = 5
+vframes = 5
+
+[node name="SeaLettuceRight" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+modulate = Color(0.6, 0.75, 0.7, 0.9)
+position = Vector2(2250, 1470)
+scale = Vector2(-0.435, 0.435)
+texture = ExtResource("15_sea_lettuce")
+hframes = 5
+vframes = 5
+
+[node name="SeagrassRight" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+position = Vector2(2550, 1470)
+scale = Vector2(-0.4675, 0.4675)
+texture = ExtResource("15_seagrass")
+hframes = 5
+vframes = 5
+
+[node name="BrownSeaweedRight" type="Sprite2D" parent="Underwater/SeabedVegetation"]
+modulate = Color(0.7, 0.76, 0.8, 0.9)
+position = Vector2(2810, 1460)
+scale = Vector2(-0.39, 0.39)
+texture = ExtResource("15_brown_seaweed")
+hframes = 5
+vframes = 5
+
+[node name="FutureGameplayPlane" type="Node2D" parent="Underwater"]
+position = Vector2(0, 860)
+
+[node name="FishableWaterDomain" type="Polygon2D" parent="Underwater"]
+visible = false
+polygon = PackedVector2Array(1000, 1080, 1200, 1084, 1400, 1098, 1600, 1114, 1800, 1124, 2000, 1126, 2200, 1124, 2400, 1116, 2600, 1098, 2840, 1080, 2840, 1360, 1000, 1360)
+
+[node name="CarapicuEncounter" type="Node2D" parent="Underwater"]
+population_horizontal_bounds = Vector2(40, 3800)
+expand_population_domain = true
+z_index = 1
+script = ExtResource("20_carapicu")
+fishing_path = NodePath("../../Arthur/FishingAdapter")
+hook_prompt_path = NodePath("../../UI/HookPrompt")
+fight_hud_path = NodePath("../../UI/FishingFightHUD")
+catch_label_path = NodePath("../../UI/CatchLabel")
+
+[node name="UnderwaterForeground" type="Sprite2D" parent="Underwater"]
+position = Vector2(1920, 1080)
+texture = ExtResource("16_under_foreground")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1080)
+
+[node name="Particles" type="Node2D" parent="Underwater"]
+
+[node name="GroupA" type="Sprite2D" parent="Underwater/Particles"]
+position = Vector2(1120, 1000)
+texture = ExtResource("18_particles")
+hframes = 4
+vframes = 3
+frame = 0
+
+[node name="GroupB" type="Sprite2D" parent="Underwater/Particles"]
+position = Vector2(2240, 1120)
+texture = ExtResource("18_particles")
+hframes = 4
+vframes = 3
+frame = 5
+
+[node name="GroupC" type="Sprite2D" parent="Underwater/Particles"]
+position = Vector2(3040, 980)
+texture = ExtResource("18_particles")
+hframes = 4
+vframes = 3
+frame = 10
+
+[node name="Surface" type="Node2D" parent="."]
+z_index = -1
+
+[node name="FarSkyOcean" type="Sprite2D" parent="Surface"]
+position = Vector2(1920, 540)
+material = SubResource("SkyLayerMaterial")
+texture = ExtResource("7_far")
+
+[node name="FarOcean" type="Sprite2D" parent="Surface"]
+position = Vector2(1920, 540)
+material = SubResource("OceanLayerMaterial")
+texture = ExtResource("7_far")
+
+[node name="MidCoast" type="Sprite2D" parent="Surface"]
+position = Vector2(1920, 540)
+texture = ExtResource("8_mid")
+
+[node name="StaticFoam" type="Sprite2D" parent="Surface"]
+visible = false
+position = Vector2(1920, 540)
+texture = ExtResource("9_foam")
+
+[node name="FoamAnimatedLeft" type="Sprite2D" parent="Surface"]
+position = Vector2(1000, 820)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("12_foam_left")
+hframes = 8
+
+[node name="FoamAnimatedRight" type="Sprite2D" parent="Surface"]
+position = Vector2(2840, 820)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("13_foam_right")
+hframes = 8
+frame = 3
+
+[node name="PlayableGround" type="Sprite2D" parent="."]
+z_index = 0
+position = Vector2(1920, 540)
+texture = ExtResource("10_ground")
+
+[node name="GroundFloor" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundFloor"]
+polygon = PackedVector2Array(1000, 859, 1200, 864, 1400, 879, 1600, 898, 1800, 911, 2000, 913, 2200, 912, 2400, 905, 2600, 865, 2800, 858, 2840, 858, 2840, 1080, 1000, 1080)
+
+[node name="Arthur" type="CharacterBody2D" parent="."]
+position = Vector2(1920, 953)
+script = ExtResource("2_controller")
+left_limit = 1000.0
+right_limit = 2840.0
+navigation_baseline_y = 953.0
+
+[node name="Fabio" type="Sprite2D" parent="."]
+z_index = 0
+position = Vector2(1468, 663)
+scale = Vector2(0.13, 0.13)
+centered = false
+
+[node name="Idle" type="AnimatedSprite2D" parent="Fabio"]
+position = Vector2(322.816, 1900.012)
+scale = Vector2(4.5188, 4.5188)
+texture_filter = 4
+script = ExtResource("fabio_visual")
+sprite_frames = ExtResource("25_fabio_idle")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-256, -500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arthur"]
+position = Vector2(0, -32)
+shape = SubResource("PlayerShape")
+
+[node name="GroundContact" type="Marker2D" parent="Arthur"]
+
+[node name="VisualFacingPivot" type="Marker2D" parent="Arthur"]
+position = Vector2(0, 24)
+
+[node name="RodAttachment" type="Marker2D" parent="Arthur"]
+position = Vector2(0, 24)
+
+[node name="CastOrigin" type="Marker2D" parent="Arthur"]
+position = Vector2(0, 24)
+
+[node name="CameraAnchor" type="Marker2D" parent="Arthur"]
+position = Vector2(0, -374)
+
+[node name="ArthurVisual" parent="Arthur" instance=ExtResource("3_visual")]
+position = Vector2(0, -98.4)
+debug_test_cycle = false
+
+[node name="FishingAdapter" type="Node" parent="Arthur"]
+script = ExtResource("4_fishing")
+water_surface_y = 860.0
+world_min_x = 1000.0
+world_max_x = 2840.0
+enable_phase5b_equipment = true
+animate_hook_on_success = true
+animate_empty_retrieval = true
+retrieval_tutorial_label_path = NodePath("../../UI/InstructionLabel")
+encounter_controller_path = NodePath("../../Underwater/CarapicuEncounter")
+lure_water_domain_path = NodePath("../../Underwater/FishableWaterDomain")
+
+[node name="AimPreview" type="Node2D" parent="Arthur/FishingAdapter"]
+script = ExtResource("5_preview")
+
+[node name="LureAnchor" type="Marker2D" parent="Arthur/FishingAdapter"]
+
+[node name="FishingLine" type="Line2D" parent="Arthur/FishingAdapter"]
+width = 1.25
+default_color = Color(0.94, 0.94, 0.94, 0.8)
+antialiased = true
+end_cap_mode = 2
+
+[node name="EquipmentRig" type="Node2D" parent="Arthur/FishingAdapter"]
+script = ExtResource("19_equipment")
+rod_grip_path = NodePath("../../RodAttachment/RodGrip")
+use_custom_grip_positions = true
+custom_aim_grip_right = Vector2(47.250000, -54.000000)
+custom_cast_grip_right = Vector2(69.300000, -47.700000)
+custom_wait_grip_right = Vector2(36.225000, -8.325000)
+custom_fight_grip_right = Vector2(45.675000, -24.075000)
+custom_hook_grip_right = Vector2(28.350000, 23.175000)
+aim_grips_by_frame = PackedVector2Array(47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -54.000000, 47.250000, -52.425000, 47.250000, -52.425000, 47.250000, -52.425000, 47.250000, -52.425000, 47.250000, -52.425000, 47.250000, -52.425000, 47.250000, -52.425000, 47.250000, -52.425000, 45.675000, -54.000000, 45.675000, -54.000000, 45.675000, -54.000000, 45.675000, -54.000000, 45.675000, -54.000000, 45.675000, -54.000000, 45.675000, -54.000000, 45.675000, -54.000000)
+cast_grips_by_frame = PackedVector2Array(69.300000, -47.700000, 69.300000, -47.700000, 66.150000, -46.125000, 55.125000, -41.400000, 40.950000, -33.525000, 23.625000, -27.225000, 0.000000, -30.375000, -23.625000, -39.825000, -50.400000, -61.875000, -47.250000, -74.475000, -36.225000, -82.350000, -18.900000, -87.075000, 81.900000, -94.950000, 102.375000, -50.850000, 102.375000, -41.400000, 99.225000, -36.675000, 96.075000, -33.525000, 92.925000, -31.950000, 89.775000, -30.375000, 86.625000, -28.800000, 83.475000, -27.225000, 81.900000, -27.225000, 80.325000, -27.225000, 77.175000, -27.225000, 77.175000, -27.225000)
+wait_grips_by_frame = PackedVector2Array(36.225000, -8.325000, 36.225000, -8.325000, 36.225000, -8.325000, 36.225000, -8.325000, 36.225000, -8.325000, 37.800000, -6.750000, 40.950000, -6.750000, 42.525000, -5.175000, 42.525000, -5.175000, 42.525000, -5.175000, 37.800000, -3.600000, 36.225000, -3.600000, 36.225000, -3.600000, 36.225000, -3.600000, 37.800000, -3.600000, 42.525000, -3.600000, 44.100000, -5.175000, 44.100000, -5.175000, 42.525000, -5.175000, 36.225000, -6.750000, 34.650000, -6.750000, 34.650000, -6.750000, 36.225000, -6.750000, 39.375000, -6.750000, 40.950000, -8.325000)
+fight_grips_by_frame = PackedVector2Array(45.675000, -24.075000, 45.675000, -24.075000, 42.525000, -24.075000, 39.375000, -22.500000, 36.225000, -20.925000, 33.075000, -19.350000, 31.500000, -16.200000, 31.500000, -14.625000, 33.075000, -13.050000, 36.225000, -11.475000, 39.375000, -13.050000, 42.525000, -16.200000, 44.100000, -20.925000, 44.100000, -24.075000, 42.525000, -24.075000, 39.375000, -22.500000, 34.650000, -20.925000, 33.075000, -17.775000, 31.500000, -14.625000, 33.075000, -13.050000, 33.075000, -11.475000, 37.800000, -11.475000, 40.950000, -14.625000, 44.100000, -17.775000, 44.100000, -22.500000)
+hook_grips_by_frame = PackedVector2Array(28.350000, 23.175000, 28.350000, 23.175000, 28.350000, 23.175000, 28.350000, 23.175000, 28.350000, 23.175000, 34.650000, 18.450000, 34.650000, 12.150000, 63.000000, -27.225000, 45.675000, -87.075000, 39.375000, -112.275000, 18.900000, -109.125000, 18.900000, -98.100000, 33.075000, -72.900000, 37.800000, -63.450000, 37.800000, -60.300000, 37.800000, -60.300000, 37.800000, -60.300000, 36.225000, -61.875000, 36.225000, -61.875000, 36.225000, -61.875000, 36.225000, -61.875000, 36.225000, -61.875000, 36.225000, -61.875000, 36.225000, -61.875000, 36.225000, -61.875000)
+cast_angle_offsets_by_frame = PackedFloat32Array(0, 0, -0.1, -0.25, -0.45, -0.75, -1.0, -1.25, -1.6, -1.85, -2.0, -2.15, 0, 0.15, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+
+[node name="RodGrip" type="Node2D" parent="Arthur/RodAttachment"]
+
+[node name="RodSprite" type="Sprite2D" parent="Arthur/RodAttachment/RodGrip"]
+texture_filter = 4
+
+[node name="RodTip" type="Marker2D" parent="Arthur/RodAttachment/RodGrip"]
+
+[node name="TerminalRig" type="Node2D" parent="Arthur/FishingAdapter/EquipmentRig"]
+z_index = 1
+
+[node name="Leader" type="Line2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig"]
+
+[node name="Sinker" type="Sprite2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig"]
+texture_filter = 4
+
+[node name="Hook" type="Sprite2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig"]
+texture_filter = 4
+
+[node name="HookMouthAttachment" type="Marker2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig/Hook"]
+
+[node name="HookLineAttachment" type="Marker2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig/Hook"]
+
+[node name="PlugVisual" type="Node2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig"]
+
+[node name="PlugSprite" type="Sprite2D" parent="Arthur/FishingAdapter/EquipmentRig/TerminalRig/PlugVisual"]
+texture_filter = 4
+
+[node name="CameraRig" type="Node2D" parent="Arthur"]
+script = ExtResource("6_camera")
+navigation_offset = Vector2(0, -414)
+navigation_bottom_y = 1020.0
+interacted_navigation_bottom_y = 1160.0
+fishing_offset = Vector2(0, 90)
+fishing_zoom = Vector2(1, 1)
+
+[node name="Camera2D" type="Camera2D" parent="Arthur/CameraRig"]
+position = Vector2(0, -414)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+limit_left = 40
+limit_top = 0
+limit_right = 3800
+limit_bottom = 1580
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="InstructionLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 560.0
+offset_top = 85.0
+offset_right = 1360.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="HookPrompt" type="Label" parent="UI"]
+visible = false
+offset_left = 810.0
+offset_top = 150.0
+offset_right = 1110.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="FishingFightHUD" parent="UI" instance=ExtResource("21_fight_hud")]
+
+[node name="CatchLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 660.0
+offset_top = 220.0
+offset_right = 1260.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="SharedRuntimeUI" parent="." instance=ExtResource("22_runtime_ui")]
+
+[node name="ForegroundAtmosphere" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(1920, 540)
+texture = ExtResource("11_foreground")

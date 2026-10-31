@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b57ginjidt5qm"
+
+[deps]
+
+source_file="res://docs/AUDITORIA_ASSETS_2026-10-31.csv"
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

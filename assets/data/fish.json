@@ -1,0 +1,265 @@
+{
+  "species": [
+    {
+      "id": "traira",
+      "name_pt": "Traíra",
+      "name_en": "Trahira",
+      "rarity": "rare",
+      "min_weight": 0.5,
+      "max_weight": 3.0,
+      "fight_strength": 4,
+      "fight_stamina": 7,
+      "bite_speed": "slow",
+      "bite_window_ms": 500,
+      "bait_preference": [
+        "minhoca",
+        "artificial"
+      ],
+      "description_pt": "Peixe de destaque de Pituaçu, representado pelo nome popular sem atribuição taxonômica específica.",
+      "description_en": "Pituaçu story fish, represented by its common name without a specific taxonomic claim.",
+      "mouth_anchor_source_offset": [
+        197.5,
+        0.0
+      ],
+      "sprite": "res://assets/acts/act_3/fish/traira/traira_swim.tres",
+      "presentation_reference_width": 1536,
+      "presentation_scale_correction": 3.8496240601503757
+    },
+    {
+      "id": "tainha",
+      "name_pt": "Tainha",
+      "name_en": "Mullet",
+      "rarity": "common",
+      "min_weight": 0.2,
+      "max_weight": 1.0,
+      "fight_strength": 2,
+      "fight_stamina": 3,
+      "bite_speed": "fast",
+      "bite_window_ms": 600,
+      "bait_preference": [
+        "minhoca",
+        "massa"
+      ],
+      "description_pt": "Captura regular de Pituaçu, representada pelo nome popular sem atribuição taxonômica específica.",
+      "description_en": "Regular Pituaçu catch, represented by its common name without a specific taxonomic claim.",
+      "mouth_anchor_source_offset": [
+        197.5,
+        0.0
+      ],
+      "sprite": "res://assets/acts/act_3/fish/tainha/tainha_swim.tres",
+      "presentation_reference_width": 1536,
+      "presentation_scale_correction": 3.8496240601503757
+    },
+    {
+      "id": "carapicu",
+      "name_pt": "Carapicu",
+      "name_en": "Carapicu",
+      "scientific_name": "Eucinostomus melanopterus",
+      "rarity": "common",
+      "min_weight": 0.08,
+      "max_weight": 0.32,
+      "min_length_cm": 12.0,
+      "max_length_cm": 27.0,
+      "fight_strength": 1,
+      "fight_stamina": 1,
+      "bite_speed": "fast",
+      "bite_window_ms": 600,
+      "bait_preference": [
+        "minhoca"
+      ],
+      "description_pt": "Carapicu costeiro comum e introdutório de Itacimirim.",
+      "description_en": "A common introductory coastal mojarra from Itacimirim.",
+      "mouth_anchor_source_offset": [
+        182.5,
+        0.0
+      ],
+      "sprite": "res://assets/acts/act_2/fish/carapicu/carapicu_swim.tres",
+      "presentation_reference_width": 1693,
+      "presentation_scale_correction": 4.588075880758808
+    },
+    {
+      "id": "corre_costa",
+      "name_pt": "Corre-costa",
+      "name_en": "Gulf Kingfish",
+      "scientific_name": "Menticirrhus littoralis",
+      "rarity": "common",
+      "min_weight": 0.2,
+      "max_weight": 1.1,
+      "min_length_cm": 22.0,
+      "max_length_cm": 46.0,
+      "fight_strength": 2,
+      "fight_stamina": 3,
+      "bite_speed": "fast",
+      "bite_window_ms": 550,
+      "bait_preference": [
+        "minhoca"
+      ],
+      "description_pt": "Peixe costeiro de fundo e desafio intermediário de Itacimirim.",
+      "description_en": "A bottom-oriented coastal fish and intermediate Itacimirim challenge.",
+      "mouth_anchor_source_offset": [
+        169.5,
+        0.0
+      ],
+      "sprite": "res://assets/acts/act_2/fish/corre_costa/corre_costa_swim.tres",
+      "presentation_reference_width": 1693,
+      "presentation_scale_correction": 4.9358600583090375
+    },
+    {
+      "id": "pampo_galhudo",
+      "name_pt": "Pampo-galhudo",
+      "name_en": "Great Pompano",
+      "scientific_name": "Trachinotus goodei",
+      "rarity": "uncommon",
+      "min_weight": 0.18,
+      "max_weight": 0.56,
+      "min_length_cm": 25.0,
+      "max_length_cm": 50.0,
+      "fight_strength": 3,
+      "fight_stamina": 5,
+      "bite_speed": "fast",
+      "bite_window_ms": 500,
+      "bait_preference": [
+        "minhoca",
+        "artificial"
+      ],
+      "description_pt": "Pampo atlético de meia-água e desafio forte de Itacimirim.",
+      "description_en": "An athletic midwater pompano and strong Itacimirim challenge.",
+      "mouth_anchor_source_offset": [
+        136.5,
+        0.0
+      ],
+      "sprite": "res://assets/acts/act_2/fish/pampo_galhudo/pampo_galhudo_swim.tres",
+      "presentation_reference_width": 1693,
+      "presentation_scale_correction": 6.111913357400722
+    },
+    {
+      "id": "bagre_bandeira",
+      "name_pt": "Bagre-bandeira",
+      "name_en": "Coco Sea Catfish",
+      "scientific_name": "Bagre bagre",
+      "rarity": "uncommon",
+      "min_weight": 0.55,
+      "max_weight": 0.975,
+      "min_length_cm": 42.0,
+      "max_length_cm": 55.0,
+      "fight_strength": 4,
+      "fight_stamina": 7,
+      "bite_speed": "slow",
+      "bite_window_ms": 500,
+      "bait_preference": [
+        "minhoca"
+      ],
+      "description_pt": "Grande bagre demersal e desafio regular mais forte de Itacimirim.",
+      "description_en": "A large demersal catfish and Itacimirim's strongest regular challenge.",
+      "mouth_anchor_source_offset": [
+        193.5,
+        0.0
+      ],
+      "sprite": "res://assets/acts/act_2/fish/bagre_bandeira/bagre_bandeira_swim.tres",
+      "presentation_reference_width": 1693,
+      "presentation_scale_correction": 4.329923273657289
+    },
+    {
+      "id": "tilapia",
+      "name_pt": "Tilápia",
+      "name_en": "Tilapia",
+      "rarity": "common",
+      "min_weight": 0.5,
+      "max_weight": 1.5,
+      "fight_strength": 2,
+      "fight_stamina": 3,
+      "bite_speed": "fast",
+      "bite_window_ms": 600,
+      "bait_preference": [
+        "minhoca"
+      ],
+      "description_pt": "Peixe comum no Dique. Morde rápido e oferece pouca resistência.",
+      "description_en": "Common in the Dique. Bites fast, offers little resistance.",
+      "sprite": "res://assets/acts/act_1/fish/tilapia/tilapia_swim.tres",
+      "presentation_reference_width": 1369,
+      "presentation_scale_correction": 3.660427807486631,
+      "mouth_anchor_source_offset": [
+        185.0,
+        0.0
+      ]
+    },
+    {
+      "id": "carpa",
+      "name_pt": "Carpa",
+      "name_en": "Carp",
+      "rarity": "uncommon",
+      "min_weight": 1.0,
+      "max_weight": 2.5,
+      "fight_strength": 5,
+      "fight_stamina": 4,
+      "bite_speed": "slow",
+      "bite_window_ms": 550,
+      "bait_preference": [
+        "massa"
+      ],
+      "description_pt": "Peixe de fundo. Morde devagar mas com força.",
+      "description_en": "Bottom feeder. Bites slow but strong.",
+      "sprite": "res://assets/acts/act_1/fish/carpa/carpa_swim.tres",
+      "presentation_reference_width": 1369,
+      "presentation_scale_correction": 3.7302452316076296,
+      "mouth_anchor_source_offset": [
+        181.5,
+        0.0
+      ]
+    },
+    {
+      "id": "tambaqui",
+      "name_pt": "Tambaqui",
+      "name_en": "Tambaqui",
+      "rarity": "rare",
+      "min_weight": 3.0,
+      "max_weight": 8.0,
+      "fight_strength": 7,
+      "fight_stamina": 8,
+      "bite_speed": "slow",
+      "bite_window_ms": 450,
+      "bait_preference": [
+        "massa"
+      ],
+      "description_pt": "Peixe forte e resistente, atraído por massa.",
+      "description_en": "A strong and resilient fish attracted to dough bait.",
+      "sprite": "res://assets/acts/act_1/fish/tambaqui/tambaqui_swim.tres",
+      "presentation_reference_width": 1369,
+      "presentation_scale_correction": 3.660427807486631,
+      "mouth_anchor_source_offset": [
+        185.0,
+        0.0
+      ]
+    },
+    {
+      "id": "tucunare",
+      "name_pt": "Tucunaré",
+      "name_en": "Peacock Bass",
+      "rarity": "legendary",
+      "min_weight": 5.0,
+      "max_weight": 12.0,
+      "fight_strength": 10,
+      "fight_stamina": 10,
+      "bite_speed": "slow",
+      "bite_window_ms": 350,
+      "bait_preference": [
+        "artificial"
+      ],
+      "description_pt": "O lendário do Dique. Só aparece com isca artificial. Luta intensa.",
+      "description_en": "The Dique's legend. Only appears with artificial bait. Intense fight.",
+      "sprite": "res://assets/acts/act_1/fish/tucunare/tucunare_swim.tres",
+      "presentation_reference_width": 1369,
+      "presentation_scale_correction": 3.7,
+      "mouth_anchor_source_offset": [
+        183.0,
+        0.0
+      ]
+    }
+  ],
+  "rarity_multipliers": {
+    "common": 1.0,
+    "uncommon": 2.5,
+    "rare": 5.0,
+    "legendary": 15.0
+  }
+}

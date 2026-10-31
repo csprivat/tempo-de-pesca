@@ -1,0 +1,56 @@
+[
+  {
+    "file": "step_sand_01.wav",
+    "source": "Fantozzi-SandL1.flac",
+    "gain_db": -13.37,
+    "sha256": "a34b35d933c0bda8f479f988ed5a96ae0a606679ba6b39937514148d3d43b642"
+  },
+  {
+    "file": "step_sand_02.wav",
+    "source": "Fantozzi-SandR1.flac",
+    "gain_db": -13.99,
+    "sha256": "d8dc4f63dd1592967903a1772373d0f559013e889dfb3566e218593b269e7495"
+  },
+  {
+    "file": "step_sand_03.wav",
+    "source": "Fantozzi-SandL2.flac",
+    "gain_db": -13.898,
+    "sha256": "7de6fb2588adc76ef9860578a5c7d026041ff5a39e6aee7ff71294476aa39ab1"
+  },
+  {
+    "file": "step_sand_04.wav",
+    "source": "Fantozzi-SandR2.flac",
+    "gain_db": -13.99,
+    "sha256": "b04a6d3f96e1b6520fafce763b881195848b3bdda1d87265c0a2fe4089bfc9bc"
+  },
+  {
+    "file": "step_sand_05.wav",
+    "source": "Fantozzi-SandL3.flac",
+    "gain_db": -13.99,
+    "sha256": "72377ceb12e36bcd1de4efa76129e122f7664f5c4485b84167c2c2d0c90c3ec4"
+  },
+  {
+    "file": "step_sand_06.wav",
+    "source": "Fantozzi-SandR3.flac",
+    "gain_db": -13.879,
+    "sha256": "8481f883b5e5cea832c1adba2f547d6cd67b07778a938d05ce9faf19066c1567"
+  },
+  {
+    "file": "step_grass_01.wav",
+    "source": "FootstepGrass01.wav",
+    "gain_db": 6.7,
+    "sha256": "3537f3211a78a0ac1773a25077a0b722ba0028d5eaef02f6c2d380419fa3a9bb"
+  },
+  {
+    "file": "step_grass_02.wav",
+    "source": "FootstepGrass02.wav",
+    "gain_db": 6.25,
+    "sha256": "cf11377cd6b6c514c527ba9bd8f88d4019ffa58af1a9ce63a5e5cced5d0eb916"
+  },
+  {
+    "file": "step_grass_03.wav",
+    "source": "FootstepGrass03.wav",
+    "gain_db": 6.324,
+    "sha256": "7c5c97ef9725bdb040f473fa6967561a6834844e7c390020b9625efdfd1425c1"
+  }
+]

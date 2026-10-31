@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dn1tf6edb80td"
+
+[deps]
+
+source_file="res://docs/ASSETS_PRESERVADOS_MANUTENCAO_2026-10-31.csv"
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

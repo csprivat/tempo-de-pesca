@@ -1,0 +1,121 @@
+keys,pt_br,en
+game_title,Tempo de Pesca,Time to Fish
+new_game,Novo Jogo,New Game
+continue,Continuar,Continue
+options,Opções,Options
+quit,Sair do Jogo,Exit Game
+ui_quit_confirm,Deseja Sair do Jogo,Do you want to exit the game?
+ui_cancel_exit,Cancelar,Cancel
+ui_exit_save_failed,Não foi possível salvar. Tente sair novamente.,Could not save. Please try exiting again.
+pause,Pausar,Pause
+save,Salvar,Save
+resume,Continuar,Resume
+back,Voltar,Back
+inventory,Inventário,Inventory
+shop,Loja,Shop
+sell,Vender,Sell
+buy,Comprar,Buy
+bait_minhoca,Minhoca,Worm
+bait_massa,Massa,Dough Bait
+bait_artificial,Isca Artificial,Artificial Lure
+rod_bambu,Vara de Bambu,Bamboo Rod
+rod_fibra,Vara de Fibra,Fiberglass Rod
+rod_pro,Vara Profissional,Pro Rod
+hook_basic,Anzol Básico,Basic Hook
+hook_pro,Anzol Reforçado,Reinforced Hook
+money,Moedas,Coins
+weight,Peso,Weight
+rarity,Raridade,Rarity
+rarity_common,Comum,Common
+rarity_uncommon,Incomum,Uncommon
+rarity_rare,Raro,Rare
+rarity_legendary,Lendário,Legendary
+cast_power,Potência,Cast Power
+line_tension,Tensão da linha,Line Tension
+fish_stamina,Resistência do peixe,Fish Stamina
+capture_progress,Progresso da captura,Catch Progress
+press_space_to_fish,Pressione Espaço para Arremessar,Press Space to Cast
+hold_to_charge,Segure para Carregar,Hold to Charge
+release_to_cast,Solte para Arremessar,Release to Cast
+hook_now,FISGAR!,HOOK!
+line_broke,A linha arrebentou!,The line snapped!
+fish_caught,Você capturou,You caught
+skip,Pular,Skip
+no_bait,Sem isca!,No bait!
+not_enough_money,Moedas insuficientes,Not enough coins
+settings,Configurações,Settings
+volume_music,Música,Music
+volume_sfx,Efeitos,Effects
+language,Idioma,Language
+fullscreen,Tela Cheia,Fullscreen
+intro_1,Toda memória tem um começo.,Every memory has a beginning.
+intro_2,"Para Arthur, algumas das mais felizes começaram na infância, com uma vara de bambu, uma isca de farelo de farinha e a expectativa de sentir o primeiro puxão na linha.","For Arthur, some of the happiest began in childhood, with a bamboo rod, flour-bran bait and the anticipation of feeling the first tug on the line."
+intro_3,O que parecia apenas uma brincadeira se tornaria parte da sua história.,What seemed like a simple pastime would become part of his story.
+intro_4,Tempo de Pesca é um convite para acompanhar essa jornada — e descobrir as memórias que ela deixou.,Tempo de Pesca invites you to follow this journey — and discover the memories it left behind.
+shop_title,Loja,Shop
+sell_all,Vender todos,Sell all
+close,Fechar,Close
+empty_inventory,Inventário vazio,Empty inventory
+inventory_value,Valor total,Total value
+equipped,Equipada,Equipped
+equip,Equipar,Equip
+equipment,Equipamentos,Equipment
+equipment_rods,Varas,Rods
+equipment_baits,Iscas,Baits
+equipment_available,Disponível,Available
+map_locked,Bloqueado,Locked
+map_in_development,EM DESENVOLVIMENTO,IN DEVELOPMENT
+map_available,Disponível,Available
+map_completed,Concluído,Completed
+equipment_unavailable,Indisponível,Unavailable
+buy_for,Comprar — %d moedas,Buy — %d coins
+bait_unlocked,Isca desbloqueada!,Bait unlocked!
+fish_sold,Peixes vendidos,Fish sold
+act_1_complete_title,Um dia para lembrar,A Day to Remember
+act_1_complete_text,"Naquele dia, o menino descobriu que pescar era mais do que trazer peixes para casa. Era saber esperar, observar e guardar cada história do Dique.","That day, the boy discovered that fishing was about more than bringing fish home. It was about learning to wait, observe, and preserve every story of the Dique."
+keep_fishing,Continuar pescando,Keep fishing
+return_to_menu,Voltar ao menu,Return to menu
+instruction_navigate,"A/D ou ←/→: mover • Espaço/clique: preparar arremesso • L: loja","A/D or ←/→: move • Space/click: prepare cast • L: shop"
+instruction_aim,"A/D ou ←/→: mirar • Segure e solte Espaço/clique para arremessar","A/D or ←/→: aim • Hold and release Space/click to cast"
+instruction_cast,Arremessando...,Casting...
+instruction_wait,"W/clique esquerdo: recolher • S/clique direito: descer • Aguarde a mordida","W/left click: retrieve • S/right click: lower • Wait for a bite"
+instruction_hook,Espaço/clique: fisgar!,Space/click: hook!
+instruction_fight,"Segure W/clique para recolher • Solte para aliviar a tensão","Hold W/click to reel • Release to ease the tension"
+instruction_act2_plug_retrieval,"Segure [RECOLHER] para trazer o plug. Solte para pausar.","Hold [RETRIEVE] to bring the plug in. Release to pause."
+
+
+ui_tagline,Uma jornada sobre memórias,A journey through memories
+ui_alpha_version,Versão alpha,Alpha version
+ui_replace_save,Iniciar um novo jogo substituirá seu progresso atual. Deseja continuar?,Starting a new game will replace your current progress. Continue?
+ui_maps,Mapas,Maps
+ui_menu,Menu,Menu
+ui_music,Música,Music
+ui_effects,Efeitos sonoros,Sound effects
+ui_your_setup,Seu conjunto,Your setup
+ui_keep_setup,Manter este conjunto,Keep this setup
+ui_undiscovered_rod,Vara não descoberta,Undiscovered rod
+bait_camarao,Camarão,Shrimp
+bait_sardinha,Sardinha,Sardine
+ui_capture_result,Captura,Fish caught
+ui_act3_complete,ATO III concluído,ACT III complete
+ui_act3_next,Próxima fase liberada · nova localização em desenvolvimento,Next stage unlocked · new location in development
+ui_cristian_celebration,"Cristian: Boa, Arthur! Essa foi de respeito! Arthur comemora a captura da traíra troféu.","Cristian: Well done, Arthur! That was impressive! Arthur celebrates the trophy trahira."
+ui_fabio_gift,"Essa é a Maré Mansa. Cuida bem dela, Arthur.","This is Maré Mansa. Take good care of it, Arthur."
+ui_arthur_thanks,"Obrigado, Fábio! Vou cuidar muito bem dela!","Thank you, Fábio! I will take great care of it!"
+ui_fabio_present,Presente de Fábio,A gift from Fábio
+ui_dialogue_advance,Espaço / clique para continuar,Space / click to continue
+ui_loading,Carregando…,Loading…
+ui_load_failed,Não foi possível abrir esta tela. Volte e tente novamente.,This screen could not be opened. Go back and try again.
+ui_retry,Tentar novamente,Try again
+ui_intro_failed,Não foi possível salvar ou entrar na pesca. Tente novamente.,Could not save or enter the fishing scene. Please try again.
+ui_begin_fishing,Começar a pescar,Start fishing
+ui_language,Idioma,Language
+ui_preferences_failed,O idioma foi aplicado. Não foi possível salvar a preferência.,The language was applied. The preference could not be saved.
+ui_audio_preferences_failed,O volume foi aplicado. Não foi possível salvar a preferência.,The volume was applied. The preference could not be saved.
+ui_select_map,Selecionar mapa,Select map
+ui_current_map,Atual,Current
+ui_rod_level_1,Resistência 40 · Conjunto inicial,Strength 40 · Starter setup
+ui_rod_level_2,Resistência 65 · Mais margem contra peixes fortes,Strength 65 · More room against strong fish
+ui_rod_level_3,Resistência 100 · Preparada para lutas exigentes,Strength 100 · Built for demanding fights
+ui_rod_strength,Resistência da linha: %d,Line strength: %d
+ui_rod_save_failed,Não foi possível salvar a vara. Tente novamente.,Could not save the rod. Please try again.

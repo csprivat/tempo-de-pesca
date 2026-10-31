@@ -1,0 +1,203 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/SharedRuntimeUI.gd" id="1_shared"]
+
+[node name="SharedRuntimeUI" type="Node"]
+process_mode = 3
+script = ExtResource("1_shared")
+
+[node name="ActionUI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="HUD" type="Control" parent="ActionUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseButton" type="Button" parent="ActionUI/HUD"]
+process_mode = 3
+offset_left = 1740.0
+offset_top = 20.0
+offset_right = 1890.0
+offset_bottom = 65.0
+mouse_filter = 0
+
+[node name="ShopButton" type="Button" parent="ActionUI/HUD"]
+offset_left = 1570.0
+offset_top = 20.0
+offset_right = 1720.0
+offset_bottom = 65.0
+mouse_filter = 0
+
+[node name="ShopUI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ShopPanel" type="Control" parent="ShopUI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Panel" type="PanelContainer" parent="ShopUI/ShopPanel"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -375.0
+offset_right = 300.0
+offset_bottom = 375.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="ShopUI/ShopPanel/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="ShopFeedbackLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="BalanceLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="InventoryLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="InventoryList" type="RichTextLabel" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+bbcode_enabled = false
+fit_content = false
+
+[node name="InventoryValueLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="SellAllButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Separator" type="HSeparator" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="WormRow" type="HBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="WormLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox/WormRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="WormButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox/WormRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DoughRow" type="HBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="DoughLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox/DoughRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="DoughButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox/DoughRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ArtificialRow" type="HBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="ArtificialLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox/ArtificialRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="ArtificialButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox/ArtificialRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="PauseUI" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 4
+
+[node name="PauseMenu" type="Control" parent="PauseUI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Panel" type="PanelContainer" parent="PauseUI/PauseMenu"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -110.0
+offset_right = 230.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="PauseUI/PauseMenu/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="PauseUI/PauseMenu/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.65882355, 0.2627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(320, 42)
+layout_mode = 2
+
+[node name="MapsButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(320, 42)
+layout_mode = 2
+
+[node name="EquipmentButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(320, 42)
+layout_mode = 2

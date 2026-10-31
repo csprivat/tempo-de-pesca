@@ -1,0 +1,58 @@
+{
+  "species": [
+    {
+      "id": "carapicu",
+      "population_size": 3,
+      "length_range_cm": [12.0, 27.0],
+      "visual_length_range": [75.0, 110.0],
+      "swim_speed_range": [28.0, 45.0],
+      "home_x_offsets": [-230.0, 0.0, 230.0],
+      "home_y_offsets": [-24.0, 22.0, -5.0],
+      "roam_radius": [3840.0, 18.0],
+      "water_band": "ambient",
+      "detection_range": 560.0
+    },
+    {
+      "id": "corre_costa",
+      "population_size": 2,
+      "length_range_cm": [22.0, 46.0],
+      "visual_length_range": [115.0, 165.0],
+      "swim_speed_range": [32.0, 48.0],
+      "home_x_offsets": [-600.0, 600.0],
+      "home_y_offsets": [-5.0, 5.0],
+      "roam_radius": [3840.0, 6.0],
+      "water_band": "lower",
+      "detection_range": 560.0
+    },
+    {
+      "id": "pampo_galhudo",
+      "fight_overrides": {"fight_strength": 5, "fight_stamina": 6},
+      "population_size": 1,
+      "length_range_cm": [25.0, 50.0],
+      "visual_length_range": [145.0, 205.0],
+      "swim_speed_range": [48.0, 66.0],
+      "home_x_offsets": [430.0],
+      "home_y_offsets": [0.0],
+      "roam_radius": [3840.0, 4.0],
+      "water_band": "middle",
+      "detection_range": 560.0
+    },
+    {
+      "id": "bagre_bandeira",
+      "depth_band": [0.88, 0.97],
+      "fight_overrides": {"fight_strength": 6, "fight_stamina": 8},
+      "trophy_fight_overrides": {"fight_strength": 12, "fight_stamina": 12},
+      "population_size": 1,
+      "length_range_cm": [42.0, 55.0],
+      "visual_length_range": [125.0, 145.0],
+      "swim_speed_range": [28.0, 40.0],
+      "home_x_offsets": [-410.0],
+      "home_y_offsets": [0.0],
+      "roam_radius": [3840.0, 3.0],
+      "water_band": "deep",
+      "alpha_vertical_extents_source": [383.5, 390.5],
+      "foreground_margin": 4.0,
+      "detection_range": 560.0
+    }
+  ]
+}

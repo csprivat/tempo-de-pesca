@@ -1,0 +1,212 @@
+[gd_resource type="SpriteFrames" load_steps=53 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/acts/act_1/fish/tilapia/tilapia_swim_sheet.png" id="swim"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_1/fish/tilapia/tilapia_fight_sheet.png" id="fight"]
+
+[sub_resource type="AtlasTexture" id="swim_0"]
+atlas = ExtResource("swim")
+region = Rect2(68, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_1"]
+atlas = ExtResource("swim")
+region = Rect2(580, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_2"]
+atlas = ExtResource("swim")
+region = Rect2(1092, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_3"]
+atlas = ExtResource("swim")
+region = Rect2(1604, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_4"]
+atlas = ExtResource("swim")
+region = Rect2(2116, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_5"]
+atlas = ExtResource("swim")
+region = Rect2(68, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_6"]
+atlas = ExtResource("swim")
+region = Rect2(580, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_7"]
+atlas = ExtResource("swim")
+region = Rect2(1092, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_8"]
+atlas = ExtResource("swim")
+region = Rect2(1604, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_9"]
+atlas = ExtResource("swim")
+region = Rect2(2116, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_10"]
+atlas = ExtResource("swim")
+region = Rect2(68, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_11"]
+atlas = ExtResource("swim")
+region = Rect2(580, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_12"]
+atlas = ExtResource("swim")
+region = Rect2(1092, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_13"]
+atlas = ExtResource("swim")
+region = Rect2(1604, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_14"]
+atlas = ExtResource("swim")
+region = Rect2(2116, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_15"]
+atlas = ExtResource("swim")
+region = Rect2(68, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_16"]
+atlas = ExtResource("swim")
+region = Rect2(580, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_17"]
+atlas = ExtResource("swim")
+region = Rect2(1092, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_18"]
+atlas = ExtResource("swim")
+region = Rect2(1604, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_19"]
+atlas = ExtResource("swim")
+region = Rect2(2116, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_20"]
+atlas = ExtResource("swim")
+region = Rect2(68, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_21"]
+atlas = ExtResource("swim")
+region = Rect2(580, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_22"]
+atlas = ExtResource("swim")
+region = Rect2(1092, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_23"]
+atlas = ExtResource("swim")
+region = Rect2(1604, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="swim_24"]
+atlas = ExtResource("swim")
+region = Rect2(2116, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_0"]
+atlas = ExtResource("fight")
+region = Rect2(68, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_1"]
+atlas = ExtResource("fight")
+region = Rect2(580, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_2"]
+atlas = ExtResource("fight")
+region = Rect2(1092, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_3"]
+atlas = ExtResource("fight")
+region = Rect2(1604, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_4"]
+atlas = ExtResource("fight")
+region = Rect2(2116, 153, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_5"]
+atlas = ExtResource("fight")
+region = Rect2(68, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_6"]
+atlas = ExtResource("fight")
+region = Rect2(580, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_7"]
+atlas = ExtResource("fight")
+region = Rect2(1092, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_8"]
+atlas = ExtResource("fight")
+region = Rect2(1604, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_9"]
+atlas = ExtResource("fight")
+region = Rect2(2116, 665, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_10"]
+atlas = ExtResource("fight")
+region = Rect2(68, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_11"]
+atlas = ExtResource("fight")
+region = Rect2(580, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_12"]
+atlas = ExtResource("fight")
+region = Rect2(1092, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_13"]
+atlas = ExtResource("fight")
+region = Rect2(1604, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_14"]
+atlas = ExtResource("fight")
+region = Rect2(2116, 1177, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_15"]
+atlas = ExtResource("fight")
+region = Rect2(68, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_16"]
+atlas = ExtResource("fight")
+region = Rect2(580, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_17"]
+atlas = ExtResource("fight")
+region = Rect2(1092, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_18"]
+atlas = ExtResource("fight")
+region = Rect2(1604, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_19"]
+atlas = ExtResource("fight")
+region = Rect2(2116, 1689, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_20"]
+atlas = ExtResource("fight")
+region = Rect2(68, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_21"]
+atlas = ExtResource("fight")
+region = Rect2(580, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_22"]
+atlas = ExtResource("fight")
+region = Rect2(1092, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_23"]
+atlas = ExtResource("fight")
+region = Rect2(1604, 2201, 374, 204)
+
+[sub_resource type="AtlasTexture" id="fight_24"]
+atlas = ExtResource("fight")
+region = Rect2(2116, 2201, 374, 204)
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("swim_0")}, {"duration": 1.0, "texture": SubResource("swim_1")}, {"duration": 1.0, "texture": SubResource("swim_2")}, {"duration": 1.0, "texture": SubResource("swim_3")}, {"duration": 1.0, "texture": SubResource("swim_4")}, {"duration": 1.0, "texture": SubResource("swim_5")}, {"duration": 1.0, "texture": SubResource("swim_6")}, {"duration": 1.0, "texture": SubResource("swim_7")}, {"duration": 1.0, "texture": SubResource("swim_8")}, {"duration": 1.0, "texture": SubResource("swim_9")}, {"duration": 1.0, "texture": SubResource("swim_10")}, {"duration": 1.0, "texture": SubResource("swim_11")}, {"duration": 1.0, "texture": SubResource("swim_12")}, {"duration": 1.0, "texture": SubResource("swim_13")}, {"duration": 1.0, "texture": SubResource("swim_14")}, {"duration": 1.0, "texture": SubResource("swim_15")}, {"duration": 1.0, "texture": SubResource("swim_16")}, {"duration": 1.0, "texture": SubResource("swim_17")}, {"duration": 1.0, "texture": SubResource("swim_18")}, {"duration": 1.0, "texture": SubResource("swim_19")}, {"duration": 1.0, "texture": SubResource("swim_20")}, {"duration": 1.0, "texture": SubResource("swim_21")}, {"duration": 1.0, "texture": SubResource("swim_22")}, {"duration": 1.0, "texture": SubResource("swim_23")}, {"duration": 1.0, "texture": SubResource("swim_24")}], "loop": true, "name": &"swim", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("fight_0")}, {"duration": 1.0, "texture": SubResource("fight_1")}, {"duration": 1.0, "texture": SubResource("fight_2")}, {"duration": 1.0, "texture": SubResource("fight_3")}, {"duration": 1.0, "texture": SubResource("fight_4")}, {"duration": 1.0, "texture": SubResource("fight_5")}, {"duration": 1.0, "texture": SubResource("fight_6")}, {"duration": 1.0, "texture": SubResource("fight_7")}, {"duration": 1.0, "texture": SubResource("fight_8")}, {"duration": 1.0, "texture": SubResource("fight_9")}, {"duration": 1.0, "texture": SubResource("fight_10")}, {"duration": 1.0, "texture": SubResource("fight_11")}, {"duration": 1.0, "texture": SubResource("fight_12")}, {"duration": 1.0, "texture": SubResource("fight_13")}, {"duration": 1.0, "texture": SubResource("fight_14")}, {"duration": 1.0, "texture": SubResource("fight_15")}, {"duration": 1.0, "texture": SubResource("fight_16")}, {"duration": 1.0, "texture": SubResource("fight_17")}, {"duration": 1.0, "texture": SubResource("fight_18")}, {"duration": 1.0, "texture": SubResource("fight_19")}, {"duration": 1.0, "texture": SubResource("fight_20")}, {"duration": 1.0, "texture": SubResource("fight_21")}, {"duration": 1.0, "texture": SubResource("fight_22")}, {"duration": 1.0, "texture": SubResource("fight_23")}, {"duration": 1.0, "texture": SubResource("fight_24")}], "loop": true, "name": &"fight", "speed": 12.0},
+]
+metadata/swim_mouth_offsets = [Vector2(181.0, 15.5), Vector2(181.0, 15.5), Vector2(179.0, 16.0), Vector2(179.0, 16.0), Vector2(180.0, 15.5), Vector2(181.0, 15.0), Vector2(181.0, 14.428571428571445), Vector2(180.0, 13.333333333333314), Vector2(180.0, 13.75), Vector2(180.0, 15.5), Vector2(179.0, 16.0), Vector2(179.0, 16.0), Vector2(181.0, 15.5), Vector2(181.0, 13.5), Vector2(181.0, 15.0), Vector2(180.0, 12.899999999999977), Vector2(180.0, 16.0), Vector2(180.0, 16.5), Vector2(179.0, 16.0), Vector2(180.0, 16.0), Vector2(181.0, 13.899999999999977), Vector2(181.0, 13.333333333333314), Vector2(181.0, 14.5), Vector2(180.0, 15.5), Vector2(180.0, 16.0)]
+metadata/fight_mouth_offsets = [Vector2(179.0, 16.0), Vector2(179.0, 16.5), Vector2(180.0, 11.0), Vector2(180.0, 16.5), Vector2(180.0, 19.0), Vector2(185.0, 2.0), Vector2(178.0, 9.454545454545439), Vector2(180.0, 9.5), Vector2(181.0, -5.0), Vector2(147.0, -7.900000000000006), Vector2(183.0, -3.5), Vector2(180.0, 2.0), Vector2(151.0, -2.125), Vector2(182.0, 1.5), Vector2(182.0, 11.0), Vector2(172.0, 6.5), Vector2(182.0, 12.5), Vector2(181.0, 20.0), Vector2(183.0, 19.5), Vector2(181.0, 14.714285714285722), Vector2(181.0, -3.5), Vector2(181.0, -5.0), Vector2(181.0, 0.5), Vector2(180.0, 10.0), Vector2(179.0, 15.5)]

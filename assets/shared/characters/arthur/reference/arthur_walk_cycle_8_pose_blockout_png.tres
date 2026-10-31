@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_01_contact_a.png" id="1_contact_a"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_02_down_a.png" id="2_down_a"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_03_passing_a.png" id="3_passing_a"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_04_up_a.png" id="4_up_a"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_05_contact_b.png" id="5_contact_b"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_06_down_b.png" id="6_down_b"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_07_passing_b.png" id="7_passing_b"]
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/blockout_frames/arthur_walk_blockout_08_up_b.png" id="8_up_b"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_contact_a")}, {"duration": 1.0, "texture": ExtResource("2_down_a")}, {"duration": 1.0, "texture": ExtResource("3_passing_a")}, {"duration": 1.0, "texture": ExtResource("4_up_a")}, {"duration": 1.0, "texture": ExtResource("5_contact_b")}, {"duration": 1.0, "texture": ExtResource("6_down_b")}, {"duration": 1.0, "texture": ExtResource("7_passing_b")}, {"duration": 1.0, "texture": ExtResource("8_up_b")}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]

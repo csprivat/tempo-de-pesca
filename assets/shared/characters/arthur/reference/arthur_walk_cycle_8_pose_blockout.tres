@@ -1,0 +1,43 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/shared/characters/arthur/reference/arthur_walk_cycle_8_pose_blockout.svg" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="Atlas_01"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_02"]
+atlas = ExtResource("1_sheet")
+region = Rect2(200, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_03"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_04"]
+atlas = ExtResource("1_sheet")
+region = Rect2(600, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_05"]
+atlas = ExtResource("1_sheet")
+region = Rect2(800, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_06"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1000, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_07"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1200, 0, 200, 600)
+
+[sub_resource type="AtlasTexture" id="Atlas_08"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1400, 0, 200, 600)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Atlas_01")}, {"duration": 1.0, "texture": SubResource("Atlas_02")}, {"duration": 1.0, "texture": SubResource("Atlas_03")}, {"duration": 1.0, "texture": SubResource("Atlas_04")}, {"duration": 1.0, "texture": SubResource("Atlas_05")}, {"duration": 1.0, "texture": SubResource("Atlas_06")}, {"duration": 1.0, "texture": SubResource("Atlas_07")}, {"duration": 1.0, "texture": SubResource("Atlas_08")}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]

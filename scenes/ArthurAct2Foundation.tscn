@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://scenes/ArthurAct2Visual.tscn" id="2_visual"]
+[ext_resource type="Script" path="res://scripts/ArthurFishingFoundation.gd" id="3_fishing"]
+[ext_resource type="Script" path="res://scripts/TrajectoryPreview.gd" id="4_preview"]
+
+[sub_resource type="RectangleShape2D" id="PlayerShape"]
+size = Vector2(40, 64)
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(1920, 32)
+
+[node name="ArthurAct2Foundation" type="Node2D"]
+
+[node name="GroundFloor" type="StaticBody2D" parent="."]
+position = Vector2(960, 816)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundFloor"]
+shape = SubResource("FloorShape")
+
+[node name="Arthur" type="CharacterBody2D" parent="."]
+position = Vector2(960, 800)
+script = ExtResource("1_controller")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arthur"]
+position = Vector2(0, -32)
+shape = SubResource("PlayerShape")
+
+[node name="GroundContact" type="Marker2D" parent="Arthur"]
+
+[node name="VisualFacingPivot" type="Marker2D" parent="Arthur"]
+
+[node name="RodAttachment" type="Marker2D" parent="Arthur"]
+
+[node name="CastOrigin" type="Marker2D" parent="Arthur"]
+
+[node name="CameraAnchor" type="Marker2D" parent="Arthur"]
+position = Vector2(0, -260)
+
+[node name="ArthurVisual" parent="Arthur" instance=ExtResource("2_visual")]
+position = Vector2(0, -122.4)
+debug_test_cycle = false
+
+[node name="FishingAdapter" type="Node" parent="Arthur"]
+script = ExtResource("3_fishing")
+
+[node name="AimPreview" type="Node2D" parent="Arthur/FishingAdapter"]
+script = ExtResource("4_preview")
+
+[node name="LureAnchor" type="Marker2D" parent="Arthur/FishingAdapter"]
+
+[node name="FishingLine" type="Line2D" parent="Arthur/FishingAdapter"]
+width = 3.0
+default_color = Color(0.94, 0.94, 0.94, 0.8)

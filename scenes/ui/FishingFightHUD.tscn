@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/FishingFightHUD.gd" id="1_hud"]
+
+[ext_resource type="Theme" path="res://assets/shared/ui/themes/tempo_de_pesca_v2.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="hud_panel"]
+bg_color = Color(0.0627451, 0.176471, 0.196078, 0.45)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.223529, 0.337255, 0.352941, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="tension"]
+bg_color = Color(0.85098, 0.713725, 0.435294, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="stamina"]
+bg_color = Color(0.623529, 0.847059, 0.756863, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="FishingFightHUD" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_hud")
+
+[node name="Background" type="Panel" parent="."]
+offset_left = 40.0
+offset_top = 28.0
+offset_right = 392.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("hud_panel")
+
+[node name="LineTensionLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 42.0
+offset_right = 368.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 22
+text = "line_tension"
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="LineTensionBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 78.0
+offset_right = 368.0
+offset_bottom = 86.0
+mouse_filter = 2
+
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("tension")
+[node name="FishStaminaLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 104.0
+offset_right = 368.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 22
+text = "fish_stamina"
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="FishStaminaBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 140.0
+offset_right = 368.0
+offset_bottom = 148.0
+mouse_filter = 2
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("stamina")

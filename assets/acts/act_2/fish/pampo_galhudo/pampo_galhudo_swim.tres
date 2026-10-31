@@ -1,0 +1,212 @@
+[gd_resource type="SpriteFrames" load_steps=53 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/fish/pampo_galhudo/pampo_galhudo_swim_sheet.png" id="swim"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/fish/pampo_galhudo/pampo_galhudo_fight_sheet.png" id="fight"]
+
+[sub_resource type="AtlasTexture" id="swim_0"]
+atlas = ExtResource("swim")
+region = Rect2(116, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_1"]
+atlas = ExtResource("swim")
+region = Rect2(628, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_2"]
+atlas = ExtResource("swim")
+region = Rect2(1140, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_3"]
+atlas = ExtResource("swim")
+region = Rect2(1652, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_4"]
+atlas = ExtResource("swim")
+region = Rect2(2164, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_5"]
+atlas = ExtResource("swim")
+region = Rect2(116, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_6"]
+atlas = ExtResource("swim")
+region = Rect2(628, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_7"]
+atlas = ExtResource("swim")
+region = Rect2(1140, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_8"]
+atlas = ExtResource("swim")
+region = Rect2(1652, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_9"]
+atlas = ExtResource("swim")
+region = Rect2(2164, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_10"]
+atlas = ExtResource("swim")
+region = Rect2(116, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_11"]
+atlas = ExtResource("swim")
+region = Rect2(628, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_12"]
+atlas = ExtResource("swim")
+region = Rect2(1140, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_13"]
+atlas = ExtResource("swim")
+region = Rect2(1652, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_14"]
+atlas = ExtResource("swim")
+region = Rect2(2164, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_15"]
+atlas = ExtResource("swim")
+region = Rect2(116, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_16"]
+atlas = ExtResource("swim")
+region = Rect2(628, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_17"]
+atlas = ExtResource("swim")
+region = Rect2(1140, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_18"]
+atlas = ExtResource("swim")
+region = Rect2(1652, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_19"]
+atlas = ExtResource("swim")
+region = Rect2(2164, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_20"]
+atlas = ExtResource("swim")
+region = Rect2(116, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_21"]
+atlas = ExtResource("swim")
+region = Rect2(628, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_22"]
+atlas = ExtResource("swim")
+region = Rect2(1140, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_23"]
+atlas = ExtResource("swim")
+region = Rect2(1652, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="swim_24"]
+atlas = ExtResource("swim")
+region = Rect2(2164, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_0"]
+atlas = ExtResource("fight")
+region = Rect2(116, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_1"]
+atlas = ExtResource("fight")
+region = Rect2(628, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_2"]
+atlas = ExtResource("fight")
+region = Rect2(1140, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_3"]
+atlas = ExtResource("fight")
+region = Rect2(1652, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_4"]
+atlas = ExtResource("fight")
+region = Rect2(2164, 177, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_5"]
+atlas = ExtResource("fight")
+region = Rect2(116, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_6"]
+atlas = ExtResource("fight")
+region = Rect2(628, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_7"]
+atlas = ExtResource("fight")
+region = Rect2(1140, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_8"]
+atlas = ExtResource("fight")
+region = Rect2(1652, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_9"]
+atlas = ExtResource("fight")
+region = Rect2(2164, 689, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_10"]
+atlas = ExtResource("fight")
+region = Rect2(116, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_11"]
+atlas = ExtResource("fight")
+region = Rect2(628, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_12"]
+atlas = ExtResource("fight")
+region = Rect2(1140, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_13"]
+atlas = ExtResource("fight")
+region = Rect2(1652, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_14"]
+atlas = ExtResource("fight")
+region = Rect2(2164, 1201, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_15"]
+atlas = ExtResource("fight")
+region = Rect2(116, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_16"]
+atlas = ExtResource("fight")
+region = Rect2(628, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_17"]
+atlas = ExtResource("fight")
+region = Rect2(1140, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_18"]
+atlas = ExtResource("fight")
+region = Rect2(1652, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_19"]
+atlas = ExtResource("fight")
+region = Rect2(2164, 1713, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_20"]
+atlas = ExtResource("fight")
+region = Rect2(116, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_21"]
+atlas = ExtResource("fight")
+region = Rect2(628, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_22"]
+atlas = ExtResource("fight")
+region = Rect2(1140, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_23"]
+atlas = ExtResource("fight")
+region = Rect2(1652, 2225, 277, 159)
+
+[sub_resource type="AtlasTexture" id="fight_24"]
+atlas = ExtResource("fight")
+region = Rect2(2164, 2225, 277, 159)
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("swim_0")}, {"duration": 1.0, "texture": SubResource("swim_1")}, {"duration": 1.0, "texture": SubResource("swim_2")}, {"duration": 1.0, "texture": SubResource("swim_3")}, {"duration": 1.0, "texture": SubResource("swim_4")}, {"duration": 1.0, "texture": SubResource("swim_5")}, {"duration": 1.0, "texture": SubResource("swim_6")}, {"duration": 1.0, "texture": SubResource("swim_7")}, {"duration": 1.0, "texture": SubResource("swim_8")}, {"duration": 1.0, "texture": SubResource("swim_9")}, {"duration": 1.0, "texture": SubResource("swim_10")}, {"duration": 1.0, "texture": SubResource("swim_11")}, {"duration": 1.0, "texture": SubResource("swim_12")}, {"duration": 1.0, "texture": SubResource("swim_13")}, {"duration": 1.0, "texture": SubResource("swim_14")}, {"duration": 1.0, "texture": SubResource("swim_15")}, {"duration": 1.0, "texture": SubResource("swim_16")}, {"duration": 1.0, "texture": SubResource("swim_17")}, {"duration": 1.0, "texture": SubResource("swim_18")}, {"duration": 1.0, "texture": SubResource("swim_19")}, {"duration": 1.0, "texture": SubResource("swim_20")}, {"duration": 1.0, "texture": SubResource("swim_21")}, {"duration": 1.0, "texture": SubResource("swim_22")}, {"duration": 1.0, "texture": SubResource("swim_23")}, {"duration": 1.0, "texture": SubResource("swim_24")}], "loop": true, "name": &"swim", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("fight_0")}, {"duration": 1.0, "texture": SubResource("fight_1")}, {"duration": 1.0, "texture": SubResource("fight_2")}, {"duration": 1.0, "texture": SubResource("fight_3")}, {"duration": 1.0, "texture": SubResource("fight_4")}, {"duration": 1.0, "texture": SubResource("fight_5")}, {"duration": 1.0, "texture": SubResource("fight_6")}, {"duration": 1.0, "texture": SubResource("fight_7")}, {"duration": 1.0, "texture": SubResource("fight_8")}, {"duration": 1.0, "texture": SubResource("fight_9")}, {"duration": 1.0, "texture": SubResource("fight_10")}, {"duration": 1.0, "texture": SubResource("fight_11")}, {"duration": 1.0, "texture": SubResource("fight_12")}, {"duration": 1.0, "texture": SubResource("fight_13")}, {"duration": 1.0, "texture": SubResource("fight_14")}, {"duration": 1.0, "texture": SubResource("fight_15")}, {"duration": 1.0, "texture": SubResource("fight_16")}, {"duration": 1.0, "texture": SubResource("fight_17")}, {"duration": 1.0, "texture": SubResource("fight_18")}, {"duration": 1.0, "texture": SubResource("fight_19")}, {"duration": 1.0, "texture": SubResource("fight_20")}, {"duration": 1.0, "texture": SubResource("fight_21")}, {"duration": 1.0, "texture": SubResource("fight_22")}, {"duration": 1.0, "texture": SubResource("fight_23")}, {"duration": 1.0, "texture": SubResource("fight_24")}], "loop": true, "name": &"fight", "speed": 12.0},
+]
+metadata/swim_mouth_offsets = [Vector2(132.5, 10.5), Vector2(132.5, 11.0), Vector2(132.5, 12.5), Vector2(133.5, 12.0), Vector2(132.5, 9.5), Vector2(131.5, 9.0), Vector2(131.5, 10.5), Vector2(132.5, 12.0), Vector2(132.5, 12.0), Vector2(132.5, 9.5), Vector2(132.5, 10.5), Vector2(132.5, 11.0), Vector2(132.5, 13.0), Vector2(133.5, 12.5), Vector2(132.5, 10.5), Vector2(131.5, 10.5), Vector2(131.5, 11.5), Vector2(132.5, 12.5), Vector2(132.5, 12.5), Vector2(132.5, 10.0), Vector2(132.5, 9.5), Vector2(132.5, 10.0), Vector2(132.5, 11.0), Vector2(132.5, 12.0), Vector2(134.5, 13.0)]
+metadata/fight_mouth_offsets = [Vector2(131.5, 7.5), Vector2(132.5, 7.0), Vector2(134.5, 6.5), Vector2(134.5, 7.0), Vector2(130.5, 9.0), Vector2(123.5, 8.5), Vector2(134.5, 6.0), Vector2(125.5, 9.0), Vector2(131.5, 6.5), Vector2(132.5, 4.5), Vector2(123.5, 9.5), Vector2(130.5, 8.0), Vector2(134.5, 5.5), Vector2(116.5, 9.0), Vector2(136.5, 5.0), Vector2(133.5, 4.5), Vector2(116.5, 9.5), Vector2(134.5, 5.0), Vector2(135.5, 6.5), Vector2(128.5, 8.5), Vector2(134.5, 5.5), Vector2(131.5, 8.0), Vector2(131.5, 8.5), Vector2(132.5, 9.5), Vector2(132.5, 8.5)]

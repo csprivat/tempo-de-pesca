@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+  <rect width="1600" height="720" fill="#17375f"/>
+  <text x="60" y="64" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">Arthur — guia obrigatório do ciclo de caminhada em 8 poses</text>
+  <text x="60" y="104" fill="#b8d7ff" font-family="sans-serif" font-size="21">A alternância é anatômica: contato A nos quadros 01–04; contato B nos quadros 05–08.</text>
+  <g stroke="#4f79a8" stroke-width="2">
+    <path d="M40 560H1560"/>
+    <path d="M40 140H1560"/>
+  </g>
+
+  <!-- Shared pose drawing conventions: leg/arm A = magenta; leg/arm B = green. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 01 CONTACT A -->
+    <g transform="translate(115 0)">
+      <circle cx="0" cy="205" r="34" fill="#f4c542" stroke="none"/><path d="M0 240L0 360" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 275L-48 390" stroke="#d94ba8" stroke-width="18"/><path d="M8 275L55 370" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 360L35 455L72 555" stroke="#d94ba8" stroke-width="25"/><path d="M8 360L-35 455L-72 555" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-55" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">01 CONTATO A</text>
+    </g>
+    <!-- 02 DOWN A -->
+    <g transform="translate(310 0)">
+      <circle cx="0" cy="218" r="34" fill="#f4c542" stroke="none"/><path d="M0 253L0 373" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 288L-35 400" stroke="#d94ba8" stroke-width="18"/><path d="M8 288L45 390" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 373L30 455L58 555" stroke="#d94ba8" stroke-width="25"/><path d="M8 373L-28 465L-45 545" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-48" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">02 DOWN A</text>
+    </g>
+    <!-- 03 PASS A -->
+    <g transform="translate(505 0)">
+      <circle cx="0" cy="205" r="34" fill="#f4c542" stroke="none"/><path d="M0 240L0 360" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 275L-18 390" stroke="#d94ba8" stroke-width="18"/><path d="M8 275L28 382" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 360L8 455L25 555" stroke="#d94ba8" stroke-width="25"/><path d="M8 360L20 430L-2 490" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-54" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">03 PASSAGEM A</text>
+    </g>
+    <!-- 04 UP A -->
+    <g transform="translate(700 0)">
+      <circle cx="0" cy="192" r="34" fill="#f4c542" stroke="none"/><path d="M0 227L0 347" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 262L20 378" stroke="#d94ba8" stroke-width="18"/><path d="M8 262L-20 380" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 347L-25 450L-55 555" stroke="#d94ba8" stroke-width="25"/><path d="M8 347L35 438L62 520" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-39" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">04 UP A</text>
+    </g>
+    <!-- 05 CONTACT B: exact anatomical inversion of 01. -->
+    <g transform="translate(895 0)">
+      <circle cx="0" cy="205" r="34" fill="#f4c542" stroke="none"/><path d="M0 240L0 360" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 275L55 370" stroke="#d94ba8" stroke-width="18"/><path d="M8 275L-48 390" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 360L-35 455L-72 555" stroke="#d94ba8" stroke-width="25"/><path d="M8 360L35 455L72 555" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-55" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">05 CONTATO B</text>
+    </g>
+    <!-- 06 DOWN B -->
+    <g transform="translate(1090 0)">
+      <circle cx="0" cy="218" r="34" fill="#f4c542" stroke="none"/><path d="M0 253L0 373" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 288L45 390" stroke="#d94ba8" stroke-width="18"/><path d="M8 288L-35 400" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 373L-28 465L-45 545" stroke="#d94ba8" stroke-width="25"/><path d="M8 373L30 455L58 555" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-48" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">06 DOWN B</text>
+    </g>
+    <!-- 07 PASS B -->
+    <g transform="translate(1285 0)">
+      <circle cx="0" cy="205" r="34" fill="#f4c542" stroke="none"/><path d="M0 240L0 360" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 275L28 382" stroke="#d94ba8" stroke-width="18"/><path d="M8 275L-18 390" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 360L20 430L-2 490" stroke="#d94ba8" stroke-width="25"/><path d="M8 360L8 455L25 555" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-54" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">07 PASSAGEM B</text>
+    </g>
+    <!-- 08 UP B -->
+    <g transform="translate(1480 0)">
+      <circle cx="0" cy="192" r="34" fill="#f4c542" stroke="none"/><path d="M0 227L0 347" stroke="#57a4e8" stroke-width="34"/>
+      <path d="M-8 262L-20 380" stroke="#d94ba8" stroke-width="18"/><path d="M8 262L20 378" stroke="#24bf6a" stroke-width="18"/>
+      <path d="M-8 347L35 438L62 520" stroke="#d94ba8" stroke-width="25"/><path d="M8 347L-25 450L-55 555" stroke="#24bf6a" stroke-width="25"/>
+      <text x="-39" y="610" fill="#ffffff" font-family="sans-serif" font-size="18">08 UP B</text>
+    </g>
+  </g>
+  <g font-family="sans-serif" font-size="20">
+    <rect x="60" y="655" width="24" height="24" rx="5" fill="#d94ba8"/><text x="96" y="675" fill="#ffffff">membros A</text>
+    <rect x="250" y="655" width="24" height="24" rx="5" fill="#24bf6a"/><text x="286" y="675" fill="#ffffff">membros B</text>
+    <text x="510" y="675" fill="#b8d7ff">01 e 05 devem inverter pernas, sobreposição das coxas, pé de apoio e balanço dos braços.</text>
+  </g>
+</svg>
