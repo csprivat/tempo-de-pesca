@@ -47,6 +47,10 @@ O Dique preserva as bases cadastradas das espécies e passa a consumir o mesmo p
 
 ## Ritmo e controle
 
+Nos ATOS II e III, ao soltar o recolhimento antes do esgotamento, o peixe recupera por segundo uma fração de sua stamina máxima: pequeno/comum 0,3%; médio ou incomum 0,5%; grande ou raro 0,7%; troféu ou lendário 0,9% a 1,1% conforme o peso relativo na espécie. Havendo mais de uma classificação, vale a maior taxa. Cada briga limita a recuperação acumulada a 25% da stamina máxima, e a stamina nunca ultrapassa o máximo inicial. Ao chegar a zero, o esgotamento é definitivo. A recuperação e o contador são exclusivos dos encontros de margem; o ATO I permanece sem recuperação. Quatro segundos contínuos sem recolher continuam permitindo fuga.
+
+Simulação conservadora de balanceamento com recuperação de 1,1%/s e limite de 25% para todos os perfis: maior traíra troféu chega ao esgotamento em 41,70 s com linha inicial, 37,40 s com linha 65 e 36,70 s com linha 100. São tempos simulados até esgotar, sem incluir aproximação final; dependem da estratégia de recolhimento e da aleatoriedade da briga.
+
 O ciclo mantém oportunidade de 1,60 s e resistência de 1,20 s. Recolher na oportunidade consome 12 pontos de stamina por segundo e aumenta a tensão por força × 2. Recolher durante resistência consome apenas 2 e aumenta a tensão por força × 3,5. Soltar reduz a tensão em 20 pontos/s; quatro segundos contínuos sem recolher permitem fuga. Capturar ainda exige esgotamento e aproximação pelo modelo compartilhado.
 
 O integrador divide o tempo exatamente nas fronteiras das fases. Um quadro que atravessa a fronteira não aplica uma taxa única à duração inteira. A integração de tensão/stamina é equivalente em 30, 60 e 120 FPS para a mesma sequência de entradas.

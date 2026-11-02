@@ -24,6 +24,7 @@ const MIN_SETTLED_CAST_DISTANCE: float = (
 )
 
 @export var water_surface_y: float = 860.0
+@export var reel_out_of_water: bool = false
 @export var world_min_x: float = 120.0
 @export var world_max_x: float = 1800.0
 @export var enable_phase5b_equipment: bool = false
@@ -67,6 +68,7 @@ var cast_settled: bool = false
 var encounter_latched: bool = false
 var retrieval_started: bool = false
 var retrieval_moving: bool = false
+var terminal_out_of_water: bool = false
 var reset_in_progress: bool = false
 var cast_origin_position: Vector2 = Vector2.ZERO
 var cast_facing_sign: float = 1.0
@@ -163,6 +165,7 @@ func _enter_phase(phase: Phase) -> void:
 	if phase != Phase.WAIT:
 		retrieval_started = false
 		retrieval_moving = false
+		terminal_out_of_water = false
 		_hide_wait_controls()
 	current_phase = phase
 	match phase:
@@ -412,6 +415,9 @@ func _process_wait_with_reel(
 	reel_held: bool,
 	depth_input: float = 0.0
 ) -> void:
+	if terminal_out_of_water:
+		_process_out_of_water_retrieval(delta, reel_held)
+		return
 	if not _can_retrieve_terminal():
 		retrieval_moving = false
 		_update_wait_retrieval_visual(false)
@@ -438,12 +444,33 @@ func _process_wait_with_reel(
 	lure_anchor.global_position = lure_position
 	_update_terminal_presentation(delta, reel_held, travel_direction)
 	_update_line(delta, &"WAIT")
-	if _process_wait_bite(delta):
-		return
 	if reel_held and surface_reached:
+		if reel_out_of_water:
+			terminal_out_of_water = true
+			if encounter_controller != null:
+				encounter_controller.release_selected_fish()
+			return
 		cancel_fishing()
 		lure_position = _get_effective_rod_tip().global_position
 		lure_anchor.global_position = lure_position
+		return
+	_process_wait_bite(delta)
+
+func _process_out_of_water_retrieval(delta: float, reel_held: bool) -> void:
+	retrieval_moving = reel_held
+	_update_wait_retrieval_visual(reel_held)
+	if reel_held:
+		var step := FishingRetrieveModel.advance_toward(
+			lure_position, _get_effective_rod_tip().global_position, delta
+		)
+		lure_position = step.position
+		if step.complete:
+			cancel_fishing()
+			return
+	lure_velocity = Vector2.ZERO
+	lure_anchor.global_position = lure_position
+	_update_terminal_presentation(delta, reel_held, -cast_facing_sign)
+	_update_line(delta, &"WAIT")
 
 func _update_wait_retrieval_visual(retrieving: bool) -> void:
 	if not animate_empty_retrieval or current_phase != Phase.WAIT:

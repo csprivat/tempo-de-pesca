@@ -11,7 +11,6 @@ const MARE_MANSA_CUTSCENE_SCENE: PackedScene = preload(
 @export var coast_parallax: float = 0.55
 @export var foreground_parallax: float = 1.0
 @export var moonlight_alpha: float = 0.22
-@export var particle_alpha: float = 0.18
 @export var environment_transition_duration: float = 0.65
 
 @onready var player: ArthurGroundController = $Arthur
@@ -26,8 +25,8 @@ const MARE_MANSA_CUTSCENE_SCENE: PackedScene = preload(
 @onready var foam_left: Sprite2D = $Surface/FoamAnimatedLeft
 @onready var foam_right: Sprite2D = $Surface/FoamAnimatedRight
 @onready var underwater: Node2D = $Underwater
+@onready var ornamental_shoals: Node2D = $OrnamentalShoals
 @onready var moonlight: Sprite2D = $Underwater/Moonlight
-@onready var particles: Node2D = $Underwater/Particles
 @onready var encounter: ItacimirimCarapicuEncounter = $Underwater/CarapicuEncounter
 @onready var fabio: Sprite2D = $Fabio
 @onready var fabio_idle: AnimatedSprite2D = $Fabio/Idle
@@ -51,8 +50,8 @@ func _ready() -> void:
 	encounter.catch_committed.connect(_on_catch_committed)
 	underwater.modulate.a = 0.0
 	underwater.hide()
+	ornamental_shoals.hide()
 	moonlight.modulate.a = moonlight_alpha
-	particles.modulate.a = particle_alpha
 	fabio.visible = true
 	fabio.texture = null
 	fabio_idle.visible = true
@@ -69,7 +68,6 @@ func _process(delta: float) -> void:
 		var phase := _elapsed * foam_fps / 8.0 + float(index) * 3.0 / 8.0
 		foam.modulate.a = static_foam.modulate.a * (0.55 - 0.25 * cos(phase * TAU))
 	_update_parallax()
-	_update_particles()
 
 func _on_catch_committed(catch_context: Dictionary) -> void:
 	if (
@@ -142,6 +140,7 @@ func _on_fishing_phase_changed(phase: int) -> void:
 	# Visibility also gates fish descendants, including on return from fishing.
 	var interacted: bool = player.get_node("CameraRig").has_started_fishing
 	underwater.visible = interacted
+	ornamental_shoals.visible = interacted
 	# The surface panorama must end at the shoreline once the fishing view is active.
 	for layer: Sprite2D in [far_sky, far_ocean]:
 		(layer.material as ShaderMaterial).set_shader_parameter("lower_clip_strength", 1.0 if interacted else 0.0)
@@ -180,20 +179,6 @@ func _update_parallax() -> void:
 		var base: Vector2 = _base_positions[foam]
 		foam.position.x = base.x + coast_offset
 	foreground.position.x = foreground_base.x + offset_x * (1.0 - foreground_parallax)
-
-func _update_particles() -> void:
-	# Atlas cells are sparse independent groups, not a rapid animation.
-	for index in particles.get_child_count():
-		var particle := particles.get_child(index) as Sprite2D
-		if particle == null:
-			continue
-		var base: Vector2 = [
-			Vector2(1120, 1000), Vector2(2240, 1120), Vector2(3040, 980)
-		][index]
-		particle.position = base + Vector2(
-			sin(_elapsed * (0.13 + index * 0.02) + index) * 10.0,
-			cos(_elapsed * (0.19 + index * 0.03) + index) * 8.0
-		)
 
 func runtime_ui_can_use_navigation_actions() -> bool:
 	return _mare_mansa_cutscene == null and fishing.current_phase == ArthurFishingFoundation.Phase.NAVIGATE

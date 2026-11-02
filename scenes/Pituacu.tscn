@@ -1,7 +1,10 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://scripts/PituacuEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/PituacuVegetation.gd" id="vegetation"]
+[ext_resource type="Script" path="res://scripts/PituacuRochas.gd" id="rochas"]
+[ext_resource type="Script" path="res://scripts/PituacuParticulas.gd" id="particulas"]
+[ext_resource type="Script" path="res://scripts/PituacuOrnamentalShoal.gd" id="cardume_ornamental"]
 [ext_resource type="Script" path="res://scripts/PituacuPedalinhos.gd" id="pedalinhos"]
 [ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="2_controller"]
 [ext_resource type="PackedScene" path="res://scenes/ArthurAct3Visual.tscn" id="3_visual"]
@@ -101,6 +104,9 @@ position = Vector2(-514.72, -0.67)
 scale = Vector2(0.2885, 0.3419)
 texture = ExtResource("pituacu_tree")
 
+[node name="SnagAnchor" type="Marker2D" parent="SurfaceArt/PlayableBankTree/PauBrasil"]
+position = Vector2(405, 20)
+
 [node name="Underwater" type="Node2D" parent="."]
 visible = false
 z_index = -5
@@ -118,6 +124,9 @@ material = SubResource("WaterEdgeMaterial")
 polygon = PackedVector2Array(0, 1020, 3840, 1020, 3840, 1600, 0, 1600)
 color = Color(0.065, 0.22, 0.23, 0.16)
 
+[node name="Particulas" type="Node2D" parent="Underwater"]
+script = ExtResource("particulas")
+
 [node name="NearBed" type="Sprite2D" parent="Underwater"]
 position = Vector2(1920, 1060)
 texture = ExtResource("pituacu_under_bed")
@@ -125,6 +134,27 @@ texture = ExtResource("pituacu_under_bed")
 [node name="Vegetation" type="Node2D" parent="Underwater/NearBed"]
 show_behind_parent = true
 script = ExtResource("vegetation")
+
+[node name="Rochas" type="Node2D" parent="Underwater/NearBed"]
+show_behind_parent = true
+script = ExtResource("rochas")
+
+[node name="CardumesOrnamentais" type="Node2D" parent="Underwater"]
+
+[node name="Oeste" type="Node2D" parent="Underwater/CardumesOrnamentais"]
+position = Vector2(1200, 1390)
+script = ExtResource("cardume_ornamental")
+group_seed = 17
+
+[node name="Centro" type="Node2D" parent="Underwater/CardumesOrnamentais"]
+position = Vector2(1960, 1400)
+script = ExtResource("cardume_ornamental")
+group_seed = 43
+
+[node name="Leste" type="Node2D" parent="Underwater/CardumesOrnamentais"]
+position = Vector2(2750, 1390)
+script = ExtResource("cardume_ornamental")
+group_seed = 79
 
 [node name="FishableWaterDomain" type="Polygon2D" parent="Underwater"]
 visible = false
@@ -159,7 +189,7 @@ flip_h = true
 
 [node name="RodGrip" type="Node2D" parent="Cristian"]
 visible = false
-z_index = 1
+z_index = -1
 
 [node name="RodSprite" type="Sprite2D" parent="Cristian/RodGrip"]
 position = Vector2(23.04, -36)
@@ -215,7 +245,8 @@ debug_test_cycle = false
 
 [node name="FishingAdapter" type="Node" parent="Arthur"]
 script = ExtResource("4_fishing")
-water_surface_y = 860.0
+water_surface_y = 1080.0
+reel_out_of_water = true
 world_min_x = 820.0
 world_max_x = 3220.0
 enable_phase5b_equipment = true

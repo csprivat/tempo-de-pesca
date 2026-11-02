@@ -857,6 +857,8 @@ func begin_fight() -> void:
 	fish_fight_strength = float(profile.strength)
 	fish_max_stamina = float(profile.maximum_stamina)
 	fish_stamina = fish_max_stamina
+	fight_behavior.recovery_rate = FishingFightRules.recovery_rate(selected_fish.size_class, String(selected_fish.species_data.get("rarity", "common")), float(profile.size_ratio))
+	fight_behavior.recovery_remaining = fish_max_stamina * FishingFightRules.RECOVERY_BUDGET_RATIO
 	resistance_state = FishingFightRules.ResistanceState.OPPORTUNITY
 	resistance_elapsed = 0.0
 	continuous_no_reel_time = 0.0

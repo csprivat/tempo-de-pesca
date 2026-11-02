@@ -52,6 +52,7 @@ func _run() -> void:
 		check(not simulate(trophy, line, false).success, "continuous reeling loses even with line " + str(line))
 		print("FIGHT_TROPHY line=%d exhaustion_seconds=%.2f" % [line, skilled.time])
 	_test_frame_partition()
+	_test_recovery()
 	await _test_production_profiles()
 	print("FIGHT_BALANCE combinations=%d longest_regular_exhaustion=%.2fs" % [combinations, longest])
 	print("FIGHT_BALANCE_OK" if failures == 0 else "FIGHT_BALANCE_FAILED")
@@ -59,6 +60,8 @@ func _run() -> void:
 
 func simulate(profile: Dictionary, line: float, skilled: bool) -> Dictionary:
 	var behavior := FishingFightRules.new_behavior(12345)
+	behavior.recovery_rate = 0.011
+	behavior.recovery_remaining = float(profile.maximum_stamina) * FishingFightRules.RECOVERY_BUDGET_RATIO
 	var tension := 0.0
 	var stamina := float(profile.maximum_stamina)
 	var state := FishingFightRules.ResistanceState.OPPORTUNITY
@@ -79,6 +82,22 @@ func simulate(profile: Dictionary, line: float, skilled: bool) -> Dictionary:
 		if result.exhausted:
 			return {"success": true, "time": (tick + 1) / 60.0}
 	return {"success": false, "time": 120.0}
+
+func _test_recovery() -> void:
+	check(is_equal_approx(FishingFightRules.recovery_rate(0, "common", 0.0), 0.003), "small common recovery")
+	check(is_equal_approx(FishingFightRules.recovery_rate(1, "common", 0.5), 0.005), "medium recovery")
+	check(is_equal_approx(FishingFightRules.recovery_rate(2, "rare", 0.8), 0.007), "large or rare recovery")
+	check(is_equal_approx(FishingFightRules.recovery_rate(3, "common", 0.0), 0.009) and is_equal_approx(FishingFightRules.recovery_rate(3, "legendary", 1.0), 0.011), "trophy recovery range")
+	var behavior := FishingFightRules.new_behavior(2)
+	behavior.recovery_rate = 0.011
+	behavior.recovery_remaining = 25.0
+	var result := FishingFightRules.advance(2.0, false, 5.0, 100.0, 0, 0.0, 20.0, 50.0, 100.0, 0.0, behavior)
+	check(absf(float(result.fish_stamina) - 52.2) < 0.001, "released line recovers smoothly at configured rate")
+	var exhausted := FishingFightRules.advance(1.0, false, 5.0, 100.0, 0, 0.0, 0.0, 0.0, 100.0, 0.0, behavior)
+	check(exhausted.exhausted and exhausted.fish_stamina == 0.0, "exhaustion remains final")
+	behavior.recovery_remaining = 0.5
+	var bounded := FishingFightRules.advance(1.0, false, 5.0, 100.0, 0, 0.0, 0.0, 50.0, 100.0, 0.0, behavior)
+	check(is_equal_approx(float(bounded.fish_stamina), 50.5) and is_zero_approx(float(behavior.recovery_remaining)), "total recovery budget is bounded")
 
 func _test_frame_partition() -> void:
 	var whole := FishingFightRules.advance(5.6, true, 6.0, 1000.0, 0, 0.0, 0.0, 200.0, 200.0, 0.0)

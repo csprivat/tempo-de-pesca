@@ -20,6 +20,12 @@ const WAIT_HAND_SOURCE := Vector2(313, 217)
 const WAIT_ROD_ANGLE: float = 42.0
 # Each key is (animation frame, hand x, hand y, rod angle). Source positions
 # are measured on the 512 px cells before the sprite is mirrored in the scene.
+const FISHING_POSE_KEYS := [
+	Vector4(0, 313, 217, 42), Vector4(9, 313, 220, 42),
+	Vector4(12, 313, 214, 42), Vector4(15, 313, 202, 42),
+	Vector4(18, 313, 200, 42), Vector4(21, 313, 210, 42),
+	Vector4(24, 313, 217, 42),
+]
 const CAST_POSE_KEYS := [
 	Vector4(0, 313, 160, 50), Vector4(2, 348, 184, 50),
 	Vector4(6, 200, 208, 115), Vector4(10, 175, 180, 145),
@@ -38,7 +44,7 @@ const RECOVERY_POSE_STATES: Array[State] = [
 ]
 @export var first_delay := Vector2(8.0, 16.0)
 @export var opportunity_delay := Vector2(12.0, 24.0)
-@export var water_wait_duration := Vector2(2.0, 4.0)
+@export var water_wait_duration := Vector2(20.0, 35.0)
 @export var water_target_x := Vector2(-300.0, -140.0)
 @export var water_target_y := Vector2(190.0, 235.0)
 @export var snag_cast_interval := Vector2i(5, 9)
@@ -46,7 +52,7 @@ const RECOVERY_POSE_STATES: Array[State] = [
 @export var walk_delay := Vector2(2.0, 4.0)
 @export var walk_distance := Vector2(40.0, 60.0)
 @export var walk_speed: float = 80.0
-@export var branch_anchor := Vector2(1435, 650)
+@export var branch_anchor_path := NodePath("../SurfaceArt/PlayableBankTree/PauBrasil/SnagAnchor")
 var state: State = State.WAITING
 var eligible: bool = false
 var suspended: bool = false
@@ -148,7 +154,7 @@ func begin_cast(snag: bool) -> bool:
 	if state != State.WAITING or suspended or not eligible:
 		return false
 	_will_snag = snag and cooldown_remaining <= 0.0
-	_cast_target = to_local(branch_anchor) if _will_snag else _random_water_target()
+	_cast_target = to_local((get_node(branch_anchor_path) as Node2D).global_position) if _will_snag else _random_water_target()
 	_water_wait_duration = _rng.randf_range(water_wait_duration.x, water_wait_duration.y)
 	_set_state(State.CASTING)
 	_cast_release_tip = _get_rod_tip_for_presentation()
@@ -256,6 +262,8 @@ func _cast_pose_at(frame_index: int) -> Vector4:
 func _rod_pose_for_presentation() -> Vector4:
 	if state == State.CASTING:
 		return _cast_pose_at($Visual.frame)
+	if state == State.FISHING:
+		return _pose_at($Visual.frame, FISHING_POSE_KEYS)
 	if state == State.SNAGGED:
 		return _pose_at($Visual.frame, SNAG_POSE_KEYS)
 	if state == State.RECOVERING:

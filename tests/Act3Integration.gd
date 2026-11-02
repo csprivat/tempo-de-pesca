@@ -366,6 +366,17 @@ func _run() -> void:
 		"Cristian reel follows both the backswing and forward cast hand"
 	)
 	scene.father._set_state(CristianFishingNPC.State.FISHING)
+	father_visual.frame = 0
+	var fishing_grip_start: Vector2 = cristian_rod.position
+	father_visual.frame = 18
+	var fishing_grip_raised: Vector2 = cristian_rod.position
+	check(
+		fishing_grip_start.distance_to(fishing_grip_raised) > 8.0
+		and fishing_grip_raised.distance_to(scene.father._get_rod_grip_for_presentation()) < 1.0,
+		"Cristian rod follows the raised hands during the fishing wait"
+	)
+	father_visual.frame = 24
+	check(cristian_rod.position.distance_to(fishing_grip_start) < 1.0, "Cristian fishing rod returns with the hands at the end of the loop")
 	var line_start: Vector2 = scene.father._get_rod_tip_for_presentation()
 	var line_end := line_start + Vector2(-10.0, 340.0)
 	var line_points: PackedVector2Array = scene.father._get_line_points(line_start, line_end)
@@ -491,6 +502,7 @@ func _run() -> void:
 		"largest fish occupies the deepest visible third"
 	)
 	_test_npc(scene.father)
+	_test_pituacu_water_boundary(scene)
 	await _catch_species(scene, "tainha", false)
 	check("act_3" not in game.completed_act_ids, "regular catch cannot complete act")
 	await _catch_species(scene, "tucunare", true)
@@ -555,6 +567,42 @@ func _run() -> void:
 	await get_tree().process_frame
 	_finish()
 
+func _test_pituacu_water_boundary(scene: PituacuEnvironment) -> void:
+	var fishing := scene.fishing
+	check(is_equal_approx(fishing.water_surface_y, 1080.0), "Pituaçu water surface matches visible shoreline")
+	var cast_origin := Vector2(1800, 900)
+	var above := fishing._apply_ato_2_water_contact(Vector2(1900, 1000), Vector2(1910, 1079), Vector2(0, 100), cast_origin, 1.0)
+	check(not above.contact, "airborne lure above the shoreline does not enter water")
+	var in_water := fishing._apply_ato_2_water_contact(Vector2(1900, 1079), Vector2(1910, 1080), Vector2(0, 100), cast_origin, 1.0)
+	check(in_water.contact, "cast contacts water at the visible shoreline")
+	fishing.cancel_fishing()
+	fishing.controller.set_facing_left(false)
+	fishing.request_aim()
+	fishing.cast_power = game.get_rod_power() * 0.55
+	fishing._start_cast()
+	for i in range(600):
+		if fishing.current_phase != ArthurFishingFoundation.Phase.CAST:
+			break
+		fishing._process_cast(DT)
+	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, "boundary test reaches water"):
+		return
+	fishing.lure_position = Vector2(fishing.lure_position.x, 1081.0)
+	fishing.lure_velocity = Vector2.ZERO
+	fishing._process_wait_with_reel(0.1, true)
+	check(fishing.current_phase == ArthurFishingFoundation.Phase.WAIT and fishing.terminal_out_of_water, "reaching the surface starts the out-of-water retrieval")
+	check(fishing.fishing_line.visible and fishing.equipment_rig.terminal_rig.visible, "line and tackle stay visible above water")
+	check(fishing.encounter_controller.selected_fish == null, "leaving water releases a selected fish")
+	var surface_position := fishing.lure_position
+	fishing._process_wait_with_reel(0.2, false)
+	check(fishing.lure_position.is_equal_approx(surface_position), "releasing reel holds the tackle out of water")
+	fishing._process_wait_with_reel(0.2, true)
+	check(fishing.lure_position.y < fishing.water_surface_y and fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, "reeling continues above the water")
+	for i in range(500):
+		if fishing.current_phase != ArthurFishingFoundation.Phase.WAIT:
+			break
+		fishing._process_wait_with_reel(DT, true)
+	check(fishing.current_phase == ArthurFishingFoundation.Phase.NAVIGATE and not fishing.terminal_out_of_water, "completed retrieval returns to navigation")
+
 func _stop_tree_processing(node: Node) -> void:
 	node.set_physics_process(false)
 	for child: Node in node.get_children():
@@ -576,7 +624,7 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 	fishing.request_aim()
 	# Keep the larger ACT III trophy away from the far shoreline boundary so
 	# its full readable body can align the authored mouth anchor with the bait.
-	fishing.cast_power = game.get_rod_power() * (0.42 if species_id == "traira" else 0.55)
+	fishing.cast_power = game.get_rod_power() * (0.30 if species_id == "traira" else 0.55)
 	var terminal_session_before := fishing.equipment_rig.terminal_session_id
 	var projected_cast_origin := fishing.equipment_rig.get_projected_cast_tip_global_position(fishing.visual.cast_release_frame, fishing.aim_angle) if fishing.visual.cast_release_frame >= 0 else Vector2.ZERO
 	fishing._start_cast()
@@ -710,13 +758,21 @@ func _test_npc(npc: CristianFishingNPC) -> void:
 	)
 	npc._process(0.95)
 	check(npc.state == CristianFishingNPC.State.FISHING, "NPC lure waits in water")
-	npc._process(npc._water_wait_duration + 0.1)
+	check(npc._water_wait_duration >= 20.0 and npc._water_wait_duration <= 35.0, "NPC fishing wait uses the longer interval")
+	npc._process(15.0)
+	check(npc.state == CristianFishingNPC.State.FISHING, "NPC continues fishing after 15 seconds")
+	npc._process(npc._water_wait_duration - 15.0 + 0.1)
 	check(npc.state == CristianFishingNPC.State.RECOVERING, "NPC retrieves water cast")
 	npc._process(1.5)
 	check(npc.state == CristianFishingNPC.State.WAITING, "NPC completes autonomous water cast")
 	npc.opportunity_remaining = 0.0
 	npc._process(0.1)
 	check(npc.state == CristianFishingNPC.State.CASTING and npc._will_snag, "random cast interval selects the tree")
+	var branch_anchor := npc.get_node(npc.branch_anchor_path) as Node2D
+	var tree := branch_anchor.get_parent() as Sprite2D
+	var branch_pixel := tree.to_local(branch_anchor.global_position) + Vector2(tree.texture.get_size()) * 0.5
+	check(tree.texture.get_image().get_pixelv(Vector2i(branch_pixel)).a > 0.5, "snag anchor lies on the visible tree")
+	check(npc.to_global(npc._cast_target).distance_to(branch_anchor.global_position) < 0.01, "snag target follows the tree anchor")
 	npc._process(0.95)
 	check(npc.state == CristianFishingNPC.State.SNAGGED, "NPC bait reaches branch")
 	check(npc.get_node("SnagLabel").visible, "NPC gag readable during quiet gameplay")

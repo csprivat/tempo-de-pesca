@@ -13,6 +13,7 @@ const RELEASE_TENSION_RATE: float = 20.0
 const ESCAPE_NO_REEL_DURATION: float = 4.0
 const CAPTURE_DISTANCE: float = 150.0
 const STAMINA_EXHAUSTION_EPSILON: float = 0.01
+const RECOVERY_BUDGET_RATIO: float = 0.25
 const RARITY_FIGHT_FACTORS: Dictionary = {
 	"common": 1.0, "uncommon": 1.08, "rare": 1.16, "legendary": 1.24,
 }
@@ -64,6 +65,16 @@ static func is_capture_ready(
 
 static func maximum_stamina(fight_stamina: float) -> float:
 	return 30.0 + float(fight_stamina) * 5.0
+
+## Rates are fractions of maximum stamina per second, applied only to shore acts.
+static func recovery_rate(size_class: int, rarity: String, size_ratio: float) -> float:
+	if size_class == 3 or rarity == "legendary":
+		return lerpf(0.009, 0.011, clampf(size_ratio, 0.0, 1.0))
+	if size_class == 2 or rarity == "rare":
+		return 0.007
+	if size_class == 1 or rarity == "uncommon":
+		return 0.005
+	return 0.003
 
 ## Bound pressure by time, including a slower final stretch above the warning level.
 static func maximum_tension_after(start: float, delta: float, line_strength: float, behavior: Dictionary) -> float:
@@ -118,6 +129,11 @@ static func advance(
 			fish_stamina -= (OPPORTUNITY_STAMINA_RATE if opportunity else RESISTING_STAMINA_RATE) * step
 		else:
 			line_tension -= RELEASE_TENSION_RATE * step
+			if fish_stamina > STAMINA_EXHAUSTION_EPSILON and behavior.has("recovery_remaining"):
+				var gain := minf(fish_max_stamina * float(behavior.get("recovery_rate", 0.0)) * step, float(behavior.recovery_remaining))
+				gain = minf(gain, maxf(fish_max_stamina - fish_stamina, 0.0))
+				fish_stamina += gain
+				behavior.recovery_remaining = maxf(0.0, float(behavior.recovery_remaining) - gain)
 		line_tension = clampf(line_tension, 0.0, line_strength)
 		fish_stamina = clampf(fish_stamina, 0.0, fish_max_stamina)
 		resistance_elapsed += step

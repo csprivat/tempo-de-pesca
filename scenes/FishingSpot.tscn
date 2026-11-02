@@ -1,11 +1,16 @@
-[gd_scene load_steps=64 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Shader" path="res://shaders/dique_water_tile_blend.gdshader" id="dique_water_blend"]
+[ext_resource type="Shader" path="res://shaders/dique_underwater_atmosphere.gdshader" id="dique_atmosphere"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/seabed/dique_sediment_v1.png" id="dique_sediment"]
+[ext_resource type="Script" path="res://scripts/DiqueSeabedVegetation.gd" id="dique_bed_plants"]
+[ext_resource type="Script" path="res://scripts/DiqueOrnamentalShoal.gd" id="dique_shoal"]
 [ext_resource type="Script" path="res://scripts/FishingSpot.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/DiqueBackgroundParallax.gd" id="background_parallax"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l1_sky.png" id="2_sky"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l2_city.png" id="3_city"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l3_shore_sparse_v2.png" id="4_shore"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/water_base.png" id="5_water"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/water_base_no_static_rays_v1.png" id="5_water"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l5_foreground.png" id="6_foreground"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_01_navy.png" id="7_statue_01"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_02_white.png" id="8_statue_02"]
@@ -60,6 +65,23 @@
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_22.png" id="boat_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_23.png" id="boat_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_24.png" id="boat_idle_24"]
+
+[sub_resource type="FastNoiseLite" id="DiqueLightNoise"]
+noise_type = 1
+frequency = 0.012
+
+[sub_resource type="NoiseTexture2D" id="DiqueLightNoiseTexture"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("DiqueLightNoise")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dique_water_blend"]
+shader = ExtResource("dique_water_blend")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dique_atmosphere"]
+shader = ExtResource("dique_atmosphere")
+shader_parameter/light_noise = SubResource("DiqueLightNoiseTexture")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_far"]
 shader = ExtResource("16_city_blur")
@@ -181,6 +203,41 @@ boat_idle_visual_scale = 0.54
 boat_idle_visual_offset = Vector2(0, -16.33333333)
 boat_idle_rod_tips = PackedVector2Array(76.680000, -65.520000, 77.220000, -65.520000, 77.220000, -64.980000, 77.760000, -64.872000, 78.300000, -64.440000, 78.840000, -63.792000, 79.920000, -62.974286, 80.460000, -62.434286, 81.540000, -61.308000, 82.080000, -60.660000, 82.620000, -59.580000, 83.160000, -59.472000, 83.700000, -59.148000, 83.700000, -59.040000, 83.700000, -59.040000, 83.160000, -59.148000, 82.080000, -59.850000, 81.540000, -60.660000, 80.460000, -61.470000, 79.380000, -62.712000, 78.840000, -63.720000, 77.760000, -64.332000, 77.220000, -64.980000, 76.140000, -65.674286, 76.140000, -65.790000)
 
+[node name="DiqueSedimentLeft" type="Sprite2D" parent="."]
+z_index = -15
+position = Vector2(0, 654)
+scale = Vector2(1, 0.6)
+texture = ExtResource("dique_sediment")
+centered = false
+
+[node name="DiqueSedimentRight" type="Sprite2D" parent="."]
+z_index = -15
+position = Vector2(2172, 654)
+scale = Vector2(1, 0.6)
+texture = ExtResource("dique_sediment")
+centered = false
+
+[node name="DiqueSeabedVegetation" type="Node2D" parent="."]
+z_index = -17
+script = ExtResource("dique_bed_plants")
+
+[node name="OrnamentalShoal" type="Node2D" parent="."]
+z_index = -16
+script = ExtResource("dique_shoal")
+
+[node name="OrnamentalShoalRight" type="Node2D" parent="."]
+z_index = -16
+script = ExtResource("dique_shoal")
+enter_from_right = true
+
+[node name="UnderwaterAtmosphere" type="ColorRect" parent="."]
+z_index = -17
+material = SubResource("ShaderMaterial_dique_atmosphere")
+offset_top = 540.0
+offset_right = 3840.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
 [node name="StableBackground" type="Node2D" parent="."]
 z_index = -20
 script = ExtResource("background_parallax")
@@ -218,13 +275,15 @@ texture = ExtResource("5_water")
 
 [node name="WaterBaseCenter" type="Sprite2D" parent="StableBackground"]
 z_index = 2
-position = Vector2(2508, 1010.5)
+position = Vector2(2408, 1010.5)
+material = SubResource("ShaderMaterial_dique_water_blend")
 texture_filter = 4
 texture = ExtResource("5_water")
 
 [node name="WaterBaseRight" type="Sprite2D" parent="StableBackground"]
 z_index = 2
-position = Vector2(4180, 1010.5)
+position = Vector2(3980, 1010.5)
+material = SubResource("ShaderMaterial_dique_water_blend")
 texture_filter = 4
 texture = ExtResource("5_water")
 
