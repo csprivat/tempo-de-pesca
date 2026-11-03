@@ -19,6 +19,7 @@ func _run() -> void:
 	GameState.reset_new_game()
 	var scene: PituacuEnvironment = load("res://scenes/Pituacu.tscn").instantiate()
 	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
 	await get_tree().process_frame
 	scene._apply_capture_progression("traira", FishAI.SizeClass.TROPHY, true)
 	scene._resume_celebration()
@@ -86,10 +87,26 @@ func _run() -> void:
 		await get_tree().process_frame
 	await get_tree().process_frame
 	check(completed_count == 1, "completion emitted once")
-	check(not music.playing, "natural ending completes music fade")
-	check(not GameState.pending_pituacu_celebration, "completion persisted")
-	check(not get_tree().paused and not scene.celebration_active, "gameplay restored")
-	check(not scene.player.movement_locked, "player unlocked")
+	await get_tree().process_frame
+	var credits: CanvasLayer = null
+	for child: Node in scene.get_children():
+		if child.get_script() == load("res://scripts/FinalCredits.gd"):
+			credits = child as CanvasLayer
+	check(is_instance_valid(credits), "ending opens final credits")
+	check(GameState.pending_pituacu_celebration, "completion remains pending during credits")
+	check(get_tree().paused and scene.celebration_active, "credits keep gameplay locked")
+	check(music.playing and music.stream.resource_path.ends_with("growing_up_scott_buckley.mp3"), "credits switch to Growing Up")
+	if not is_instance_valid(credits):
+		get_tree().quit(1)
+		return
+	credits.finish()
+	check(not GameState.pending_pituacu_celebration, "credits completion persisted")
+	var menu_deadline := Time.get_ticks_msec() + 10000
+	while SceneTransition.busy and Time.get_ticks_msec() < menu_deadline:
+		await get_tree().process_frame
+	check(not SceneTransition.busy and not get_tree().paused, "credits restore unpaused menu")
+	check(get_tree().current_scene != null and get_tree().current_scene.scene_file_path == "res://scenes/Main.tscn", "credits return to main menu")
+	check(SaveManager.load_game() and not GameState.pending_pituacu_celebration, "finished credits stay completed after loading save")
 	# Skipping and teardown must also restore the previous pause state.
 	var skipped: PituacuCutscene = load("res://scenes/PituacuCutscene.tscn").instantiate()
 	add_child(skipped)
@@ -112,7 +129,7 @@ func _run() -> void:
 	removed.queue_free()
 	await get_tree().process_frame
 	check(not music.playing, "unexpected teardown stops ending music")
-	scene.queue_free()
+	get_tree().current_scene.queue_free()
 	await get_tree().process_frame
 	# Allow the video/audio servers to release queued presentation resources
 	# before shutting down the isolated process.

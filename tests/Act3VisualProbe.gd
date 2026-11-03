@@ -15,6 +15,10 @@ func _run() -> void:
 	if not check_isolated_profile():
 		get_tree().quit(1)
 		return
+	if DisplayServer.get_name() == "headless":
+		# The visual fixture targets the game's 16:9 composition; the dummy
+		# display can otherwise start with a square viewport.
+		get_tree().root.size = Vector2i(1920, 1080)
 	GameState.reset_new_game()
 	GameState.complete_act("act_1")
 	GameState.complete_act("act_2")
@@ -152,8 +156,10 @@ func _run() -> void:
 			break
 		await get_tree().physics_frame
 	check(fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, "cast reaches WAIT")
-	for i in range(45):
-		await get_tree().process_frame
+	# Headless frames run faster than real time; wait for the camera tween
+	# and smoothing before checking the visible fishing area.
+	var camera_rig := scene.player.get_node("CameraRig") as ItacimirimCameraController
+	await get_tree().create_timer(camera_rig.transition_duration + 0.5).timeout
 	var viewport_size := get_viewport().get_visible_rect().size
 	var water_surface_screen := (
 		get_viewport().get_canvas_transform()
@@ -229,7 +235,23 @@ func _run() -> void:
 	check(GameState.pending_pituacu_celebration, "ending remains pending during cutscene")
 	scene._ending_cutscene.finish()
 	await get_tree().process_frame
-	check(not GameState.pending_pituacu_celebration, "continuation persists presentation completion")
+	await get_tree().process_frame
+	var credits: CanvasLayer = null
+	for child: Node in scene.get_children():
+		if child.get_script() == load("res://scripts/FinalCredits.gd"):
+			credits = child as CanvasLayer
+	check(is_instance_valid(credits), "ending opens final credits")
+	check(GameState.pending_pituacu_celebration, "completion remains pending during credits")
+	if not is_instance_valid(credits):
+		get_tree().quit(1)
+		return
+	credits.finish()
+	check(not GameState.pending_pituacu_celebration, "credits persist presentation completion")
+	var menu_deadline := Time.get_ticks_msec() + 10000
+	while SceneTransition.busy and Time.get_ticks_msec() < menu_deadline:
+		await get_tree().process_frame
+	check(not SceneTransition.busy and not get_tree().paused, "credits restore unpaused menu")
+	check(get_tree().current_scene != null and get_tree().current_scene.scene_file_path == "res://scenes/Main.tscn", "credits return to main menu")
 	print("ACT3_VISUAL_PROBE_OK" if failures == 0 else "ACT3_VISUAL_PROBE_FAILED: %d" % failures)
 	get_tree().quit(0 if failures == 0 else 1)
 
@@ -240,6 +262,8 @@ func check_isolated_profile() -> bool:
 	return false
 
 func capture(file_name: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
 	var absolute_dir := ProjectSettings.globalize_path(OUTPUT_DIR)
 	DirAccess.make_dir_recursive_absolute(absolute_dir)
