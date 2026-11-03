@@ -36,7 +36,7 @@ Alternativa com foco na natureza. A página descreve violão suave, camadas ambi
 
 ## Avaliação e continuidade
 
-A escolha está concluída: Growing Up. Childhood e Sunset Plains ficam somente como histórico da seleção, sem necessidade de nova avaliação ou criação de substituta.
+A escolha do tema de abertura está concluída: Growing Up. Em 03/11/2026, o usuário escolheu Childhood separadamente para o encerramento de Pituaçu, mantendo Growing Up na abertura. Sunset Plains permanece somente como histórico da seleção.
 
 A faixa oficial está em `assets/audio/music/growing_up_scott_buckley.mp3`, com origem e licença registradas em `assets/audio/CREDITS.md`. A tela inicial reproduz a faixa completa (115,20 segundos), com volume de base em -12 dB, entrada gradual de 2,5 segundos e saída gradual de 0,8 segundo ao sair do menu. O final original é preservado, sem loop abrupto. Abrir opções ou seleção de mapas não reinicia a música; voltar à tela inicial após sair dela inicia uma nova reprodução. Nenhuma música foi adicionada aos mapas nesta etapa.
 

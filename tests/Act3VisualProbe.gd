@@ -225,6 +225,10 @@ func _run() -> void:
 	await capture("pituacu_celebration.png")
 	continue_button.pressed.emit()
 	await get_tree().process_frame
+	check(is_instance_valid(scene._ending_cutscene), "continuation launches native ending cutscene")
+	check(GameState.pending_pituacu_celebration, "ending remains pending during cutscene")
+	scene._ending_cutscene.finish()
+	await get_tree().process_frame
 	check(not GameState.pending_pituacu_celebration, "continuation persists presentation completion")
 	print("ACT3_VISUAL_PROBE_OK" if failures == 0 else "ACT3_VISUAL_PROBE_FAILED: %d" % failures)
 	get_tree().quit(0 if failures == 0 else 1)

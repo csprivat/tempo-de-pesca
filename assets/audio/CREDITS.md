@@ -1,5 +1,22 @@
 # Créditos e origem dos áudios — Tempo de Pesca
 
+## Encerramento de Pituaçu — Childhood
+
+- Autor: Scott Buckley.
+- Escolhida pelo usuário em 03/11/2026 para `res://scenes/PituacuCutscene.tscn`.
+- Origem: https://www.scottbuckley.com.au/library/childhood/
+- Arquivo oficial: https://www.scottbuckley.com.au/library/wp-content/uploads/2019/01/sb_childhood.mp3
+- Licença: Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+- Arquivo no jogo: `res://assets/audio/music/childhood_scott_buckley.mp3`.
+- MP3 oficial preservado integralmente, sem cortes, conversão ou normalização; duração aproximada de 137,08 segundos. As amostras de seleção não são usadas em runtime.
+- Reprodução em -16 dB no canal Music, com entrada de 2,5 segundos, contínua entre planos e falas, sem repetição automática. Saída de 0,6 segundo junto do encerramento visual; ao pular, o fade continua no AudioManager após a cena ser liberada. Remoção inesperada da cena interrompe sua música. Respeita o volume de música, inclusive zero, e funciona durante a pausa narrativa.
+- O ambiente existente de água e vento da cutscene foi reduzido de -12 dB para -20 dB no canal SFX para dar espaço ao piano.
+- SHA-256 do MP3 utilizado: `7BC1A9BF1D57D1EB96DCFD9EAD5D31371D378FA6C238FE7F59700CD6E5936460`.
+
+> 'Childhood' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+
+Para vídeos publicados com a música, o compositor solicita crédito na descrição do vídeo.
+
 ## Salto do tucunaré no ato I — Fisheefects / splash
 
 - Crédito indicado: Memoraphile @ You're Perfect Studio.

@@ -28,6 +28,7 @@ var _camera_tween: Tween
 var _parallax_base_positions: Dictionary = {}
 var _reward_effect: AnimatedSprite2D
 var _celebration_title: Label
+var _ending_cutscene: CanvasLayer
 
 func _ready() -> void:
 	var ambience := IntermittentAmbience.new()
@@ -70,7 +71,7 @@ func _ready() -> void:
 	encounter.capture_progression = _apply_capture_progression
 	encounter.catch_committed.connect(_on_catch_committed)
 	fishing.phase_changed.connect(_on_phase_changed)
-	$Celebration/Panel/Continue.pressed.connect(finish_celebration)
+	$Celebration/Panel/Continue.pressed.connect(_start_ending_cutscene)
 	call_deferred("_resume_celebration")
 
 func _process(delta: float) -> void:
@@ -79,10 +80,8 @@ func _process(delta: float) -> void:
 	father.eligible = not _modal_locked and not celebration_active and world_view.has_point(father.global_position) and fishing.current_phase in [ArthurFishingFoundation.Phase.NAVIGATE, ArthurFishingFoundation.Phase.WAIT]
 	if celebration_active:
 		celebration_elapsed += delta
-		if celebration_elapsed >= 4.0:
-			$Celebration/Panel/Text.text = tr("ui_act3_next")
-		if celebration_elapsed >= 8.0:
-			finish_celebration()
+		if celebration_elapsed >= 4.0 and not is_instance_valid(_ending_cutscene):
+			_start_ending_cutscene()
 
 func _update_parallax() -> void:
 	var camera_offset_x := camera.get_screen_center_position().x - 2040.0
@@ -144,6 +143,14 @@ func _resume_celebration() -> void:
 	_camera_tween = create_tween()
 	_camera_tween.tween_property(camera, "zoom", _saved_zoom * 1.06, 0.8)
 
+func _start_ending_cutscene() -> void:
+	if not celebration_active or is_instance_valid(_ending_cutscene):
+		return
+	$Celebration.visible = false
+	_ending_cutscene = preload("res://scenes/PituacuCutscene.tscn").instantiate()
+	_ending_cutscene.completed.connect(finish_celebration)
+	add_child(_ending_cutscene)
+
 func finish_celebration() -> void:
 	if not celebration_active:
 		return
@@ -152,6 +159,8 @@ func finish_celebration() -> void:
 		# Keep the pending presentation recoverable without duplicating the catch.
 		GameState.pending_pituacu_celebration = true
 	celebration_active = false
+	if is_instance_valid(_ending_cutscene):
+		_ending_cutscene.queue_free()
 	if _camera_tween != null:
 		_camera_tween.kill()
 	camera.zoom = _saved_zoom
