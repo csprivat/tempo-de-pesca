@@ -148,8 +148,17 @@ func _start_ending_cutscene() -> void:
 		return
 	$Celebration.visible = false
 	_ending_cutscene = preload("res://scenes/PituacuCutscene.tscn").instantiate()
-	_ending_cutscene.completed.connect(finish_celebration)
+	_ending_cutscene.completed.connect(_start_final_credits)
 	add_child(_ending_cutscene)
+
+func _start_final_credits() -> void:
+	var credits := preload("res://scenes/FinalCredits.tscn").instantiate()
+	credits.completed.connect(_finish_final_credits)
+	add_child.call_deferred(credits)
+
+func _finish_final_credits() -> void:
+	finish_celebration()
+	SceneTransition.change_to("res://scenes/Main.tscn")
 
 func finish_celebration() -> void:
 	if not celebration_active:
