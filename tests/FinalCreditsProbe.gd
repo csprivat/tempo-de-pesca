@@ -19,5 +19,15 @@ func run_probe() -> void:
 	assert(completed[0])
 	assert(not paused)
 	await process_frame
+	# F6 makes the credits themselves the current scene, without a parent listener.
+	var standalone = load("res://scenes/FinalCredits.tscn").instantiate()
+	root.add_child(standalone)
+	current_scene = standalone
+	await process_frame
+	standalone.finish()
+	var deadline := Time.get_ticks_msec() + 10000
+	while (current_scene == standalone or current_scene == null) and Time.get_ticks_msec() < deadline:
+		await process_frame
+	assert(current_scene != null and current_scene.scene_file_path == "res://scenes/Main.tscn")
 	print("FINAL_CREDITS_PROBE_OK")
 	quit()

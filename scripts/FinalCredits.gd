@@ -11,24 +11,13 @@ Uma jornada sobre memórias
 
 
 CONCEPÇÃO E CRIAÇÃO
-Cristian S. Privat
-
 DIREÇÃO GERAL E CRIATIVA
-Cristian S. Privat
-
 GAME DESIGN E MECÂNICAS
-Cristian S. Privat
-
 PERSONAGENS, CENÁRIOS E ANIMAÇÃO
-Cristian S. Privat
-
 PROGRAMAÇÃO E DESENVOLVIMENTO
-Cristian S. Privat
-
 DIREÇÃO DE ÁUDIO E SOUND DESIGN
-Cristian S. Privat
-
 PESQUISA, PRODUÇÃO E TESTES
+
 Cristian S. Privat
 
 
@@ -241,8 +230,14 @@ func finish() -> void:
 	movie.stop()
 	AudioManager.stop_music("Music", 0.6)
 	get_tree().paused = was_paused
+	var standalone := get_tree().current_scene == self
 	completed.emit()
-	queue_free()
+	if standalone:
+		# F6 runs this scene without the Pituaçu parent that normally handles completion.
+		if SceneTransition.change_to("res://scenes/Main.tscn") != OK:
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/Main.tscn")
+	else:
+		queue_free()
 
 func _exit_tree() -> void:
 	if not done:
