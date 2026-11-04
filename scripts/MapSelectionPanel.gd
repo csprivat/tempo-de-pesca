@@ -6,7 +6,7 @@ signal close_requested
 
 @onready var entries_container: VBoxContainer = $CenterContainer/PanelContainer/MarginContainer/VBox/Entries
 @onready var btn_back: Button = $CenterContainer/PanelContainer/MarginContainer/VBox/BtnBack
-const MAP_ART: Texture2D = preload("res://assets/shared/ui/maps/salvador_litoral_norte_v2.png")
+const MAP_ART: Texture2D = preload("res://assets/shared/ui/maps/salvador_litoral_norte_v3.png")
 const MAP_POINTS := {
 	"dique_do_tororo": Vector2(0.440, 0.733),
 	"itacimirim": Vector2(0.880, 0.145),
@@ -30,6 +30,8 @@ var _map_markers: Dictionary = {}
 var _map_title: Label
 var _landmark_nodes: Array[Control] = []
 var _locality_nodes: Array[Control] = []
+var _compass: Control
+var _ocean_label: Label
 
 var _entry_buttons: Array[Button] = []
 var _selectable_map_ids: Dictionary = {}
@@ -64,6 +66,23 @@ func _build_map_presentation() -> void:
 	_map_image.stretch_mode = TextureRect.STRETCH_SCALE
 	_map_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_map_canvas.add_child(_map_image)
+	_ocean_label = Label.new()
+	_ocean_label.name = "AtlanticOceanLabel"
+	_ocean_label.text = "Atlantic Ocean" if TranslationServer.get_locale().begins_with("en") else "Oceano Atlântico"
+	_ocean_label.add_theme_font_override("font", preload("res://assets/shared/ui/fonts/grenze_variable.ttf"))
+	_ocean_label.add_theme_font_size_override("font_size", 38)
+	_ocean_label.add_theme_color_override("font_color", Color("ead9ad"))
+	_ocean_label.add_theme_color_override("font_outline_color", Color("183c38"))
+	_ocean_label.add_theme_constant_override("outline_size", 2)
+	_ocean_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ocean_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_ocean_label.modulate.a = 0.6
+	_ocean_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_canvas.add_child(_ocean_label)
+	_compass = Control.new()
+	_compass.name = "CompassRose"
+	_compass.set_script(preload("res://scripts/MapCompass.gd"))
+	_map_canvas.add_child(_compass)
 	for locality: Dictionary in COASTAL_LOCALITIES:
 		var marker := Control.new()
 		marker.set_script(preload("res://scripts/MapCoastalLocality.gd"))
@@ -99,6 +118,11 @@ func _layout_map() -> void:
 	var origin := (available - display_size) * 0.5
 	_map_image.position = origin
 	_map_image.size = display_size
+	_ocean_label.position = origin + display_size * Vector2(0.75, 0.69) - Vector2(220, 30) * scale_factor
+	_ocean_label.size = Vector2(440, 60)
+	_ocean_label.scale = Vector2.ONE * scale_factor
+	_compass.position = origin + display_size - Vector2(215, 215) * scale_factor
+	_compass.scale = Vector2.ONE * scale_factor
 	for i in range(_locality_nodes.size()):
 		var point: Vector2 = COASTAL_LOCALITIES[i].point
 		_locality_nodes[i].position = origin + display_size * point
