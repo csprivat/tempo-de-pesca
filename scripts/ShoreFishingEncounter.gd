@@ -841,7 +841,7 @@ func process_hook(delta: float) -> StringName:
 	hook_elapsed += delta
 	var result := FishingHookRules.resolve(
 		hook_elapsed, float(selected_fish.species_data.get("bite_window_ms", 0)),
-		float(fishing.game_state.get_hook_window_ms()), Input.is_action_just_pressed(&"fisgar")
+		float(fishing.game_state.get_hook_window_ms()), FishingHookRules.hook_just_pressed()
 	)
 	if result != &"waiting":
 		hook_prompt.visible = false

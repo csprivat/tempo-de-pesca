@@ -415,6 +415,10 @@ func _process_wait_with_reel(
 	reel_held: bool,
 	depth_input: float = 0.0
 ) -> void:
+	# Commit an existing bite before an immediate retrieval can move the bait.
+	if encounter_controller != null and is_instance_valid(encounter_controller.selected_fish) and encounter_controller.selected_fish.is_biting():
+		if _process_wait_bite(0.0):
+			return
 	if terminal_out_of_water:
 		_process_out_of_water_retrieval(delta, reel_held)
 		return
@@ -491,6 +495,8 @@ func _process_wait_bite(delta: float) -> bool:
 		encounter_latched = true
 		retrieval_moving = false
 		_enter_phase(Phase.HOOK)
+		if FishingHookRules.hook_just_pressed():
+			_process_hook(0.0)
 		return true
 	return false
 

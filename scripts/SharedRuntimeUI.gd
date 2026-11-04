@@ -87,6 +87,8 @@ var _rod_buttons: Dictionary = {}
 var _quit_in_progress := false
 var _quit_feedback: Label
 var _quit_confirmation: ConfirmationDialog
+var _how_to_button: Button
+var _how_to_guide
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -148,6 +150,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func toggle_pause() -> void:
+	if _how_to_guide != null and _how_to_guide.visible:
+		_how_to_guide._close()
+		return
 	match current_modal:
 		Modal.SHOP:
 			close_shop()
@@ -442,6 +447,15 @@ func _build_visual_identity() -> void:
 	UISkin.secondary(pause_shop)
 	pause_shop.pressed.connect(_open_shop_from_pause)
 	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(pause_shop)
+	_how_to_button = Button.new()
+	_how_to_button.name = "HowToPlayButton"
+	_how_to_button.text = "How to Play" if TranslationServer.get_locale().begins_with("en") else "Como Jogar"
+	UISkin.secondary(_how_to_button)
+	_how_to_button.pressed.connect(_open_how_to_play)
+	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(_how_to_button)
+	_how_to_guide = preload("res://scripts/HowToPlay.gd").new()
+	pause_ui.add_child(_how_to_guide)
+	_how_to_guide.closed.connect(_close_how_to_play)
 	var quit_button := Button.new()
 	quit_button.name = "QuitGameButton"
 	quit_button.text = tr("quit")
@@ -482,6 +496,18 @@ func _open_shop_from_pause() -> void:
 		return
 	resume_gameplay()
 	toggle_shop()
+
+func _open_how_to_play() -> void:
+	if current_modal != Modal.PAUSE:
+		return
+	AudioManager.play_ui_click()
+	pause_menu.hide()
+	_how_to_guide.open_guide()
+
+func _close_how_to_play() -> void:
+	if current_modal == Modal.PAUSE:
+		pause_menu.show()
+		_how_to_button.grab_focus()
 
 func _build_shop_cards() -> void:
 	var panel := $ShopUI/ShopPanel/Panel as PanelContainer
@@ -755,6 +781,9 @@ func _can_use_navigation_actions() -> bool:
 	return bool(_host.call("runtime_ui_can_use_navigation_actions"))
 
 func _handle_cancel() -> void:
+	if _how_to_guide != null and _how_to_guide.visible:
+		_how_to_guide._close()
+		return
 	match current_modal:
 		Modal.SHOP:
 			close_shop()

@@ -16,6 +16,8 @@ config/version="alpha"
 run/main_scene="uid://b38v0t6qcxgpk"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+config/use_custom_user_dir.windows_distribution=true
+config/custom_user_dir_name.windows_distribution="Tempo de Pesca"
 
 [autoload]
 

@@ -710,12 +710,16 @@ func _commit_waiting_bite() -> bool:
 		return false
 	if _hooked_fish and is_instance_valid(_hooked_fish):
 		_enter_phase(Phase.HOOK)
+		if FishingHookRules.hook_just_pressed():
+			_process_hook(0.0)
 		return true
 	_hooked_fish = bite_candidate_selector.get_reserved_candidate()
 	if _hooked_fish != null and _hooked_fish.is_biting():
 		_hooked_fish.get_hooked()
 		bite_candidate_selector.release(_hooked_fish)
 		_enter_phase(Phase.HOOK)
+		if FishingHookRules.hook_just_pressed():
+			_process_hook(0.0)
 		return true
 	_hooked_fish = null
 	return false
@@ -751,7 +755,7 @@ func _process_hook(delta: float) -> void:
 	hook_window_timer += delta
 	var result := FishingHookRules.resolve(
 		hook_window_timer, float(_hooked_fish.species_data.get("bite_window_ms", 0)),
-		float(GameState.get_hook_window_ms()), Input.is_action_just_pressed("fisgar")
+		float(GameState.get_hook_window_ms()), FishingHookRules.hook_just_pressed()
 	)
 	if result == &"fight":
 		hook_prompt.visible = false

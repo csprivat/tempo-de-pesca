@@ -4,6 +4,8 @@
 
 # Local validation output (isolated saves, logs and diagnostic captures)
 .validation/
+builds/
+art_review/
 
 # Disposable editor/OS files
 *.log

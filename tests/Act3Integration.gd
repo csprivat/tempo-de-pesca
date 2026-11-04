@@ -677,21 +677,33 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 	fishing.lure_velocity = Vector2.ZERO
 	fishing.lure_anchor.global_position = fishing.lure_position
 	fishing.equipment_rig.update_terminal(fishing.lure_position, 0.0, false, 0.0)
+	var immediate_reel_test := species_id in ["traira", "carapicu"]
+	var reel_during_bite := false
 	for i in range(1800):
 		if fishing.current_phase != ArthurFishingFoundation.Phase.WAIT:
 			break
-		fishing._process_wait_with_reel(DT, false, 0.0)
+		if immediate_reel_test and fish.is_biting():
+			Input.action_press("recolher")
+			reel_during_bite = true
+		fishing._process_wait_with_reel(DT, reel_during_bite, 0.0)
+		Input.action_release("recolher")
 		fish._physics_process(DT)
 		encounter._physics_process(DT)
-	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.HOOK, species_id + " natural approach and bite"):
-		print(encounter.last_bite_diagnostic)
-		return
-	if fishing.animate_hook_on_success:
-		check(fishing.visual.get_current_state() == ArthurAct2Visual.State.WAIT, "bite waits for player before hook animation")
-	Input.action_press("fisgar")
-	fishing._process_hook(DT)
-	Input.action_release("fisgar")
+	if immediate_reel_test:
+		if not check(reel_during_bite and fishing.current_phase == ArthurFishingFoundation.Phase.FIGHT, species_id + " immediate reel commits bite and hooks fish"):
+			return
+	else:
+		if not check(fishing.current_phase == ArthurFishingFoundation.Phase.HOOK, species_id + " natural approach and bite"):
+			print(encounter.last_bite_diagnostic)
+			return
+	if not immediate_reel_test:
+		if fishing.animate_hook_on_success:
+			check(fishing.visual.get_current_state() == ArthurAct2Visual.State.WAIT, "bite waits for player before hook animation")
+		Input.action_press("fisgar")
+		fishing._process_hook(DT)
+		Input.action_release("fisgar")
 	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.FIGHT, species_id + " hook input"):
+		print(encounter.last_bite_diagnostic)
 		return
 	if fishing.animate_hook_on_success:
 		check(fishing.visual.get_current_state() == ArthurAct2Visual.State.HOOK and fishing._hook_presentation_remaining > 0.0, "successful input shows hook while fight starts immediately")

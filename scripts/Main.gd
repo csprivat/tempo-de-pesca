@@ -18,6 +18,8 @@ var _new_game_confirmation: ConfirmationDialog
 var _quit_confirmation: ConfirmationDialog
 var _options_panel: PanelContainer
 var _options_status: Label
+var _how_to_button: Button
+var _how_to_guide
 
 func _ready() -> void:
 	theme = UISkin.THEME
@@ -167,7 +169,7 @@ func _refresh_save_actions() -> void:
 	btn_continue.theme_type_variation = &"Button"
 	btn_new_game.theme_type_variation = &"SecondaryButton" if has_save else &"Button"
 	btn_continue.icon = preload("res://assets/shared/ui/icons/play_v1.svg")
-	btn_new_game.icon = null if has_save else preload("res://assets/shared/ui/icons/play_v1.svg")
+	btn_new_game.icon = preload("res://assets/shared/ui/icons/new_game_v1.svg")
 
 func _on_options() -> void:
 	_options_panel.visible = true
@@ -236,7 +238,20 @@ func _build_presentation() -> void:
 	$VBox.grow_vertical = Control.GROW_DIRECTION_END
 	$VBox.add_theme_constant_override("separation", 20)
 	$VBox.move_child(btn_continue, 0)
-	for button: Button in [btn_new_game, btn_continue, btn_maps, btn_options, btn_quit]:
+	_how_to_button = Button.new()
+	_how_to_button.name = "HowToPlayButton"
+	_how_to_button.icon = preload("res://assets/shared/ui/icons/how_to_play_v1.svg")
+	_how_to_button.text = "How to Play" if TranslationServer.get_locale().begins_with("en") else "Como Jogar"
+	$VBox.add_child(_how_to_button)
+	$VBox.move_child(_how_to_button, btn_quit.get_index())
+	_how_to_button.pressed.connect(_open_how_to_play)
+	_how_to_guide = preload("res://scripts/HowToPlay.gd").new()
+	add_child(_how_to_guide)
+	_how_to_guide.closed.connect(_close_how_to_play)
+	btn_maps.icon = preload("res://assets/shared/ui/icons/maps_v1.svg")
+	btn_options.icon = preload("res://assets/shared/ui/icons/options_v1.svg")
+	btn_quit.icon = preload("res://assets/shared/ui/icons/exit_v1.svg")
+	for button: Button in [btn_new_game, btn_continue, btn_maps, btn_options, _how_to_button, btn_quit]:
 		UISkin.secondary(button, 26)
 		button.custom_minimum_size = Vector2(424, 64)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -342,6 +357,7 @@ func _set_audio_level(value: float, bus: String) -> void:
 	_options_status.visible = error != OK
 
 func _refresh_translations() -> void:
+	_how_to_button.text = "How to Play" if TranslationServer.get_locale().begins_with("en") else "Como Jogar"
 	btn_new_game.text = tr("new_game")
 	btn_continue.text = tr("continue")
 	btn_maps.text = tr("ui_maps")
@@ -352,6 +368,17 @@ func _refresh_translations() -> void:
 	_new_game_confirmation.ok_button_text = tr("new_game")
 	_new_game_confirmation.cancel_button_text = tr("back")
 	_translate_children(self)
+
+func _open_how_to_play() -> void:
+	if _transition_in_progress:
+		return
+	AudioManager.play_ui_click()
+	$VBox.hide()
+	_how_to_guide.open_guide()
+
+func _close_how_to_play() -> void:
+	$VBox.show()
+	_how_to_button.grab_focus()
 
 func _translate_children(parent: Node) -> void:
 	for child: Node in parent.get_children():

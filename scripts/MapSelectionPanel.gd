@@ -6,6 +6,30 @@ signal close_requested
 
 @onready var entries_container: VBoxContainer = $CenterContainer/PanelContainer/MarginContainer/VBox/Entries
 @onready var btn_back: Button = $CenterContainer/PanelContainer/MarginContainer/VBox/BtnBack
+const MAP_ART: Texture2D = preload("res://assets/shared/ui/maps/salvador_litoral_norte_v2.png")
+const MAP_POINTS := {
+	"dique_do_tororo": Vector2(0.440, 0.733),
+	"itacimirim": Vector2(0.880, 0.145),
+	"pituacu": Vector2(0.570, 0.590),
+}
+const LANDMARKS := [
+	{"title": "Farol da Barra", "point": Vector2(0.425, 0.795)},
+	{"title": "Elevador Lacerda", "point": Vector2(0.435, 0.500)},
+	{"title": "Forte São Marcelo", "point": Vector2(0.375, 0.595)},
+]
+const COASTAL_LOCALITIES := [
+	{"title": "Vilas do Atlântico", "point": Vector2(0.675, 0.455)},
+	{"title": "Jauá", "point": Vector2(0.715, 0.390)},
+	{"title": "Arembepe", "point": Vector2(0.755, 0.325)},
+	{"title": "Barra do Jacuípe", "point": Vector2(0.805, 0.245)},
+	{"title": "Guarajuba", "point": Vector2(0.845, 0.200)},
+]
+var _map_canvas: Control
+var _map_image: TextureRect
+var _map_markers: Dictionary = {}
+var _map_title: Label
+var _landmark_nodes: Array[Control] = []
+var _locality_nodes: Array[Control] = []
 
 var _entry_buttons: Array[Button] = []
 var _selectable_map_ids: Dictionary = {}
@@ -25,19 +49,104 @@ func _ready() -> void:
 	btn_back.text = tr("back")
 	UISkin.secondary(btn_back)
 	btn_back.pressed.connect(_on_back_pressed)
+	_build_map_presentation()
+
+func _build_map_presentation() -> void:
+	$CenterContainer.hide()
+	_map_canvas = Control.new()
+	_map_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_map_canvas)
+	_map_canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_map_image = TextureRect.new()
+	_map_image.texture = MAP_ART
+	_map_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_map_image.stretch_mode = TextureRect.STRETCH_SCALE
+	_map_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_canvas.add_child(_map_image)
+	for locality: Dictionary in COASTAL_LOCALITIES:
+		var marker := Control.new()
+		marker.set_script(preload("res://scripts/MapCoastalLocality.gd"))
+		marker.call("configure", locality.title)
+		_map_canvas.add_child(marker)
+		_locality_nodes.append(marker)
+	for landmark: Dictionary in LANDMARKS:
+		var decoration := Control.new()
+		decoration.set_script(preload("res://scripts/MapCoastalLocality.gd"))
+		decoration.call("configure", landmark.title, landmark.title != "Farol da Barra")
+		_map_canvas.add_child(decoration)
+		_landmark_nodes.append(decoration)
+	_map_title = Label.new()
+	_map_title.text = tr("ui_select_map")
+	UISkin.title(_map_title, 38)
+	_map_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_map_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_map_title.add_theme_stylebox_override("normal", UISkin.box(0.9, 12))
+	_map_title.add_theme_constant_override("outline_size", 4)
+	_map_canvas.add_child(_map_title)
+	btn_back.reparent(_map_canvas)
+	btn_back.custom_minimum_size = Vector2(220, 56)
+	resized.connect(_layout_map)
+	_layout_map()
+
+func _layout_map() -> void:
+	if _map_image == null:
+		return
+	var available := size
+	var art_size := Vector2(MAP_ART.get_size())
+	var scale_factor := minf(available.x / art_size.x, available.y / art_size.y)
+	var display_size := art_size * scale_factor
+	var origin := (available - display_size) * 0.5
+	_map_image.position = origin
+	_map_image.size = display_size
+	for i in range(_locality_nodes.size()):
+		var point: Vector2 = COASTAL_LOCALITIES[i].point
+		_locality_nodes[i].position = origin + display_size * point
+		_locality_nodes[i].scale = Vector2.ONE * scale_factor
+	for i in range(_landmark_nodes.size()):
+		var point: Vector2 = LANDMARKS[i].point
+		_landmark_nodes[i].position = origin + display_size * point
+		_landmark_nodes[i].scale = Vector2.ONE * scale_factor
+	_map_title.position = origin + Vector2(32, 24) * scale_factor
+	_map_title.size = Vector2(380, 58) * scale_factor
+	btn_back.position = origin + Vector2(32, art_size.y - 90) * scale_factor
+	btn_back.size = Vector2(220, 56) * scale_factor
+	for map_id: String in _map_markers:
+		var marker: Button = _map_markers[map_id]
+		var point: Vector2 = MAP_POINTS[map_id]
+		marker.position = origin + display_size * point - Vector2(38, 38) * scale_factor
+		marker.scale = Vector2.ONE * scale_factor
+		marker.size = Vector2(76, 76)
 
 func configure_for_pause_menu(enabled: bool) -> void:
 	_pause_menu_context = enabled
 
 func populate() -> void:
-	for child: Node in entries_container.get_children():
-		entries_container.remove_child(child)
-		child.queue_free()
+	for button: Button in _entry_buttons:
+		button.queue_free()
 	_entry_buttons.clear()
 	_selectable_map_ids.clear()
+	_map_markers.clear()
 	for entry: Dictionary in MapRegistry.get_all_map_entries():
 		_add_map_entry(entry)
+	_layout_map()
+	_set_marker_focus_neighbors()
 	_grab_initial_focus()
+
+func _set_marker_focus_neighbors() -> void:
+	var selectable: Array[Button] = []
+	for button: Button in _entry_buttons:
+		if not button.disabled:
+			selectable.append(button)
+	for index in range(selectable.size()):
+		var button := selectable[index]
+		var previous := selectable[posmod(index - 1, selectable.size())]
+		var next := selectable[(index + 1) % selectable.size()]
+		button.focus_neighbor_left = button.get_path_to(previous)
+		button.focus_neighbor_top = button.get_path_to(previous)
+		button.focus_neighbor_right = button.get_path_to(next)
+		button.focus_neighbor_bottom = button.get_path_to(btn_back)
+	btn_back.focus_neighbor_top = btn_back.get_path_to(selectable[-1]) if not selectable.is_empty() else NodePath()
 
 func _grab_initial_focus() -> void:
 	for button: Button in _entry_buttons:
@@ -61,16 +170,17 @@ func _add_map_entry(entry: Dictionary) -> void:
 	var is_current_map: bool = _pause_menu_context and map_id == GameState.current_map_id
 	var presentation: String = _get_presentation_state(map_id, act_id)
 	var state: String = tr("ui_current_map") if is_current_map else _get_presentation_text(presentation)
-	var selectable: bool = not is_current_map and presentation == PRESENTATION_AVAILABLE
+	var selectable: bool = not is_current_map and presentation in [PRESENTATION_AVAILABLE, "completed"]
 	var button := Button.new()
-	UISkin.secondary(button)
-	button.custom_minimum_size = Vector2(360, 58)
-	button.text = "%s\n%s — %s" % [display_name, act_label, state]
+	button.set_script(preload("res://scripts/MapDestinationMarker.gd"))
+	button.custom_minimum_size = Vector2.ZERO
+	button.call("configure", display_name, "%s · %s" % [act_label, state], "current" if is_current_map else presentation)
 	button.tooltip_text = state
 	button.disabled = not selectable
 	button.set_meta("selectable", selectable)
 	button.pressed.connect(_on_map_pressed.bind(map_id))
-	entries_container.add_child(button)
+	_map_canvas.add_child(button)
+	_map_markers[map_id] = button
 	_entry_buttons.append(button)
 	if selectable:
 		_selectable_map_ids[map_id] = true
