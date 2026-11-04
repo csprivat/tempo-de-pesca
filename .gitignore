@@ -7,6 +7,10 @@
 builds/
 art_review/
 
+# Keep technical working notes local; version the consolidated Obsidian snapshot.
+/docs/*
+!/docs/obsidian/
+
 # Disposable editor/OS files
 *.log
 *.tmp
