@@ -6,6 +6,8 @@ Tempo de Pesca é um jogo de pesca e aventura criado como um presente de pai par
 
 A experiência combina exploração, observação da água, escolha de iscas e desafios de captura com encontros e lembranças que dão significado a cada lugar.
 
+**[Conheça a história do presente e veja os três atos, sem spoilers →](apresentacao/README.md)**
+
 ## Sobre o jogo
 
 A aventura é dividida em **três atos**, cada um com seu próprio ambiente, espécies de peixes e desafios. Ao longo da jornada, o jogador conhece novos lugares e acompanha o crescimento de Arthur em uma experiência sobre descoberta, paciência e momentos compartilhados.
