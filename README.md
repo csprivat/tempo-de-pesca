@@ -20,6 +20,12 @@ A aventura é dividida em **três atos**, cada um com seu próprio ambiente, esp
 
 O jogo combina momentos tranquilos de observação com lutas que exigem atenção ao comportamento do peixe e à tensão da linha. Possui suporte a teclado e controle.
 
+## Versão para Windows
+
+O pacote [Tempo de Pesca 0.1.0 alpha para Windows x86_64](distributions/TempoDePesca-0.1.0-alpha-windows-x86_64.zip) está disponível neste repositório privado. Na página do arquivo, use a opção de download para obter o ZIP completo, armazenado com Git LFS.
+
+Extraia o ZIP e mantenha `TempoDePesca.exe` e `TempoDePesca.pck` na mesma pasta. Consulte o `LEIA-ME.md` incluído no pacote. O acesso e o uso permanecem sujeitos à [licença de uso pessoal restrito](LICENSE.md).
+
 ## Desenvolvimento
 
 Projeto desenvolvido no Godot 4.7.1, com renderização Compatibility. Para abrir, importe o arquivo `project.godot` no editor. Na primeira abertura, o Godot prepara os recursos e recria seu cache local.
