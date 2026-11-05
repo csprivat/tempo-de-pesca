@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="2_controller"]
+[ext_resource type="Script" path="res://scripts/ItacimirimGroundShadow.gd" id="ground_shadow"]
 [ext_resource type="PackedScene" path="res://scenes/ArthurAct2Visual.tscn" id="3_visual"]
 [ext_resource type="Script" path="res://scripts/ArthurFishingFoundation.gd" id="4_fishing"]
 [ext_resource type="Script" path="res://scripts/TrajectoryPreview.gd" id="5_preview"]
@@ -238,6 +239,13 @@ position = Vector2(1468, 663)
 scale = Vector2(0.13, 0.13)
 centered = false
 
+[node name="GroundShadow" type="Node2D" parent="Fabio"]
+position = Vector2(822.816, 2023.089)
+scale = Vector2(7.692308, 7.692308)
+script = ExtResource("ground_shadow")
+enabled = true
+radius = Vector2(112, 13)
+
 [node name="Idle" type="AnimatedSprite2D" parent="Fabio"]
 position = Vector2(322.816, 1900.012)
 scale = Vector2(4.5188, 4.5188)
@@ -254,6 +262,11 @@ position = Vector2(0, -32)
 shape = SubResource("PlayerShape")
 
 [node name="GroundContact" type="Marker2D" parent="Arthur"]
+
+[node name="GroundShadow" type="Node2D" parent="Arthur/GroundContact"]
+position = Vector2(65, 16)
+script = ExtResource("ground_shadow")
+enabled = true
 
 [node name="VisualFacingPivot" type="Marker2D" parent="Arthur"]
 position = Vector2(0, 24)

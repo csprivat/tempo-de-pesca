@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Shader" path="res://shaders/dique_water_tile_blend.gdshader" id="dique_water_blend"]
+[ext_resource type="Script" path="res://scripts/DiqueBoatWaterContact.gd" id="dique_boat_contact"]
 [ext_resource type="Shader" path="res://shaders/dique_underwater_atmosphere.gdshader" id="dique_atmosphere"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/seabed/dique_sediment_v1.png" id="dique_sediment"]
 [ext_resource type="Script" path="res://scripts/DiqueSeabedVegetation.gd" id="dique_bed_plants"]
@@ -414,6 +415,10 @@ region_filter_clip_enabled = true
 
 [node name="Boat" type="CharacterBody2D" parent="."]
 position = Vector2(960, 530)
+
+[node name="WaterContact" type="Node2D" parent="Boat"]
+script = ExtResource("dique_boat_contact")
+enabled = true
 
 [node name="PullRig" type="Node2D" parent="Boat"]
 

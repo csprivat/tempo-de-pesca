@@ -1,12 +1,16 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://scripts/PituacuEnvironment.gd" id="1_environment"]
+[ext_resource type="Script" path="res://scripts/PituacuSurfaceLife.gd" id="surface_life"]
+[ext_resource type="Shader" path="res://shaders/pituacu_day_sky.gdshader" id="day_sky"]
 [ext_resource type="Script" path="res://scripts/PituacuVegetation.gd" id="vegetation"]
 [ext_resource type="Script" path="res://scripts/PituacuRochas.gd" id="rochas"]
 [ext_resource type="Script" path="res://scripts/PituacuParticulas.gd" id="particulas"]
 [ext_resource type="Script" path="res://scripts/PituacuOrnamentalShoal.gd" id="cardume_ornamental"]
 [ext_resource type="Script" path="res://scripts/PituacuPedalinhos.gd" id="pedalinhos"]
 [ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="2_controller"]
+[ext_resource type="Script" path="res://scripts/PituacuBankSample.gd" id="bank_sample"]
+[ext_resource type="Script" path="res://scripts/ItacimirimGroundShadow.gd" id="ground_shadow"]
 [ext_resource type="PackedScene" path="res://scenes/ArthurAct3Visual.tscn" id="3_visual"]
 [ext_resource type="Script" path="res://scripts/ArthurFishingFoundation.gd" id="4_fishing"]
 [ext_resource type="Script" path="res://scripts/TrajectoryPreview.gd" id="5_preview"]
@@ -24,7 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_buildings_v2.png" id="pituacu_buildings"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_pedalinho_cisne_esquerda_v1.png" id="pedalinho_esquerda"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_pedalinho_cisne_direita_v1.png" id="pedalinho_direita"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_playable_bank_v2.png" id="pituacu_bank"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_playable_bank_v3.png" id="pituacu_bank"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_pau_brasil_v1.png" id="pituacu_tree"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_underwater_far_v1.png" id="pituacu_under_far"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_underwater_bed_v1.png" id="pituacu_under_bed"]
@@ -33,6 +37,9 @@
 
 [sub_resource type="ShaderMaterial" id="WaterEdgeMaterial"]
 shader = ExtResource("water_edge")
+
+[sub_resource type="ShaderMaterial" id="DaySkyMaterial"]
+shader = ExtResource("day_sky")
 
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(40, 64)
@@ -48,7 +55,12 @@ script = ExtResource("blockout")
 [node name="SurfaceArt" type="Node2D" parent="."]
 z_index = -10
 
+[node name="BankSample" type="Node2D" parent="."]
+script = ExtResource("bank_sample")
+enabled = false
+
 [node name="Sky" type="Sprite2D" parent="SurfaceArt"]
+material = SubResource("DaySkyMaterial")
 position = Vector2(1920, 540)
 scale = Vector2(2.2, 1.5)
 texture = ExtResource("pituacu_sky")
@@ -106,6 +118,10 @@ texture = ExtResource("pituacu_tree")
 
 [node name="SnagAnchor" type="Marker2D" parent="SurfaceArt/PlayableBankTree/PauBrasil"]
 position = Vector2(405, 20)
+
+[node name="SurfaceLife" type="Node2D" parent="."]
+z_index = -7
+script = ExtResource("surface_life")
 
 [node name="Underwater" type="Node2D" parent="."]
 visible = false
@@ -180,6 +196,12 @@ catch_label_path = NodePath("../../UI/CatchLabel")
 position = Vector2(1530, 920)
 script = ExtResource("npc")
 
+[node name="GroundShadow" type="Node2D" parent="Cristian"]
+position = Vector2(65, 10)
+script = ExtResource("ground_shadow")
+enabled = true
+radius = Vector2(112, 13)
+
 [node name="Visual" type="AnimatedSprite2D" parent="Cristian"]
 position = Vector2(0, -116)
 scale = Vector2(0.6, 0.6)
@@ -226,6 +248,11 @@ position = Vector2(0, -32)
 shape = SubResource("PlayerShape")
 
 [node name="GroundContact" type="Marker2D" parent="Arthur"]
+
+[node name="GroundShadow" type="Node2D" parent="Arthur/GroundContact"]
+position = Vector2(65, 16)
+script = ExtResource("ground_shadow")
+enabled = true
 
 [node name="VisualFacingPivot" type="Marker2D" parent="Arthur"]
 position = Vector2(0, 24)
@@ -313,7 +340,7 @@ texture_filter = 4
 [node name="CameraRig" type="Node2D" parent="Arthur"]
 script = ExtResource("6_camera")
 navigation_offset = Vector2(-120, -365)
-navigation_bottom_y = 1040.0
+navigation_bottom_y = 1055.0
 interacted_navigation_bottom_y = 1180.0
 fishing_offset = Vector2(-140, 80)
 navigation_zoom = Vector2(0.92, 0.92)
