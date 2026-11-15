@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O último pacote entregue é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, publicado via Git LFS em distributions no commit f692429, com código de c0c2232. Ele antecede as mudanças de 64a4b13 e desta revisão; atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, gerado a partir de 5a938df e incluído via Git LFS em distributions neste commit, com checksum SHA-256 ao lado. Substitui o pacote de f692429, que usava código de c0c2232. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -55,3 +55,11 @@ Na preparação de 64a4b13, sete probes passaram: DiqueWaterSurfaceProbe, Itacim
 A nova revisão de Itacimirim amplia o probe para verificar transparência da camada de nuvens, herança do céu, pausa, continuidade do ciclo, limites de deslocamento e transições da pesca. Testes sem janela não validam visualmente a composição final ou a renderização dos shaders. Nenhum novo pacote Windows foi gerado nesta preparação.
 
 Reexecução desta preparação: ItacimirimOceanSurfaceProbe passou com ITACIMIRIM_OCEAN_OK, sem erros no log .validation/commit-itacimirim-20261115/ItacimirimOceanSurfaceProbe.log. A auditoria de referências locais verificou 524 ocorrências sem recurso ausente.
+
+## Novo pacote Windows — 15/11/2026, código 5a938df
+
+Exportação Windows x86_64 concluída a partir de uma cópia dos arquivos versionados em 5a938df. Inclui a loja do Gerson, temperamentos de pesca e o novo céu/nuvens de Itacimirim. O executável separado exige TempoDePesca.pck na mesma pasta. Destino solicitado: D:\Tempo de Pesca; pasta jogável TempoDePesca-Windows-20261115 e ZIP TempoDePesca-0.1.0-alpha-windows-x86_64.zip. O mesmo ZIP entregue localmente está incluído neste commit para substituir a versão anterior no GitHub.
+
+Exportação e geração das licenças concluídas sem erro. Inicialização do executável passou, mas seu encerramento automático ainda registrou duas instâncias e um recurso não liberados. O teste do PCK carregou menu e os três mapas, conferiu a camada de nuvens de Itacimirim e terminou com WINDOWS_PACK_VALIDATION_OK, sem erros. Os testes usaram perfil isolado e não alteraram o progresso pessoal. Logs em .validation/windows-refresh-20261115. Não houve partida humana integral ou nova aprovação visual.
+
+Entrega local confirmada: ZIP de 752.762.722 bytes, integridade verificada por leitura completa e varredura sem credenciais detectadas. SHA-256: a58fab663d6d4fb2a60d6743b46a4b89a0392dd234d00757fa62b5ec16c4e4ae. Arquivos copiados para D:\Tempo de Pesca e conferidos por hash. A geração inicial foi local; em seguida, Cristian autorizou a atualização do pacote no GitHub. O envio usa Git LFS e preserva o acesso privado do repositório.

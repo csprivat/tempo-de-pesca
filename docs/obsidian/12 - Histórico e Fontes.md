@@ -58,3 +58,7 @@ Marcos posteriores à consolidação de 04/11:
 - f692429: atualização do pacote Windows via Git LFS, baseada em c0c2232.
 - 64a4b13: movimento da água nos três mapas, folhagem de Pituaçu, loja do Gerson e temperamento dos peixes.
 - Preparação de 15/11/2026: céu e nuvens separados em Itacimirim, deriva das nuvens, máscara das rochas e ajuste do mar à resolução do panorama; documentação alinhada ao estado atual.
+
+## Entrega Windows atualizada — 15/11/2026
+
+Pacote gerado com código de 5a938df, entregue em D:\Tempo de Pesca e incluído neste commit em distributions via Git LFS, por solicitação de Cristian. A atualização contém o mesmo ZIP local validado (752.762.722 bytes), checksum e registro dos testes em [[11 - Validação e Entrega Windows]]. Mantidos os avisos conhecidos de encerramento e a pendência de partida humana integral. Nenhuma arte experimental ou cache integra a entrega.
