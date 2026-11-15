@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/DiqueOrnamentalShoal.gd" id="dique_shoal"]
 [ext_resource type="Script" path="res://scripts/FishingSpot.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/DiqueBackgroundParallax.gd" id="background_parallax"]
+[ext_resource type="Script" path="res://scripts/DiqueWaterSurface.gd" id="dique_water_surface"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l1_sky.png" id="2_sky"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l2_city.png" id="3_city"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l3_shore_sparse_v2.png" id="4_shore"]
@@ -242,6 +243,9 @@ mouse_filter = 2
 [node name="StableBackground" type="Node2D" parent="."]
 z_index = -20
 script = ExtResource("background_parallax")
+
+[node name="WaterSurfaceMotion" type="Node" parent="StableBackground"]
+script = ExtResource("dique_water_surface")
 
 [node name="WorldBackdrop" type="Polygon2D" parent="StableBackground"]
 polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 1080, 0, 1080)

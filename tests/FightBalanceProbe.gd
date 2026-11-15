@@ -27,7 +27,7 @@ func _run() -> void:
 			last_stamina = profile.maximum_stamina
 			var previous_time := INF
 			for line: float in [40.0, 65.0, 100.0]:
-				var result := simulate(profile, line, true)
+				var result := simulate(profile, line, true, String(species.id))
 				check(result.success, "skillful base equipment can exhaust " + String(species.id))
 				check(result.time <= previous_time + 0.02, "better rods do not prolong the same fight " + String(species.id))
 				previous_time = result.time
@@ -47,9 +47,9 @@ func _run() -> void:
 	strong_species.fight_stamina = 14
 	var trophy := FishingFightRules.specimen_profile(strong_species, float(strong_species.max_weight))
 	for line: float in [40.0, 65.0, 100.0]:
-		var skilled := simulate(trophy, line, true)
+		var skilled := simulate(trophy, line, true, "traira")
 		check(skilled.success and skilled.time < 60.0, "largest story trophy remains beatable with line " + str(line))
-		check(not simulate(trophy, line, false).success, "continuous reeling loses even with line " + str(line))
+		check(not simulate(trophy, line, false, "traira").success, "continuous reeling loses even with line " + str(line))
 		print("FIGHT_TROPHY line=%d exhaustion_seconds=%.2f" % [line, skilled.time])
 	_test_frame_partition()
 	_test_recovery()
@@ -58,8 +58,8 @@ func _run() -> void:
 	print("FIGHT_BALANCE_OK" if failures == 0 else "FIGHT_BALANCE_FAILED")
 	get_tree().quit(0 if failures == 0 else 1)
 
-func simulate(profile: Dictionary, line: float, skilled: bool) -> Dictionary:
-	var behavior := FishingFightRules.new_behavior(12345)
+func simulate(profile: Dictionary, line: float, skilled: bool, species_id: String = "") -> Dictionary:
+	var behavior := FishingFightRules.new_behavior(12345, species_id)
 	behavior.recovery_rate = 0.011
 	behavior.recovery_remaining = float(profile.maximum_stamina) * FishingFightRules.RECOVERY_BUDGET_RATIO
 	var tension := 0.0

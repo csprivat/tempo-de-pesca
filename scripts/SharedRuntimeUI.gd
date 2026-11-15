@@ -89,6 +89,7 @@ var _quit_feedback: Label
 var _quit_confirmation: ConfirmationDialog
 var _how_to_button: Button
 var _how_to_guide
+var _gerson_shop: GersonShopView
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -208,7 +209,9 @@ func toggle_shop() -> void:
 	shop_panel.visible = true
 	_clear_shop_feedback()
 	_refresh_shop()
-	if not sell_all_button.disabled:
+	if _gerson_shop != null:
+		_gerson_shop.focus_current_tab()
+	elif not sell_all_button.disabled:
 		sell_all_button.grab_focus()
 	else:
 		worm_button.grab_focus()
@@ -510,6 +513,11 @@ func _close_how_to_play() -> void:
 		_how_to_button.grab_focus()
 
 func _build_shop_cards() -> void:
+	# Keep the working shop available until both approved production assets
+	# have been installed. Never replace approved artwork with placeholders.
+	if GersonShopView.art_available():
+		_install_gerson_shop()
+		return
 	var panel := $ShopUI/ShopPanel/Panel as PanelContainer
 	panel.offset_left = -848
 	panel.offset_right = 848
@@ -586,6 +594,13 @@ func _build_shop_cards() -> void:
 	sell_all_button.custom_minimum_size.y = 64
 	shop_feedback_label.reparent(body)
 	$ShopUI/ShopPanel/Panel/Margin/VBox/Separator.hide()
+
+func _install_gerson_shop() -> void:
+	_gerson_shop = GersonShopView.new()
+	_gerson_shop.name = "GersonShopView"
+	shop_panel.add_child(_gerson_shop)
+	_gerson_shop.build(self)
+	($ShopUI/ShopPanel/Panel as Control).hide()
 
 func _build_rod_shop_card(cards: Container, rod: Dictionary) -> void:
 	var card := PanelContainer.new()
@@ -708,19 +723,30 @@ func _refresh_shop() -> void:
 	_refresh_bait_button(artificial_button, "artificial")
 	for rod_id: String in _rod_buttons:
 		var button: Button = _rod_buttons[rod_id]
-		button.disabled = _game_state.equipped_rod_id == rod_id
-		if button.disabled:
+		var equipped: bool = _game_state.equipped_rod_id == rod_id
+		var owned: bool = _game_state.has_rod(rod_id)
+		var price := int(EquipmentRegistry.get_rod_entry(rod_id).price)
+		var affordable: bool = _game_state.money >= price
+		button.disabled = equipped or (not owned and not affordable)
+		if equipped:
 			button.text = tr("equipped")
-		elif _game_state.has_rod(rod_id):
+		elif owned:
 			button.text = tr("equip")
+		elif not affordable:
+			button.text = "%s · %d" % [tr("not_enough_money"), price]
 		else:
-			button.text = tr("buy_for") % int(EquipmentRegistry.get_rod_entry(rod_id).price)
+			button.text = tr("buy_for") % price
 
 func _refresh_bait_button(button: Button, bait_id: String) -> void:
+	var owned: bool = _game_state.has_bait(bait_id)
+	var price := int(_game_state.BAIT_PRICES.get(bait_id, 0))
+	button.disabled = _game_state.current_bait == bait_id or (not owned and _game_state.money < price)
 	if _game_state.current_bait == bait_id:
 		button.text = tr("equipped")
-	elif _game_state.has_bait(bait_id):
+	elif owned:
 		button.text = tr("equip")
+	elif _game_state.money < price:
+		button.text = "%s · %d" % [tr("not_enough_money"), price]
 	else:
 		button.text = tr("buy_for") % _game_state.BAIT_PRICES.get(bait_id, 0)
 
@@ -822,7 +848,7 @@ func _finish_shop_feedback(generation: int) -> void:
 	if generation != _shop_feedback_generation:
 		return
 	shop_feedback_label.text = ""
-	shop_feedback_label.visible = false
+	shop_feedback_label.visible = _gerson_shop != null
 	shop_feedback_label.modulate.a = 1.0
 	_shop_feedback_tween = null
 
@@ -832,5 +858,5 @@ func _clear_shop_feedback() -> void:
 		_shop_feedback_tween.kill()
 	_shop_feedback_tween = null
 	shop_feedback_label.text = ""
-	shop_feedback_label.visible = false
+	shop_feedback_label.visible = _gerson_shop != null
 	shop_feedback_label.modulate.a = 1.0

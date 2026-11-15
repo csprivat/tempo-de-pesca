@@ -1,6 +1,7 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
+[ext_resource type="Script" path="res://scripts/ItacimirimOceanSurface.gd" id="ocean_surface_motion"]
 [ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="2_controller"]
 [ext_resource type="Script" path="res://scripts/ItacimirimGroundShadow.gd" id="ground_shadow"]
 [ext_resource type="PackedScene" path="res://scenes/ArthurAct2Visual.tscn" id="3_visual"]
@@ -192,6 +193,7 @@ texture = ExtResource("7_far")
 position = Vector2(1920, 540)
 material = SubResource("OceanLayerMaterial")
 texture = ExtResource("7_far")
+script = ExtResource("ocean_surface_motion")
 
 [node name="MidCoast" type="Sprite2D" parent="Surface"]
 position = Vector2(1920, 540)
@@ -203,12 +205,14 @@ position = Vector2(1920, 540)
 texture = ExtResource("9_foam")
 
 [node name="FoamAnimatedLeft" type="Sprite2D" parent="Surface"]
+visible = false
 position = Vector2(1000, 820)
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("12_foam_left")
 hframes = 8
 
 [node name="FoamAnimatedRight" type="Sprite2D" parent="Surface"]
+visible = false
 position = Vector2(2840, 820)
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("13_foam_right")

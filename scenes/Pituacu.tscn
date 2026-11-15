@@ -1,7 +1,9 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://scripts/PituacuEnvironment.gd" id="1_environment"]
+[ext_resource type="Script" path="res://scripts/PituacuLagoonSurface.gd" id="lagoon_surface_motion"]
 [ext_resource type="Script" path="res://scripts/PituacuSurfaceLife.gd" id="surface_life"]
+[ext_resource type="Script" path="res://scripts/PituacuTreeWind.gd" id="tree_wind"]
 [ext_resource type="Shader" path="res://shaders/pituacu_day_sky.gdshader" id="day_sky"]
 [ext_resource type="Script" path="res://scripts/PituacuVegetation.gd" id="vegetation"]
 [ext_resource type="Script" path="res://scripts/PituacuRochas.gd" id="rochas"]
@@ -74,6 +76,7 @@ texture = ExtResource("pituacu_buildings")
 z_index = 0
 position = Vector2(1920, 540)
 texture = ExtResource("pituacu_far")
+script = ExtResource("lagoon_surface_motion")
 
 [node name="MidOppositeShore" type="Sprite2D" parent="SurfaceArt"]
 z_index = 1
@@ -112,6 +115,7 @@ scale = Vector2(1.767956, 1.491713)
 texture = ExtResource("pituacu_bank")
 
 [node name="PauBrasil" type="Sprite2D" parent="SurfaceArt/PlayableBankTree"]
+script = ExtResource("tree_wind")
 position = Vector2(-514.72, -0.67)
 scale = Vector2(0.2885, 0.3419)
 texture = ExtResource("pituacu_tree")

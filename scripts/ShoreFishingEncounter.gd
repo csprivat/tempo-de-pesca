@@ -850,8 +850,8 @@ func process_hook(delta: float) -> StringName:
 	return result
 
 func begin_fight() -> void:
-	fight_behavior = FishingFightRules.new_behavior()
 	assert(selected_fish != null and is_instance_valid(selected_fish))
+	fight_behavior = FishingFightRules.new_behavior(-1, String(selected_fish.species_data.get("id", "")))
 	line_tension = 0.0
 	var profile := selected_fish.get_fight_profile()
 	fish_fight_strength = float(profile.strength)

@@ -19,13 +19,13 @@ const RARITY_FIGHT_FACTORS: Dictionary = {
 }
 
 ## Per-capture random stream, retained across frames (never rerolled per tick).
-static func new_behavior(seed_value: int = -1) -> Dictionary:
+static func new_behavior(seed_value: int = -1, species_id: String = "") -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	if seed_value < 0:
 		rng.randomize()
 	else:
 		rng.seed = seed_value
-	var behavior := {"rng": rng}
+	var behavior := {"rng": rng, "species_id": species_id}
 	_roll_phase(behavior, ResistanceState.OPPORTUNITY)
 	return behavior
 
@@ -36,6 +36,23 @@ static func _roll_phase(behavior: Dictionary, state: int) -> void:
 	behavior.intensity = rng.randf_range(1.15, 1.85) if resisting else rng.randf_range(0.8, 1.05)
 	behavior.escape_angle = rng.randf_range(-0.85, 0.85)
 	behavior.motion_phase = rng.randf_range(0.0, TAU)
+	# Cadence and pressure specialize the shared fight, never specimen stats.
+	# Every burst is followed by a readable opportunity to reel.
+	match String(behavior.get("species_id", "")):
+		"corre_costa":
+			behavior.duration = rng.randf_range(0.45, 0.75) if resisting else rng.randf_range(0.65, 1.0)
+			behavior.intensity = rng.randf_range(1.15, 1.4) if resisting else rng.randf_range(0.8, 0.95)
+			behavior.escape_angle = rng.randf_range(-0.45, 0.45)
+		"pampo_galhudo":
+			behavior.duration = rng.randf_range(0.75, 1.15) if resisting else rng.randf_range(1.4, 2.0)
+			behavior.intensity = rng.randf_range(1.65, 1.95) if resisting else rng.randf_range(0.8, 0.95)
+		"bagre_bandeira":
+			behavior.duration = rng.randf_range(1.65, 2.2) if resisting else rng.randf_range(1.3, 1.75)
+			behavior.intensity = rng.randf_range(1.15, 1.35) if resisting else rng.randf_range(0.9, 1.0)
+			behavior.escape_angle = rng.randf_range(-0.3, 0.3)
+		"traira":
+			behavior.duration = rng.randf_range(0.65, 0.95) if resisting else rng.randf_range(1.8, 2.4)
+			behavior.intensity = rng.randf_range(1.8, 2.05) if resisting else rng.randf_range(0.7, 0.85)
 
 ## Species defines temperament; rarity adds a modest premium; actual weight
 ## varies continuously within the species range. Size class already determines

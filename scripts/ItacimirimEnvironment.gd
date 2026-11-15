@@ -5,7 +5,6 @@ const MARE_MANSA_CUTSCENE_SCENE: PackedScene = preload(
 	"res://scenes/MareMansaCutscene.tscn"
 )
 
-@export var foam_fps: float = 3.5
 @export var far_parallax: float = 0.10
 @export var ocean_parallax: float = 0.30
 @export var coast_parallax: float = 0.55
@@ -32,7 +31,6 @@ const MARE_MANSA_CUTSCENE_SCENE: PackedScene = preload(
 @onready var fabio_idle: AnimatedSprite2D = $Fabio/Idle
 
 var _base_positions: Dictionary = {}
-var _elapsed: float = 0.0
 var _water_tween: Tween
 var _runtime_ui_modal_locked: bool = false
 var _mare_mansa_cutscene: MareMansaCutscene = null
@@ -58,15 +56,9 @@ func _ready() -> void:
 	fabio_idle.play(&"idle")
 	call_deferred("_resume_pending_mare_mansa_cutscene")
 
-func _process(delta: float) -> void:
-	_elapsed += delta
-	foam_left.frame = int(floor(_elapsed * foam_fps)) % 8
-	foam_right.frame = (int(floor(_elapsed * foam_fps)) + 3) % 8
-	# The effects fade with the surface view, but have independent wave cycles.
-	for index in range(2):
-		var foam: Sprite2D = foam_left if index == 0 else foam_right
-		var phase := _elapsed * foam_fps / 8.0 + float(index) * 3.0 / 8.0
-		foam.modulate.a = static_foam.modulate.a * (0.55 - 0.25 * cos(phase * TAU))
+func _process(_delta: float) -> void:
+	# The broad foam overlays painted translucent water over solid rocks.
+	# They remain hidden; water movement is owned by the background ocean shader.
 	_update_parallax()
 
 func _on_catch_committed(catch_context: Dictionary) -> void:

@@ -119,3 +119,8 @@ ui_rod_level_2,Resistência 65 · Mais margem contra peixes fortes,Strength 65 �
 ui_rod_level_3,Resistência 100 · Preparada para lutas exigentes,Strength 100 · Built for demanding fights
 ui_rod_strength,Resistência da linha: %d,Line strength: %d
 ui_rod_save_failed,Não foi possível salvar a vara. Tente novamente.,Could not save the rod. Please try again.
+ui_gerson_shop,Loja do Gerson,Gerson’s Shop
+ui_shop_sell_tab,Vender peixes,Sell fish
+ui_shop_permanent_bait,Desbloqueio permanente · sem custo por uso,Permanent unlock · no per-use cost
+ui_shop_keyboard_hints,Teclado e mouse: setas / Tab selecionar · Clique / Enter confirmar · Esc voltar,Keyboard and mouse: arrows / Tab select · Click / Enter confirm · Esc back
+ui_shop_xbox_hints,Controle Xbox: direcional / analógico selecionar · A confirmar · B voltar,Xbox controller: D-pad / stick select · A confirm · B back

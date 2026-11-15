@@ -60,6 +60,22 @@ func run() -> void:
 			check(absf(whole.line_tension - split.line_tension) < 0.01, "random pressure frame independence")
 			check(absf(whole.fish_stamina - split.fish_stamina) < 0.01, "random stamina frame independence")
 	check(not is_equal_approx(integrate(1, 720).line_tension, integrate(2, 720).line_tension), "different captures have different pressure")
+	for species_id in ["corre_costa", "pampo_galhudo", "bagre_bandeira", "traira"]:
+		for seed_value in range(10):
+			var whole := integrate(seed_value, 1, species_id)
+			for fps in [30, 60, 120]:
+				var split := integrate(seed_value, fps * 12, species_id)
+				check(absf(whole.line_tension - split.line_tension) < 0.01, species_id + " pressure frame independence")
+				check(absf(whole.fish_stamina - split.fish_stamina) < 0.01, species_id + " stamina frame independence")
+			var temperament := FishingFightRules.new_behavior(seed_value, species_id)
+			var opening := float(temperament.duration)
+			FishingFightRules._roll_phase(temperament, FishingFightRules.ResistanceState.RESISTING)
+			if species_id == "corre_costa":
+				check(opening <= 1.0 and temperament.duration <= 0.75, "corre-costa short frequent movements")
+			elif species_id == "bagre_bandeira":
+				check(temperament.duration >= 1.65 and temperament.intensity <= 1.35, "bagre sustained pressure")
+			else:
+				check(opening > temperament.duration and temperament.intensity >= 1.65, species_id + " burst followed by recovery window")
 	var behavior := FishingFightRules.new_behavior(12)
 	behavior.duration = 1.5
 	behavior.intensity = 1.4
@@ -71,8 +87,8 @@ func run() -> void:
 	print("FISH_FIGHT_RANDOM_OK" if failures == 0 else "FISH_FIGHT_RANDOM_FAILED")
 	quit(0 if failures == 0 else 1)
 
-func integrate(seed_value: int, ticks: int) -> Dictionary:
-	var behavior := FishingFightRules.new_behavior(seed_value)
+func integrate(seed_value: int, ticks: int, species_id: String = "") -> Dictionary:
+	var behavior := FishingFightRules.new_behavior(seed_value, species_id)
 	var result := {"resistance_state": 0, "resistance_elapsed": 0.0, "line_tension": 0.0, "fish_stamina": 1000.0}
 	for tick in range(ticks):
 		result = FishingFightRules.advance(12.0 / ticks, true, 8.0, 10000.0, result.resistance_state, result.resistance_elapsed, result.line_tension, result.fish_stamina, 1000.0, 0.0, behavior)
