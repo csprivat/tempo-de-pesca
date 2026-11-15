@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -31,3 +31,9 @@ Não declarar tradução integral concluída: falas de PituacuCutscene e textos 
 ## Limites
 
 Não há comprovação de opções implementadas de tamanho de fonte ajustável, alto contraste, remapeamento, caderno independente ou galeria de replay. Resolução-base 1920×1080; documentos registram revisões de interface em 1280×720 e 1920×1080. Proporções adicionais e controle físico ainda precisam de conferência na entrega. Testes de eventos simulados não equivalem a ensaio com controle real.
+
+## Loja do Gerson — revisão de 15/11/2026
+
+GersonShopView apresenta a loja com fundo e personagem próprios e três abas. A abertura direciona o foco à aba atual. A interface compartilhada mantém o fluxo de venda, equipamentos e mensagens; se as duas artes exigidas não estiverem disponíveis, preserva a apresentação anterior.
+
+Varas e iscas já equipadas ficam indisponíveis para nova seleção. Compras sem saldo suficiente ficam desabilitadas e exibem a indicação de saldo insuficiente junto ao preço; itens já adquiridos continuam equipáveis sem nova cobrança. Foram acrescentados textos PT-BR/EN para a loja. Isso não encerra as pendências de tradução do final do jogo.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/ItacimirimOceanSurface.gd" id="ocean_surface_motion"]
@@ -8,7 +8,9 @@
 [ext_resource type="Script" path="res://scripts/ArthurFishingFoundation.gd" id="4_fishing"]
 [ext_resource type="Script" path="res://scripts/TrajectoryPreview.gd" id="5_preview"]
 [ext_resource type="Script" path="res://scripts/ItacimirimCameraController.gd" id="6_camera"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_far_sky_ocean_v1.png" id="7_far"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_clear_sky_ocean_v2.png" id="7_far"]
+[ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_clouds_v2.png" id="cloud_texture"]
+[ext_resource type="Script" path="res://scripts/ItacimirimCloudDrift.gd" id="cloud_drift"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_mid_coast_v1.png" id="8_mid"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_near_foam_v2.png" id="9_foam"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_2/landscape/itacimirim/surface/parallax/itacimirim_near_playable_ground_v1.png" id="10_ground"]
@@ -33,6 +35,7 @@
 [ext_resource type="Script" path="res://scripts/FabioVisual.gd" id="fabio_visual"]
 [ext_resource type="Shader" path="res://shaders/ocean_horizon_layer.gdshader" id="ocean_mask"]
 [ext_resource type="Shader" path="res://shaders/coastal_surface_clip.gdshader" id="surface_clip"]
+[ext_resource type="Shader" path="res://shaders/itacimirim_coast_rocks.gdshader" id="coast_rocks"]
 [ext_resource type="Shader" path="res://shaders/itacimirim_underwater_light.gdshader" id="underwater_light"]
 
 [sub_resource type="FastNoiseLite" id="UnderwaterLightNoise"]
@@ -54,6 +57,9 @@ shader = ExtResource("surface_clip")
 
 [sub_resource type="ShaderMaterial" id="OceanLayerMaterial"]
 shader = ExtResource("ocean_mask")
+
+[sub_resource type="ShaderMaterial" id="CoastRocksMaterial"]
+shader = ExtResource("coast_rocks")
 
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(40, 64)
@@ -186,17 +192,24 @@ z_index = -1
 
 [node name="FarSkyOcean" type="Sprite2D" parent="Surface"]
 position = Vector2(1920, 540)
+scale = Vector2(1.7679558, 1.4917127)
 material = SubResource("SkyLayerMaterial")
 texture = ExtResource("7_far")
 
+[node name="Clouds" type="Sprite2D" parent="Surface/FarSkyOcean"]
+texture = ExtResource("cloud_texture")
+script = ExtResource("cloud_drift")
+
 [node name="FarOcean" type="Sprite2D" parent="Surface"]
 position = Vector2(1920, 540)
+scale = Vector2(1.7679558, 1.4917127)
 material = SubResource("OceanLayerMaterial")
 texture = ExtResource("7_far")
 script = ExtResource("ocean_surface_motion")
 
 [node name="MidCoast" type="Sprite2D" parent="Surface"]
 position = Vector2(1920, 540)
+material = SubResource("CoastRocksMaterial")
 texture = ExtResource("8_mid")
 
 [node name="StaticFoam" type="Sprite2D" parent="Surface"]

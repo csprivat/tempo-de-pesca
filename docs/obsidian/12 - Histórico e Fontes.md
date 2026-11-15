@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -46,3 +46,15 @@ Fontes locais consultadas: README.md, LICENSE.md, project.godot, export_presets.
 ## Preservação
 
 Antes de gravar, a revisão cria cópia byte a byte das 18 notas originais em Histórico documental/Antes da atualização de 2026-11-04, preservando subpastas. Um manifesto registra hashes e a lista de arquivos atualizados. Os documentos técnicos antigos dos atos I/II permanecem acessíveis com aviso de alcance e atualização de estado. Seu conteúdo não deve prevalecer sobre os deltas atuais.
+
+## Revisão contínua por commit — decisão de 15/11/2026
+
+Por solicitação de Cristian, cada commit deve ser precedido de revisão e atualização da documentação em docs/obsidian. Registrar comportamento final, mudanças relevantes, evidências efetivamente executadas e limitações; incluir as notas no mesmo commit. A regra operacional está em AGENTS.md na raiz. As cópias em Histórico documental permanecem como registros históricos, sem reescrita a cada revisão.
+
+Marcos posteriores à consolidação de 04/11:
+
+- e1aa1cc: apresentação ilustrada dentro do repositório privado, preservando a surpresa do presente; não é GitHub Pages público.
+- c0c2232: melhorias de contato com a água, sombras e ambiente de Pituaçu.
+- f692429: atualização do pacote Windows via Git LFS, baseada em c0c2232.
+- 64a4b13: movimento da água nos três mapas, folhagem de Pituaçu, loja do Gerson e temperamento dos peixes.
+- Preparação de 15/11/2026: céu e nuvens separados em Itacimirim, deriva das nuvens, máscara das rochas e ajuste do mar à resolução do panorama; documentação alinhada ao estado atual.

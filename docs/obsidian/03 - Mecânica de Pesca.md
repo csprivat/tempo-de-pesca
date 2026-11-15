@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -39,3 +39,9 @@ Atualização importante em relação aos GDDs antigos e a trechos de BALANCEAME
 Fisgada perdida, fuga, ruptura, cancelamento e captura têm limpeza do estado. Apenas captura confirmada entra no inventário. Descoberta/recorde é diferente do espécime vendável; vender não apaga descoberta. Commit, salvamento e recompensas narrativas precisam respeitar idempotência.
 
 Fontes: scripts/FishingFightRules.gd, FishingSpot.gd, ShoreFishingEncounter.gd, FishingCatchTransaction.gd, HowToPlay.gd; [[10 - Economia e Equipamentos]] e [[11 - Validação e Entrega Windows]].
+
+## Temperamento por espécie nas margens — 15/11/2026
+
+ShoreFishingEncounter fornece o identificador da espécie a FishingFightRules.new_behavior. Corre-costa usa alternâncias curtas; pampo-galhudo combina resistência intensa com oportunidades maiores; bagre-bandeira mantém resistência prolongada e menos lateral; traíra alterna arrancadas fortes e janelas amplas de recolhimento. A diferenciação modifica duração, intensidade e direção das fases, sem sortear novamente atributos do espécime. Cada resistência é seguida por uma oportunidade.
+
+As faixas gerais descritas acima continuam sendo o padrão para espécies sem especialização; não são limites universais para essas quatro espécies. A alteração do identificador foi integrada ao encontro de margem, sem presumir a mesma especialização no fluxo do barco.

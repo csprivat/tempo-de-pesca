@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -7,6 +7,10 @@ status: documentação consolidada
 # Tempo de Pesca — GDD consolidado
 
 Revisão documental 2 — 04/11/2026. O nome de arquivo v1.0 foi preservado para os links existentes; não é o número da versão distribuída do jogo. Substitui a consolidação limitada ao ATO I de 18/08/2026. O texto anterior integral está em Histórico documental.
+
+## Revisão de 15/11/2026
+
+Documentação passa a ser revisada e atualizada em cada commit. O acabamento atual inclui água animada nos três cenários, folhagem de Pituaçu, loja do Gerson, temperamentos de peixes nas margens e nuvens independentes em Itacimirim. Detalhes e limites nas notas [[03 - Mecânica de Pesca]], [[04 - Direção de Arte]], [[06 - UI-UX]], [[11 - Validação e Entrega Windows]] e [[12 - Histórico e Fontes]]. O pacote Windows distribuído ainda corresponde a uma revisão anterior do código.
 
 ## Visão e princípios
 

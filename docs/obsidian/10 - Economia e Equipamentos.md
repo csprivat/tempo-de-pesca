@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -32,3 +32,7 @@ Varas compradas são equipadas; trocar para uma já adquirida é gratuito. Receb
 EconomyProbe, RodProgressionProbe e FightBalanceProbe passaram na bateria executada em 04/11/2026. Incluem venda, compras, persistência/rollback, perfis e efeitos do equipamento. O ritmo em minutos ainda precisa de avaliação humana; consistência matemática não prova que a progressão esteja divertida.
 
 Referências: docs/ECONOMIA.md, docs/BALANCEAMENTO_BRIGA.md e código atual. Ver [[03 - Mecânica de Pesca]] para a variação de fases que atualiza o relato antigo de cadência fixa.
+
+## Apresentação das compras — 15/11/2026
+
+A loja do Gerson usa artes próprias e abas. SharedRuntimeUI bloqueia a compra de varas e iscas quando o saldo é insuficiente, informa o preço e distingue itens equipados, adquiridos e ainda compráveis. Esta revisão altera a apresentação e disponibilidade dos botões, sem redefinir a tabela de preços. Ver [[06 - UI-UX]].

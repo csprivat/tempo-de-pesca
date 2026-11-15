@@ -19,8 +19,10 @@ void vertex() {
 void fragment() {
 	float ocean_mask = smoothstep(650.0 / 1080.0, 690.0 / 1080.0, UV.y);
 	float lower_mask = 1.0 - lower_clip_strength * smoothstep(930.0 / 1080.0, 950.0 / 1080.0, UV.y);
-	vec2 p = UV / TEXTURE_PIXEL_SIZE;
-	vec2 dimensions = 1.0 / TEXTURE_PIXEL_SIZE;
+	// Reference world dimensions keep masks and wave amplitudes unchanged
+	// when the approved panorama is imported at a different pixel resolution.
+	vec2 dimensions = vec2(3840.0, 1080.0);
+	vec2 p = UV * dimensions;
 	// Keep the horizon and sky still; movement grows gently toward the viewer.
 	// The visible band behind Arthur is mostly Y=690..900, not the bottom
 	// of the panorama. Reach useful amplitude there, keeping the horizon fixed.
@@ -32,7 +34,7 @@ void fragment() {
 	float detail = sin(p.y * 0.12 - p.x * 0.014 + water_clock * 1.05);
 	vec2 offset = vec2(broad * 0.75 + detail * 0.25, detail * 0.18)
 		* amplitude_pixels * mask;
-	vec2 sample_uv = clamp(UV + offset * TEXTURE_PIXEL_SIZE,
+	vec2 sample_uv = clamp(UV + offset / dimensions,
 		TEXTURE_PIXEL_SIZE * 0.5, vec2(1.0) - TEXTURE_PIXEL_SIZE * 0.5);
 	vec4 original = texture(TEXTURE, UV);
 	vec4 water = texture(TEXTURE, sample_uv);

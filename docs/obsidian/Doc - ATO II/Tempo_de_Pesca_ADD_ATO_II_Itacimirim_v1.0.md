@@ -1,3 +1,6 @@
+> [!important] Revisão de 15/11/2026
+> Itacimirim agora usa céu/mar sem nuvens e uma camada transparente de nuvens com deriva horizontal, pausa e transparência compartilhadas com o céu. O mar conserva referência espacial de 3840×1080, e a faixa distante de rochas à esquerda/centro recebe recorte seletivo. Ver [[04 - Direção de Arte]] e [[11 - Validação e Entrega Windows]] para estado e evidências atuais. O conteúdo técnico antigo abaixo permanece histórico.
+
 > [!important] Alcance atualizado em 04/11/2026
 > Este documento preserva o marco técnico anterior do ato. Não é uma descrição integral da versão atual. Em divergências, consultar [[Tempo_de_Pesca_GDD_v1.0]] e as notas consolidadas. O original sem este aviso foi preservado em Histórico documental.
 

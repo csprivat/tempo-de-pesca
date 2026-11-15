@@ -34,6 +34,12 @@ func run() -> void:
 	get_tree().current_scene = scene
 	await settle()
 	var ocean := scene.far_ocean as ItacimirimOceanSurface
+	var clouds := scene.get_node("Surface/FarSkyOcean/Clouds") as Sprite2D
+	check(clouds.texture.get_image().get_format() == Image.FORMAT_RGBA8, "cloud layer has real alpha")
+	check(clouds.get_parent() == scene.far_sky, "clouds inherit sky parallax and fishing fade")
+	check(clouds.cloud_clock > 0.0 and clouds.position.x > 0.0, "cloud drift advances")
+	var cloud_clock: float = clouds.cloud_clock
+	var cloud_position := clouds.position
 	check(ocean != null and ocean.water_clock > 0.0, "ocean uses advancing pausable clock")
 	check(ocean.material != scene.far_sky.material, "sky remains separate")
 	check(bool(ocean.panorama_material.get_shader_parameter("panorama_base")), "underlying panorama keeps its sky visible")
@@ -46,7 +52,18 @@ func run() -> void:
 	get_tree().paused = true
 	await settle()
 	check(is_equal_approx(clock, ocean.water_clock), "pause freezes ocean")
+	check(is_equal_approx(cloud_clock, clouds.cloud_clock), "pause freezes cloud clock")
+	check(clouds.position == cloud_position, "pause freezes cloud position")
 	get_tree().paused = false
+	# Sample a complete long cycle without waiting three real minutes.
+	clouds.set_process(false)
+	for step in range(720):
+		var previous: Vector2 = clouds.position
+		clouds._process(0.25)
+		check(absf(clouds.position.x) <= clouds.amplitude_pixels + 0.001, "cloud drift remains bounded")
+		check(absf(clouds.position.x - previous.x) < 0.13, "cloud cycle has no jump")
+		check(is_zero_approx(clouds.position.y), "clouds have no vertical bob")
+	clouds.set_process(true)
 	ocean.enabled = false
 	await settle()
 	check(is_equal_approx(clock, ocean.water_clock), "disabled effect freezes clock")
@@ -84,7 +101,7 @@ func run() -> void:
 			for x in range(0, second.get_width(), 4):
 				if first.get_pixel(x, y) != second.get_pixel(x, y):
 					changed += 1
-					var source_pixel := inverse * Vector2(x, y) + ocean.texture.get_size() * 0.5
+					var source_pixel := (inverse * Vector2(x, y) / ocean.texture.get_size() + Vector2(0.5, 0.5)) * Vector2(3840, 1080)
 					if source_pixel.y <= 690.0:
 						protected_changed += 1
 		check(changed > 30, "rendered ocean visibly animates")
@@ -117,6 +134,7 @@ func run() -> void:
 	check(scene.underwater.visible, "cast reveals underwater")
 	check(is_equal_approx(float(ocean.ocean_material.get_shader_parameter("lower_clip_strength")), 1.0), "shoreline clipping survives ocean animation")
 	check(is_equal_approx(ocean.modulate.a, 0.30), "surface fades during fishing")
+	check(is_equal_approx(clouds.get_parent().modulate.a, 0.30), "clouds share fishing fade")
 	check(is_equal_approx(scene.mid_coast.modulate.a, 1.0), "rocks remain opaque")
 	check(not scene.foam_left.visible and not scene.foam_right.visible, "cast cannot restore bad foam overlays")
 	if DisplayServer.get_name() != "headless":
@@ -124,6 +142,7 @@ func run() -> void:
 	scene.fishing.cancel_fishing()
 	await get_tree().create_timer(0.8).timeout
 	check(is_equal_approx(ocean.modulate.a, 1.0), "surface restores on return")
+	check(is_equal_approx(clouds.get_parent().modulate.a, 1.0), "clouds restore with sky on return")
 	check(not scene.foam_left.visible and not scene.foam_right.visible, "return cannot restore bad foam overlays")
 	check(is_equal_approx(float(ocean.ocean_material.get_shader_parameter("lower_clip_strength")), 1.0), "post-interaction coastline preserved")
 	if DisplayServer.get_name() != "headless":

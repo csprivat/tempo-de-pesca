@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -31,3 +31,11 @@ Créditos finais usam fotos reais e vídeo memoria.ogv; o encerramento de Pitua�
 Recursos por ato em assets/acts; itens compartilhados em assets/shared. assets/README.md orienta organização. Ajustes visuais devem preservar composição aprovada, transparência, contatos de mãos/vara e legibilidade. Não aplicar automaticamente as escalas e parâmetros numéricos antigos de julho a todos os mapas. A verificação geométrica não substitui avaliação em movimento.
 
 Referências técnicas: docs/DIQUE_PARALLAX.md, ITACIMIRIM_PARALLAX.md, PLANO_ATO_III_PITUACU.md, ATO_III_DESENVOLVIMENTO.md e MAPA_REGIONAL_INTERFACE.md.
+
+## Acabamento de ambientes — 15/11/2026
+
+Dique e Pituaçu possuem movimento de superfície da água por shader, com relógio controlado pelo jogo. A árvore de Pituaçu mantém a arte base estática e anima grupos de folhas com a textura pau_brasil_folhas_camadas_v1.png.
+
+Itacimirim agora separa o panorama de céu/mar sem nuvens (itacimirim_clear_sky_ocean_v2.png) da camada transparente itacimirim_clouds_v2.png. ItacimirimCloudDrift aplica deslocamento horizontal limitado, com amplitude local de 14 pixels e ciclo de 180 segundos; a camada acompanha parallax, pausa e transparência do céu durante a pesca. A lua não é deslocada por esse script. As máscaras e amplitudes do mar usam referência de 3840×1080, preservando o enquadramento com a nova resolução das imagens. Um shader recorta a faixa distante de rochas à esquerda/centro, preservando as demais áreas da costa. As espumas animadas antigas continuam ocultas.
+
+Artes experimentais da margem de Pituaçu e materiais de impressão locais não estão integrados às cenas deste commit e não compõem esta atualização.

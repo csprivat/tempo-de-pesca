@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-15
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-builds/TempoDePesca-0.1.0-alpha-windows-x86_64.zip; executável e PCK em builds/windows. Ambos precisam permanecer juntos. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O último pacote entregue é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, publicado via Git LFS em distributions no commit f692429, com código de c0c2232. Ele antecede as mudanças de 64a4b13 e desta revisão; atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -47,3 +47,11 @@ builds/TempoDePesca-kit-Steam.zip e builds/steam-artwork contêm material para a
 Partida humana integral do pacote final no computador de destino; controle físico; leitura em tela; áudio; reprodução completa de vídeos/créditos; salvar/fechar/continuar; atualização preservando progresso. Verificar correspondência do pacote com o estado de código escolhido para entrega. Não houve nova exportação nesta revisão documental.
 
 Avisos históricos de recursos apareceram em alguns percursos mínimos e foram corrigidos em outros: não concluir que existe vazamento universal nem que toda a aplicação está livre deles. A ausência de erro nesta bateria vale para os percursos executados.
+
+## Revisão funcional de 15/11/2026
+
+Na preparação de 64a4b13, sete probes passaram: DiqueWaterSurfaceProbe, ItacimirimOceanSurfaceProbe, PituacuLagoonSurfaceProbe, PituacuTreeWindProbe, GersonShopProbe, FightBalanceProbe e FishFightRandomProbe. Logs locais em .validation/commit-20261115. A verificação da árvore registrou quatro instâncias e dois recursos ainda em uso ao encerrar, apesar do resultado funcional PITUACU_TREE_WIND_OK. Não considerar esse aviso resolvido.
+
+A nova revisão de Itacimirim amplia o probe para verificar transparência da camada de nuvens, herança do céu, pausa, continuidade do ciclo, limites de deslocamento e transições da pesca. Testes sem janela não validam visualmente a composição final ou a renderização dos shaders. Nenhum novo pacote Windows foi gerado nesta preparação.
+
+Reexecução desta preparação: ItacimirimOceanSurfaceProbe passou com ITACIMIRIM_OCEAN_OK, sem erros no log .validation/commit-itacimirim-20261115/ItacimirimOceanSurfaceProbe.log. A auditoria de referências locais verificou 524 ocorrências sem recurso ausente.
