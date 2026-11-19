@@ -8,8 +8,7 @@ func configure(title: String, label_left: bool = false) -> void:
 	var label := Label.new()
 	label.text = title
 	label.position = Vector2(20, -14)
-	label.add_theme_font_size_override("font_size", 20)
-	label.add_theme_color_override("font_color", Color("e2d6b2"))
+	UISkin.menu_command_text(label, 20, UISkin.MENU_MUTED)
 	label.add_theme_color_override("font_outline_color", Color(0.06, 0.18, 0.18, 0.85))
 	label.add_theme_constant_override("outline_size", 5)
 	if label_left:

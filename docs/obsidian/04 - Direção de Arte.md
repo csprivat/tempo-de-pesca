@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-18
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -39,3 +39,10 @@ Dique e Pituaçu possuem movimento de superfície da água por shader, com reló
 Itacimirim agora separa o panorama de céu/mar sem nuvens (itacimirim_clear_sky_ocean_v2.png) da camada transparente itacimirim_clouds_v2.png. ItacimirimCloudDrift aplica deslocamento horizontal limitado, com amplitude local de 14 pixels e ciclo de 180 segundos; a camada acompanha parallax, pausa e transparência do céu durante a pesca. A lua não é deslocada por esse script. As máscaras e amplitudes do mar usam referência de 3840×1080, preservando o enquadramento com a nova resolução das imagens. Um shader recorta a faixa distante de rochas à esquerda/centro, preservando as demais áreas da costa. As espumas animadas antigas continuam ocultas.
 
 Artes experimentais da margem de Pituaçu e materiais de impressão locais não estão integrados às cenas deste commit e não compõem esta atualização.
+
+## Integração visual — 18/11/2026
+
+- Itacimirim: o material local de Arthur e Fábio reduz os realces quentes e integra as sombras à luz noturna. As sombras de contato foram ajustadas junto aos pés. Os sprites originais foram preservados.
+- Pituaçu: reflexos e ondulações acompanham os pedalinhos na lagoa, usando as texturas existentes e efeitos nativos do Godot.
+- Loja do Gerson: os materiais das imagens aproximam o brilho, o contraste e a saturação do retrato, cenário e itens. A apresentação do catálogo usa divisórias discretas e conserva espaço para mensagens sem deslocar os controles.
+- Mapa regional: a arte original recebe água em vista de topo com ondulações que se cruzam e espuma nas cristas. A máscara protege o litoral e a moldura. Ver [[06 - UI-UX]].

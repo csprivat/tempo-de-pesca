@@ -6,7 +6,12 @@ signal close_requested
 
 @onready var entries_container: VBoxContainer = $CenterContainer/PanelContainer/MarginContainer/VBox/Entries
 @onready var btn_back: Button = $CenterContainer/PanelContainer/MarginContainer/VBox/BtnBack
+const DestinationMarker = preload("res://scripts/MapDestinationMarker.gd")
+const Motion = preload("res://scripts/UIMotion.gd")
 const MAP_ART: Texture2D = preload("res://assets/shared/ui/maps/salvador_litoral_norte_v3.png")
+const OCEAN_MASK: Texture2D = preload("res://assets/shared/ui/maps/salvador_litoral_norte_v3_ocean_mask.png")
+const OCEAN_SHADER := preload("res://shaders/map_ocean_surface.gdshader")
+const OCEAN_PERIOD_SECONDS := 60.0
 const MAP_POINTS := {
 	"dique_do_tororo": Vector2(0.440, 0.733),
 	"itacimirim": Vector2(0.880, 0.145),
@@ -26,6 +31,8 @@ const COASTAL_LOCALITIES := [
 ]
 var _map_canvas: Control
 var _map_image: TextureRect
+var _ocean_material: ShaderMaterial
+var _ocean_cycle := 0.0
 var _map_markers: Dictionary = {}
 var _map_title: Label
 var _landmark_nodes: Array[Control] = []
@@ -43,13 +50,13 @@ const PRESENTATION_AVAILABLE: String = "available"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	theme = UISkin.THEME
-	UISkin.scrim(self)
+	theme = UISkin.menu_theme()
+	# Fill the viewport consistently even where the map art leaves a margin.
+	UISkin.scrim(self, Color(UISkin.MENU_COMMAND_INK, 1.0))
 	var title := $CenterContainer/PanelContainer/MarginContainer/VBox/Title as Label
 	title.text = tr("ui_select_map")
-	UISkin.title(title, 40)
+	UISkin.menu_title(title, 40)
 	btn_back.text = tr("back")
-	UISkin.secondary(btn_back)
 	btn_back.pressed.connect(_on_back_pressed)
 	_build_map_presentation()
 
@@ -66,13 +73,18 @@ func _build_map_presentation() -> void:
 	_map_image.stretch_mode = TextureRect.STRETCH_SCALE
 	_map_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_map_canvas.add_child(_map_image)
+	Motion.load_preferences()
+	set_process(not Motion.reduced)
+	if not Motion.reduced:
+		_ocean_material = ShaderMaterial.new()
+		_ocean_material.shader = OCEAN_SHADER
+		_ocean_material.set_shader_parameter("ocean_mask", OCEAN_MASK)
+		_map_image.material = _ocean_material
 	_ocean_label = Label.new()
 	_ocean_label.name = "AtlanticOceanLabel"
 	_ocean_label.text = "Atlantic Ocean" if TranslationServer.get_locale().begins_with("en") else "Oceano Atlântico"
-	_ocean_label.add_theme_font_override("font", preload("res://assets/shared/ui/fonts/grenze_variable.ttf"))
-	_ocean_label.add_theme_font_size_override("font_size", 38)
-	_ocean_label.add_theme_color_override("font_color", Color("ead9ad"))
-	_ocean_label.add_theme_color_override("font_outline_color", Color("183c38"))
+	UISkin.menu_command_text(_ocean_label, 34, UISkin.MENU_MUTED)
+	_ocean_label.add_theme_color_override("font_outline_color", UISkin.MENU_COMMAND_INK)
 	_ocean_label.add_theme_constant_override("outline_size", 2)
 	_ocean_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_ocean_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -97,16 +109,24 @@ func _build_map_presentation() -> void:
 		_landmark_nodes.append(decoration)
 	_map_title = Label.new()
 	_map_title.text = tr("ui_select_map")
-	UISkin.title(_map_title, 38)
-	_map_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UISkin.menu_command_text(_map_title, 36)
+	_map_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_map_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_map_title.add_theme_stylebox_override("normal", UISkin.box(0.9, 12))
-	_map_title.add_theme_constant_override("outline_size", 4)
+	var title_backdrop := UISkin.menu_command_backdrop()
+	title_backdrop.bg_color.a = 0.70
+	_map_title.add_theme_stylebox_override("normal", title_backdrop)
 	_map_canvas.add_child(_map_title)
 	btn_back.reparent(_map_canvas)
+	btn_back.add_theme_font_size_override("font_size", 28)
 	btn_back.custom_minimum_size = Vector2(220, 56)
 	resized.connect(_layout_map)
 	_layout_map()
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	_ocean_cycle = fposmod(_ocean_cycle + delta / OCEAN_PERIOD_SECONDS, 1.0)
+	_ocean_material.set_shader_parameter("ocean_cycle", _ocean_cycle)
 
 func _layout_map() -> void:
 	if _map_image == null:
@@ -134,7 +154,8 @@ func _layout_map() -> void:
 	_map_title.position = origin + Vector2(32, 24) * scale_factor
 	_map_title.size = Vector2(380, 58) * scale_factor
 	btn_back.position = origin + Vector2(32, art_size.y - 90) * scale_factor
-	btn_back.size = Vector2(220, 56) * scale_factor
+	btn_back.scale = Vector2.ONE * scale_factor
+	btn_back.size = Vector2(220, 56)
 	for map_id: String in _map_markers:
 		var marker: Button = _map_markers[map_id]
 		var point: Vector2 = MAP_POINTS[map_id]
@@ -183,6 +204,7 @@ func set_interaction_enabled(enabled: bool) -> void:
 	btn_back.disabled = not enabled
 	for button: Button in _entry_buttons:
 		button.disabled = not enabled or button.get_meta("selectable", false) == false
+		(button as DestinationMarker).refresh_highlight()
 
 func _add_map_entry(entry: Dictionary) -> void:
 	var map_id: String = entry.get("map_id", "")
@@ -195,11 +217,11 @@ func _add_map_entry(entry: Dictionary) -> void:
 	var presentation: String = _get_presentation_state(map_id, act_id)
 	var state: String = tr("ui_current_map") if is_current_map else _get_presentation_text(presentation)
 	var selectable: bool = not is_current_map and presentation in [PRESENTATION_AVAILABLE, "completed"]
-	var button := Button.new()
-	button.set_script(preload("res://scripts/MapDestinationMarker.gd"))
+	var button := DestinationMarker.new()
 	button.custom_minimum_size = Vector2.ZERO
-	button.call("configure", display_name, "%s · %s" % [act_label, state], "current" if is_current_map else presentation)
-	button.tooltip_text = state
+	# Keep the destination badge tied to progression in both entry points.
+	# The pause context changes the label and routing, not the badge artwork.
+	button.configure(display_name, "%s · %s" % [act_label, state], presentation)
 	button.disabled = not selectable
 	button.set_meta("selectable", selectable)
 	button.pressed.connect(_on_map_pressed.bind(map_id))

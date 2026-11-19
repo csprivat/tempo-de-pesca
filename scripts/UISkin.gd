@@ -7,6 +7,14 @@ const SAND := Color("f5ead2")
 const GOLD := Color("d9b66f")
 const MINT := Color("9fd8c1")
 const MUTED := Color("c3d3cb")
+const MENU_COMMAND_ACCENT := Color("d27955")
+const MENU_COMMAND_INK := Color(0.07, 0.08, 0.09, 0.93)
+const MENU_CONTROL := Color("30383c")
+const MENU_MUTED := Color("c5c4bd")
+const MENU_TEXT := Color("f1eee8")
+const MENU_ACCENT := Color("e98a64")
+const MENU_SCRIM := Color(0.07, 0.08, 0.09, 0.74)
+static var _menu_theme: Theme
 const BAIT_ART := {
 	"minhoca": "res://assets/acts/act_1/equipment/baits/worm_bait_v1.png",
 	"massa": "res://assets/acts/act_1/equipment/baits/dough_bait_v1.png",
@@ -37,10 +45,12 @@ static func secondary(button: Button, font_size: int = 24) -> void:
 	button.add_theme_font_size_override("font_size", font_size)
 	button.custom_minimum_size.y = 56
 
-static func exit_confirmation(dialog: ConfirmationDialog) -> void:
-	var dialog_theme := THEME.duplicate() as Theme
-	var panel := box(0.98, 20)
-	panel.border_color = Color(GOLD, 0.45)
+static func exit_confirmation(dialog: ConfirmationDialog, menu_style: bool = false) -> void:
+	var base_theme := menu_theme() if menu_style else THEME
+	var dialog_theme := base_theme.duplicate() as Theme
+	var panel := menu_panel() if menu_style else box(0.98, 20)
+	if not menu_style:
+		panel.border_color = Color(GOLD, 0.45)
 	panel.content_margin_left = 24
 	panel.content_margin_right = 24
 	panel.content_margin_top = 18
@@ -51,7 +61,10 @@ static func exit_confirmation(dialog: ConfirmationDialog) -> void:
 	dialog.transparent = true
 	dialog.transparent_bg = true
 	var label := dialog.get_label()
-	title(label, 32)
+	if menu_style:
+		menu_title(label, 30)
+	else:
+		title(label, 32)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var confirm := dialog.get_ok_button()
@@ -83,10 +96,10 @@ static func image(texture: Texture2D, minimum: Vector2) -> TextureRect:
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return view
 
-static func scrim(parent: Control) -> void:
+static func scrim(parent: Control, color: Color = Color(0.02, 0.07, 0.08, 0.70)) -> void:
 	var shade := ColorRect.new()
 	shade.name = "PresentationScrim"
-	shade.color = Color(0.02, 0.07, 0.08, 0.70)
+	shade.color = color
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(shade)
 	parent.move_child(shade, 0)
@@ -121,3 +134,80 @@ static func play_reward(effect: AnimatedSprite2D) -> void:
 	effect.stop()
 	effect.show()
 	effect.play(&"reward")
+
+static func menu_theme() -> Theme:
+	if _menu_theme != null:
+		return _menu_theme
+	var local_theme := THEME.duplicate() as Theme
+	var panel := local_theme.get_stylebox("panel", "PanelContainer").duplicate() as StyleBoxFlat
+	panel.bg_color = Color("202528")
+	panel.border_color = Color("555354")
+	panel.set_corner_radius_all(8)
+	local_theme.set_stylebox("panel", "PanelContainer", panel)
+	for type: String in ["Button", "SecondaryButton", "OptionButton", "CheckButton"]:
+		for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+			var style := StyleBoxFlat.new()
+			style.bg_color = MENU_CONTROL
+			style.content_margin_left = 16.0
+			style.content_margin_right = 16.0
+			style.content_margin_top = 8.0
+			style.content_margin_bottom = 8.0
+			style.set_corner_radius_all(4)
+			if state == "focus":
+				style.draw_center = false
+				style.set_border_width_all(2)
+				style.border_color = MENU_ACCENT
+			elif state == "disabled":
+				style.bg_color = Color("252a2c")
+			elif state != "normal":
+				style.bg_color = Color("465053")
+			local_theme.set_stylebox(state, type, style)
+		for state: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+			local_theme.set_color(state, type, MENU_TEXT)
+		local_theme.set_color("font_disabled_color", type, Color("aaa9a4"))
+	local_theme.set_stylebox("panel", "PopupMenu", panel)
+	local_theme.set_color("font_color", "Label", MENU_TEXT)
+	local_theme.set_color("font_color", "Title", MENU_TEXT)
+	local_theme.set_color("font_color", "PopupMenu", MENU_TEXT)
+	_menu_theme = local_theme
+	return _menu_theme
+
+static func menu_panel() -> StyleBoxFlat:
+	return menu_theme().get_stylebox("panel", "PanelContainer").duplicate() as StyleBoxFlat
+
+static func menu_title(label: Label, font_size: int = 40) -> void:
+	label.theme_type_variation = &"Title"
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", MENU_TEXT)
+
+static func menu_command(button: Button) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color.TRANSPARENT
+	normal.content_margin_left = 20.0
+	normal.content_margin_right = 20.0
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1.0, 1.0, 1.0, 0.10)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(1.0, 1.0, 1.0, 0.17)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", hover)
+	button.add_theme_stylebox_override("disabled", normal)
+	for state: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
+		button.add_theme_color_override(state, MENU_TEXT)
+	button.add_theme_font_override("font", THEME.get_font("font", "Button"))
+	button.add_theme_font_size_override("font_size", 28)
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+static func menu_command_text(label: Label, font_size: int, color: Color = MENU_TEXT) -> void:
+	label.add_theme_font_override("font", THEME.get_font("font", "Button"))
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+
+static func menu_command_backdrop() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = MENU_COMMAND_INK
+	style.content_margin_left = 20.0
+	style.content_margin_right = 20.0
+	return style

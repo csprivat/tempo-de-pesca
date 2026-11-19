@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-18
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -37,3 +37,25 @@ Não há comprovação de opções implementadas de tamanho de fonte ajustável,
 GersonShopView apresenta a loja com fundo e personagem próprios e três abas. A abertura direciona o foco à aba atual. A interface compartilhada mantém o fluxo de venda, equipamentos e mensagens; se as duas artes exigidas não estiverem disponíveis, preserva a apresentação anterior.
 
 Varas e iscas já equipadas ficam indisponíveis para nova seleção. Compras sem saldo suficiente ficam desabilitadas e exibem a indicação de saldo insuficiente junto ao preço; itens já adquiridos continuam equipáveis sem nova cobrança. Foram acrescentados textos PT-BR/EN para a loja. Isso não encerra as pendências de tradução do final do jogo.
+
+## Menu inicial e transições — 18/11/2026
+
+A tela inicial apresenta a logo e os ícones existentes sobre a animação de água. Um gradiente escuro sustenta a leitura da lista de comandos em branco quente. O foco usa uma faixa lateral em terracota. A abertura não exibe nomes ou uma lista de locais. O botão Mapas mantém seu papel de navegação quando há progresso salvo. Opções acompanha a paleta do menu.
+
+As novas transições usam Tween nativo do Godot. O indicador leva 120 ms para acompanhar o foco. Opções, Como Jogar, loja e confirmações usam entradas breves. A loja revela somente a aba ativa e atualiza o saldo com o valor real da transação. O cartão de captura faz uma entrada de 340 ms e tem saída breve quando seu tempo termina. Cancelar um painel devolve o controle imediatamente. Uma nova ação cancela a animação anterior do mesmo elemento.
+
+A opção Reduzir animações da interface desativa as novas transições e é salva em preferences.cfg. A animação ambiental de água e os efeitos de captura já existentes são independentes dessa opção.
+
+## Telas secundárias e interação do mapa
+
+Opções, Como Jogar, Mapas e as confirmações do menu inicial compartilham painel grafite, texto claro e foco em terracota. O mapa conserva a ilustração e os símbolos existentes. Pela referência visual enviada por Cristian, o botão Voltar usa o mesmo estilo do botão de Opções: fundo cinza grafite, cantos discretamente arredondados, texto claro centralizado e contorno completo em terracota no foco. As caixas interativas dos destinos usam a mesma base e exibem o contorno sob o ponteiro ou em foco. O título e os textos cartográficos mantêm a tipografia aprovada do menu inicial. A lista de idiomas abre junto ao seletor. A confirmação de Novo Jogo começa em Voltar.
+
+Nos destinos disponíveis, ponteiro e foco destacam o marcador e elevam o rótulo levemente em 120 ms. O clique também funciona no rótulo e a área de interação fica estável durante a animação. Destinos bloqueados e o destino atual conservam sua indicação de estado. Com movimento reduzido, o destaque é instantâneo e o rótulo permanece na posição original. Como Jogar e Mapas compartilham o visual entre menu inicial e pausa.
+
+O mapa aberto pela pausa usa os mesmos emblemas de progresso e o mesmo fundo do mapa da abertura. Na pausa, o rótulo Atual identifica o local em que se está jogando e a seleção dele fica indisponível para evitar recarregar o cenário.
+
+O oceano do mapa tem ondulação suave de luminosidade em vista de topo. Um shader 2D atua sobre a arte usando uma máscara alinhada a versão v3. A máscara delimita o Atlântico e a agua conectada da baía e atenua o movimento perto da costa. Menu inicial e pausa compartilham o efeito. Reduzir animações da interface conserva a arte estática.
+
+A ondulação do mapa ganhou mais contraste e cristas móveis com filetes curtos de espuma em tom claro próximo ao da água. A espuma acompanha as ondas e se atenua junto à costa.
+
+A partir da referência de água estilizada de GameIdea, a versão 2D passou a combinar ondas que se cruzam, variação irregular de direção e espuma em filamentos. O recorte do oceano e a opção de movimento reduzido continuam valendo.

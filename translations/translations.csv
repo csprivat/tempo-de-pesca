@@ -84,7 +84,7 @@ instruction_fight,"Segure W/clique para recolher • Solte para aliviar a tensã
 instruction_act2_plug_retrieval,"Segure [RECOLHER] para trazer o plug. Solte para pausar.","Hold [RETRIEVE] to bring the plug in. Release to pause."
 
 
-ui_tagline,Uma jornada sobre memórias,A journey through memories
+ui_tagline,Cada pescaria guarda uma lembrança.,Every fishing trip holds a memory.
 ui_alpha_version,Versão alpha,Alpha version
 ui_replace_save,Iniciar um novo jogo substituirá seu progresso atual. Deseja continuar?,Starting a new game will replace your current progress. Continue?
 ui_maps,Mapas,Maps
@@ -124,3 +124,5 @@ ui_shop_sell_tab,Vender peixes,Sell fish
 ui_shop_permanent_bait,Desbloqueio permanente · sem custo por uso,Permanent unlock · no per-use cost
 ui_shop_keyboard_hints,Teclado e mouse: setas / Tab selecionar · Clique / Enter confirmar · Esc voltar,Keyboard and mouse: arrows / Tab select · Click / Enter confirm · Esc back
 ui_shop_xbox_hints,Controle Xbox: direcional / analógico selecionar · A confirmar · B voltar,Xbox controller: D-pad / stick select · A confirm · B back
+ui_reduce_motion,Reduzir animações da interface,Reduce interface motion
+ui_motion_preferences_failed,A opção foi aplicada mas não pôde ser salva.,The setting was applied but could not be saved.

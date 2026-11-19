@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=45 format=3]
 
 [ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/ItacimirimOceanSurface.gd" id="ocean_surface_motion"]
@@ -36,6 +36,7 @@
 [ext_resource type="Shader" path="res://shaders/ocean_horizon_layer.gdshader" id="ocean_mask"]
 [ext_resource type="Shader" path="res://shaders/coastal_surface_clip.gdshader" id="surface_clip"]
 [ext_resource type="Shader" path="res://shaders/itacimirim_coast_rocks.gdshader" id="coast_rocks"]
+[ext_resource type="Shader" path="res://shaders/itacimirim_character_night.gdshader" id="character_night"]
 [ext_resource type="Shader" path="res://shaders/itacimirim_underwater_light.gdshader" id="underwater_light"]
 
 [sub_resource type="FastNoiseLite" id="UnderwaterLightNoise"]
@@ -61,6 +62,9 @@ shader = ExtResource("ocean_mask")
 [sub_resource type="ShaderMaterial" id="CoastRocksMaterial"]
 shader = ExtResource("coast_rocks")
 
+[sub_resource type="ShaderMaterial" id="CharacterNightMaterial"]
+shader = ExtResource("character_night")
+
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(40, 64)
 
@@ -71,6 +75,7 @@ size = Vector2(40, 64)
 
 [node name="Itacimirim" type="Node2D"]
 script = ExtResource("1_environment")
+character_night_material = SubResource("CharacterNightMaterial")
 
 [node name="Underwater" type="Node2D" parent="."]
 visible = false
@@ -261,7 +266,9 @@ position = Vector2(822.816, 2023.089)
 scale = Vector2(7.692308, 7.692308)
 script = ExtResource("ground_shadow")
 enabled = true
-radius = Vector2(112, 13)
+radius = Vector2(70, 9)
+strength = 0.72
+shadow_color = Color(0.035, 0.055, 0.095, 1)
 
 [node name="Idle" type="AnimatedSprite2D" parent="Fabio"]
 position = Vector2(322.816, 1900.012)
@@ -281,9 +288,12 @@ shape = SubResource("PlayerShape")
 [node name="GroundContact" type="Marker2D" parent="Arthur"]
 
 [node name="GroundShadow" type="Node2D" parent="Arthur/GroundContact"]
-position = Vector2(65, 16)
+position = Vector2(10, 24)
 script = ExtResource("ground_shadow")
 enabled = true
+radius = Vector2(58, 8)
+strength = 0.72
+shadow_color = Color(0.035, 0.055, 0.095, 1)
 
 [node name="VisualFacingPivot" type="Marker2D" parent="Arthur"]
 position = Vector2(0, 24)

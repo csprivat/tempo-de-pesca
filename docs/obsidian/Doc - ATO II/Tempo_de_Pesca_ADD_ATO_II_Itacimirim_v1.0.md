@@ -927,3 +927,13 @@ O ATO II pode ser declarado concluído quando uma jornada limpa, partindo de um 
 A diretriz de produção permanece a mesma do GDD mestre:
 
 **novo conteúdo deve especializar dados e apresentação; mecânicas validadas devem ser reutilizadas; o núcleo só muda quando existe uma necessidade de design demonstrável.**
+
+## Integração noturna dos personagens — 18/11/2026
+
+Material canvas_item `CharacterNightMaterial`, aplicado por ItacimirimEnvironment apenas a Arthur/ArthurVisual/VisualRig/Sprite e Fabio/Idle. Shader `itacimirim_character_night.gdshader`: exposição -0,36 stop, saturação 0,84 e tonalidade fria suave nas sombras; sem amostragem de vizinhos, deslocamento UV, contorno ou alteração do alfa. As texturas originais e o componente compartilhado de Arthur permanecem intactos. O material acompanha automaticamente as trocas de animação.
+
+Sombras de contato locais: força 0,72, cor RGB (0,035; 0,055; 0,095), raio Arthur (58; 8), Fábio (70; 9). A sombra de Arthur foi recentrada sob os pés em (10; 24). A posição da sombra de Fábio foi preservada. O script compartilhado ganhou cor exportável com o padrão anterior, preservando Pituaçu.
+
+Comparação reproduzível `baseline`/`night` em 1920×1080 e 1280×720: mesmo enquadramento; apenas Itacimirim mudou, os seis PNGs de Dique/Pituaçu/loja permaneceram idênticos. Inspeção das duas capturas noturnas concluída. Validação técnica: importação headless, smoke das duas resoluções, ItacimirimNightProbe headless/OpenGL, ItacimirimOceanSurfaceProbe headless e RunAct3 (três modos) com resultados funcionais OK e saídas 0. O probe OpenGL compara alfa em todos os pixels do primeiro quadro de cada uma das oito animações de Arthur e idle/walk de Fábio: zero alterações; luminância média dos pixels opacos entre 74,9% e 75,5% da original. Não constitui validação visual de todos os quadros. Persistem avisos conhecidos de quatro instâncias/dois recursos no encerramento de alguns processos.
+
+Capturas em .validation/visual-reference/night; logs em .validation/itacimirim-night e .validation/itacimirim-night-regression.log. Backup anterior em .validation/backups/itacimirim-night-20261118. A aprovação estética final de Cristian permanece pendente. Nenhum commit, envio ou pacote Windows novo foi realizado.

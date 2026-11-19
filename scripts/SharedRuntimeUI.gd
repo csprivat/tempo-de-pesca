@@ -1,6 +1,8 @@
 class_name SharedRuntimeUI
 extends Node
 
+const Motion = preload("res://scripts/UIMotion.gd")
+
 signal modal_changed(modal: int)
 signal sale_committed(revenue: int)
 
@@ -207,6 +209,7 @@ func toggle_shop() -> void:
 	_set_modal(Modal.SHOP)
 	_host.call("runtime_ui_set_modal_lock", true)
 	shop_panel.visible = true
+	Motion.reveal(shop_panel)
 	_clear_shop_feedback()
 	_refresh_shop()
 	if _gerson_shop != null:
@@ -219,6 +222,7 @@ func toggle_shop() -> void:
 func close_shop() -> void:
 	if current_modal != Modal.SHOP:
 		return
+	Motion.reset(shop_panel)
 	_clear_shop_feedback()
 	shop_panel.visible = false
 	_host.call("runtime_ui_set_modal_lock", false)
@@ -690,7 +694,11 @@ func sell_all_fish() -> bool:
 	return true
 
 func _refresh_shop() -> void:
-	shop_balance_label.text = "%s: %d" % [tr("money"), _game_state.money]
+	var balance_text := "%s: %d" % [tr("money"), _game_state.money]
+	var balance_changed := shop_balance_label.text != balance_text
+	shop_balance_label.text = balance_text
+	if balance_changed and shop_panel.visible:
+		Motion.reveal(shop_balance_label, Motion.PANEL_SECONDS, 0.45)
 	var lines: Array[String] = []
 	var total_value: int = 0
 	var locale := TranslationServer.get_locale()

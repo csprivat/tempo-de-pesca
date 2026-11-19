@@ -10,6 +10,10 @@ extends Node2D
 		strength = value
 		queue_redraw()
 @export var radius := Vector2(96.0, 12.0)
+@export var shadow_color := Color(0.08, 0.10, 0.12):
+	set(value):
+		shadow_color = value
+		queue_redraw()
 @onready var arthur: CharacterBody2D = get_parent().get_parent() as CharacterBody2D
 
 func _process(delta: float) -> void:
@@ -29,4 +33,4 @@ func _draw() -> void:
 		for segment in range(48):
 			var angle := TAU * float(segment) / 48.0
 			points.append(Vector2(cos(angle) * radius.x * fraction, sin(angle) * radius.y * fraction))
-		draw_colored_polygon(points, Color(0.08, 0.10, 0.12, strength * 0.075))
+		draw_colored_polygon(points, Color(shadow_color, strength * 0.075))

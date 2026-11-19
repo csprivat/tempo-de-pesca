@@ -1,10 +1,15 @@
 class_name GersonShopView
 extends Control
 
+const Motion = preload("res://scripts/UIMotion.gd")
+
 const ART_ROOT := "res://assets/shared/ui/shop_gerson/"
 const BACKGROUND := ART_ROOT + "gerson_shop_background_v1.png"
 const GERSON := ART_ROOT + "gerson_shop_idle_v1.png"
 const DESIGN_SIZE := Vector2(1920, 1080)
+const ART_GRADE := preload("res://shaders/gerson_shop_art.gdshader")
+const BAIT_IMAGE_SIZE := [Vector2(128, 128), Vector2(110, 108), Vector2(160, 118)]
+const BAIT_GAIN := [1.04, 0.87, 0.84]
 
 var owner_ui: SharedRuntimeUI
 var canvas: Control
@@ -18,13 +23,14 @@ static func art_available() -> bool:
 
 func build(ui: SharedRuntimeUI) -> void:
 	owner_ui = ui
-	theme = UISkin.THEME
+	theme = _shop_theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas = Control.new()
 	add_child(canvas)
 	canvas.size = DESIGN_SIZE
 	var background := TextureRect.new()
 	background.texture = load(BACKGROUND)
+	background.material = _art_grade(0.96, 0.96, 0.91)
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(background)
@@ -38,6 +44,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	UISkin.place(character_clip, Rect2(80, 135, 710, 735))
 	var character := TextureRect.new()
 	character.texture = load(GERSON)
+	character.material = _art_grade(0.95, 0.94, 0.92)
 	character.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	character.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	character.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -46,7 +53,9 @@ func build(ui: SharedRuntimeUI) -> void:
 	var panel := PanelContainer.new()
 	canvas.add_child(panel)
 	UISkin.place(panel, Rect2(865, 32, 1023, 1016))
-	var style := UISkin.box(0.98, 16)
+	# Let the painted wall show through behind the catalogue and its rules.
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.047, 0.060, 0.046, 0.24)
 	style.content_margin_left = 28
 	style.content_margin_right = 28
 	style.content_margin_top = 24
@@ -76,6 +85,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		button.toggle_mode = true
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UISkin.secondary(button)
+		button.theme_type_variation = &"ShopTab"
 		button.pressed.connect(select_tab.bind(tabs.size()))
 		tab_row.add_child(button)
 		tabs.append(button)
@@ -98,8 +108,13 @@ func build(ui: SharedRuntimeUI) -> void:
 	var ids := ["minhoca", "massa", "artificial"]
 	for index in range(3):
 		var content := _card(pages[0], 200)
-		var image := UISkin.image(UISkin.item_texture(UISkin.BAIT_ART[ids[index]]), Vector2(180, 150))
-		content.add_child(image)
+		var image := UISkin.image(UISkin.item_texture(UISkin.BAIT_ART[ids[index]]), BAIT_IMAGE_SIZE[index])
+		image.material = _art_grade(BAIT_GAIN[index], 0.96, 0.93, 0.018)
+		var image_slot := CenterContainer.new()
+		image_slot.custom_minimum_size.x = 180
+		image_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		content.add_child(image_slot)
+		image_slot.add_child(image)
 		var details := VBoxContainer.new()
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		content.add_child(details)
@@ -109,6 +124,8 @@ func build(ui: SharedRuntimeUI) -> void:
 		_add_label(details, tr("ui_shop_permanent_bait"), 22)
 		buttons[index].reparent(details)
 		buttons[index].custom_minimum_size.y = 56
+		buttons[index].size_flags_horizontal = Control.SIZE_SHRINK_END
+	var rod_grade := _art_grade(0.99, 0.96, 0.94, 0.04)
 	for rod: Dictionary in EquipmentRegistry.get_all_rods():
 		if int(rod.get("price", 0)) <= 0:
 			continue
@@ -118,11 +135,14 @@ func build(ui: SharedRuntimeUI) -> void:
 		row.add_child(details)
 		var heading := _add_label(details, String(rod.display_name), 34)
 		UISkin.title(heading, 34)
-		details.add_child(UISkin.image(UISkin.item_texture(rod.visual_path), Vector2(0, 110)))
+		var rod_image := UISkin.image(UISkin.item_texture(rod.visual_path), Vector2(0, 100))
+		rod_image.material = rod_grade
+		details.add_child(rod_image)
 		_add_label(details, tr("ui_rod_level_%d" % int(rod.level)), 22)
 		var button := Button.new()
 		button.name = String(rod.id)
 		button.custom_minimum_size.y = 56
+		button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		button.pressed.connect(ui._on_rod_button_pressed.bind(String(rod.id)))
 		details.add_child(button)
 		ui._rod_buttons[String(rod.id)] = button
@@ -132,6 +152,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	ui.inventory_list.scroll_active = true
 	ui.inventory_value_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ui.sell_all_button.custom_minimum_size.y = 60
+	ui.sell_all_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	ui.shop_feedback_label.reparent(body)
 	ui.shop_feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ui.shop_feedback_label.custom_minimum_size.y = 52
@@ -145,10 +166,53 @@ func build(ui: SharedRuntimeUI) -> void:
 	_fit()
 	select_tab(0)
 
+func _art_grade(gain: float, contrast: float, saturation: float, shadow_lift: float = 0.0) -> ShaderMaterial:
+	# Apply to the image itself so labels, focus rings and buttons keep their theme.
+	var grade := ShaderMaterial.new()
+	grade.shader = ART_GRADE
+	grade.set_shader_parameter("gain", gain)
+	grade.set_shader_parameter("contrast", contrast)
+	grade.set_shader_parameter("saturation", saturation)
+	grade.set_shader_parameter("shadow_lift", shadow_lift)
+	return grade
+
+func _shop_theme() -> Theme:
+	var local_theme := UISkin.THEME.duplicate() as Theme
+	for type: StringName in [&"Button", &"SecondaryButton"]:
+		for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
+			var style := local_theme.get_stylebox(state, type).duplicate() as StyleBoxFlat
+			style.set_corner_radius_all(4)
+			style.border_color = Color("a88658") if state != &"focus" else Color("f5e0ab")
+			if state == &"disabled":
+				style.bg_color = Color(0.13, 0.17, 0.14, 0.78)
+				style.border_color = Color("666450")
+			elif type == &"SecondaryButton" and state != &"focus":
+				style.bg_color = Color("333b2c") if state != &"normal" else Color(0.12, 0.15, 0.12, 0.76)
+			local_theme.set_stylebox(state, type, style)
+	local_theme.set_type_variation(&"ShopTab", &"SecondaryButton")
+	var tab := StyleBoxFlat.new()
+	tab.bg_color = Color(0.13, 0.16, 0.12, 0.42)
+	tab.border_color = Color("806746")
+	tab.border_width_bottom = 1
+	local_theme.set_stylebox(&"normal", &"ShopTab", tab)
+	var selected := tab.duplicate() as StyleBoxFlat
+	selected.bg_color = Color("484330")
+	selected.border_color = Color("d9b66f")
+	selected.border_width_bottom = 3
+	local_theme.set_stylebox(&"pressed", &"ShopTab", selected)
+	local_theme.set_stylebox(&"hover_pressed", &"ShopTab", selected)
+	var rule := StyleBoxLine.new()
+	rule.color = Color(0.74, 0.62, 0.42, 0.55)
+	local_theme.set_stylebox(&"separator", &"HSeparator", rule)
+	return local_theme
+
 func _card(parent: Control, height: float) -> HBoxContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.y = height
-	var style := UISkin.box()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color.TRANSPARENT
+	style.border_color = Color(0.74, 0.62, 0.42, 0.38)
+	style.border_width_bottom = 1
 	style.content_margin_left = 20
 	style.content_margin_right = 20
 	style.content_margin_top = 16
@@ -169,11 +233,16 @@ func _add_label(parent: Node, text: String, font_size: int) -> Label:
 	return label
 
 func select_tab(index: int) -> void:
+	if index < 0 or index >= pages.size():
+		return
+	var changed := active_tab != index
 	active_tab = index
 	for i in range(pages.size()):
+		Motion.reset(pages[i])
 		pages[i].visible = i == index
 		tabs[i].set_pressed_no_signal(i == index)
-		tabs[i].theme_type_variation = &"Button" if i == index else &"SecondaryButton"
+	if changed and is_visible_in_tree():
+		Motion.reveal(pages[index], Motion.PANEL_SECONDS, 0.35)
 	scroll.scroll_vertical = 0
 	# Keep focus on the selected tab for predictable left/right navigation.
 	if is_visible_in_tree():

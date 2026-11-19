@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-18
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -62,3 +62,31 @@ Marcos posteriores à consolidação de 04/11:
 ## Entrega Windows atualizada — 15/11/2026
 
 Pacote gerado com código de 5a938df, entregue em D:\Tempo de Pesca e incluído neste commit em distributions via Git LFS, por solicitação de Cristian. A atualização contém o mesmo ZIP local validado (752.762.722 bytes), checksum e registro dos testes em [[11 - Validação e Entrega Windows]]. Mantidos os avisos conhecidos de encerramento e a pendência de partida humana integral. Nenhuma arte experimental ou cache integra a entrega.
+
+## 18/11/2026 — Referência visual
+
+Criado fixture reproduzível dos três mapas e da loja nas duas resoluções, com perfis isolados. Oito imagens idênticas entre duas execuções; parâmetros, evidências e limitações registrados em [[11 - Validação e Entrega Windows]] e tests/VisualReference.md. Apenas instrumentação de teste e documentação; nenhuma alteração em produção, nova exportação ou commit nesta etapa.
+
+## 18/11/2026 — Personagens na noite de Itacimirim
+
+Shader local de exposição, saturação e sombras frias em Arthur e Fábio; sombras de contato ajustadas. Comparação nas duas resoluções, alfa renderizado e regressões técnicas registrados nas notas do ATO II e de validação. Sem commit, publicação ou novo pacote Windows; aguardando avaliação visual.
+
+## Menu e transições — 18/11/2026
+
+O menu inicial recebeu uma lista de comandos sobre a água, com gradiente de contraste e foco em terracota. A logo e os ícones foram preservados. Cristian orientou manter a tela inicial sem os locais do jogo. A composição continua usando o enquadramento de água existente. Transitions.dev serviu de referência para o ritmo das interações, implementadas com os recursos do Godot. Ver [[06 - UI-UX]] e [[11 - Validação e Entrega Windows]].
+
+### Telas secundárias e mapa
+
+A paleta do menu inicial foi estendida às telas secundárias. Cristian pediu que o mapa seguisse diretamente a aparência do menu inicial. O botão Voltar passou a reutilizar o estilo dos comandos da abertura, e títulos e textos do mapa adotaram a mesma fonte. Os destinos do mapa agora reagem ao ponteiro e ao foco com destaque e movimento curto, inspirado em Learn more hover da biblioteca Transitions.dev e implementado com Tween nativo. Os estados de progresso, a ilustração e os símbolos foram preservados. Ver [[06 - UI-UX]] e [[11 - Validação e Entrega Windows]].
+
+A referência visual do botão Voltar em Opções passou a definir o acabamento dos botões do mapa, com texto centralizado e contorno terracota completo no foco.
+
+A tela compartilhada de Mapas recebeu ondulações suaves de luminosidade no oceano, com máscara da arte v3 e suporte a movimento reduzido. Ver [[06 - UI-UX]] e [[11 - Validação e Entrega Windows]].
+
+Em resposta à baixa visibilidade do efeito no mapa, as ondas receberam cristas com mais contraste e filetes suaves de espuma.
+
+A referência [Creating a Stylized 3D Water Shader](https://gameidea.org/2026/02/01/creating-a-stylized-3d-water-shader/) orientou a revisão da ondulação e da espuma do mapa. O projeto usa uma implementação própria em 2D.
+
+### Consolidação das melhorias de 18/11/2026
+
+O commit reúne a iluminação noturna de Itacimirim, o contato dos pedalinhos com a lagoa de Pituaçu, o tratamento visual da loja e a interface revisada. Menu inicial e pausa acessam a mesma tela de mapa. A animação do oceano com espuma foi aprovada por Cristian. O pacote Windows distribuído permanece baseado no código de 5a938df.

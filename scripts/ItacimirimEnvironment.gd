@@ -11,6 +11,7 @@ const MARE_MANSA_CUTSCENE_SCENE: PackedScene = preload(
 @export var foreground_parallax: float = 1.0
 @export var moonlight_alpha: float = 0.22
 @export var environment_transition_duration: float = 0.65
+@export var character_night_material: ShaderMaterial
 
 @onready var player: ArthurGroundController = $Arthur
 @onready var fishing: ArthurFishingFoundation = player.fishing
@@ -38,6 +39,10 @@ var _gameplay_ui_was_visible: bool = true
 var _runtime_ui_layer_visibility: Dictionary = {}
 
 func _ready() -> void:
+	# Keep the reusable Arthur visual and the daylight acts unchanged.
+	if character_night_material != null:
+		$Arthur/ArthurVisual/VisualRig/Sprite.material = character_night_material
+		fabio_idle.material = character_night_material
 	var ocean := IntermittentAmbience.new()
 	ocean.name = "OceanAmbience"
 	ocean.source = preload("res://assets/audio/ambience/itacimirim_calm_ocean.ogg")

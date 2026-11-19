@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-18
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -63,3 +63,35 @@ Exportação Windows x86_64 concluída a partir de uma cópia dos arquivos versi
 Exportação e geração das licenças concluídas sem erro. Inicialização do executável passou, mas seu encerramento automático ainda registrou duas instâncias e um recurso não liberados. O teste do PCK carregou menu e os três mapas, conferiu a camada de nuvens de Itacimirim e terminou com WINDOWS_PACK_VALIDATION_OK, sem erros. Os testes usaram perfil isolado e não alteraram o progresso pessoal. Logs em .validation/windows-refresh-20261115. Não houve partida humana integral ou nova aprovação visual.
 
 Entrega local confirmada: ZIP de 752.762.722 bytes, integridade verificada por leitura completa e varredura sem credenciais detectadas. SHA-256: a58fab663d6d4fb2a60d6743b46a4b89a0392dd234d00757fa62b5ec16c4e4ae. Arquivos copiados para D:\Tempo de Pesca e conferidos por hash. A geração inicial foi local; em seguida, Cristian autorizou a atualização do pacote no GitHub. O envio usa Git LFS e preserva o acesso privado do repositório.
+
+## Referência visual reproduzível — 18/11/2026
+
+Etapa 1 executada sobre o código atual (HEAD e0fab8a mais fixture local), sem nova exportação Windows. Oito capturas: Dique, Itacimirim, Pituaçu e Loja do Gerson (aba Varas), em 1920×1080 e 1280×720. Câmeras, personagens, poses e relógios de ambiente fixados apenas no fixture. Perfis isolados por execução/resolução em .validation/visual-reference; saves pessoais não usados.
+
+Godot 4.7.1, Compatibility/OpenGL/NVIDIA: importação headless, smoke headless nas duas resoluções e duas execuções renderizadas concluídos com saída 0. Comparação confirmou oito PNGs idênticos por SHA-256 e mesmo enquadramento nos manifestos. Inspeção visual realizada nas oito capturas. Alguns encerramentos registraram quatro instâncias e dois recursos ainda em uso; aviso preservado, não corrigido nesta etapa. Igualdade binária confirmada nesta máquina, sem garantia entre GPUs/drivers.
+
+Reprodução e contrato em tests/VisualReference.md; runner tests/RunVisualReference.ps1 e comparação tests/CompareVisualReference.ps1. Baseline local em .validation/visual-reference/baseline, excluída do versionamento. Não valida animação ou gameplay; não foi executado commit nem envio ao GitHub.
+
+## Personagens noturnos — 18/11/2026
+
+Capturas baseline/night nas duas resoluções mantêm câmera e posições; somente Itacimirim mudou, com os outros seis PNGs idênticos. ItacimirimNightProbe passou em headless e OpenGL: oito animações de Arthur e duas de Fábio mantêm o material; primeiro quadro de cada animação com zero diferenças no alfa renderizado. ItacimirimOceanSurfaceProbe headless e três modos de RunAct3 passaram. Avisos de recursos no encerramento persistem; não foram corrigidos. Parâmetros e limitações em Doc - ATO II/Tempo_de_Pesca_ADD_ATO_II_Itacimirim_v1.0.md. Capturas atuais do projeto; nenhuma nova exportação Windows. Aprovação estética pendente.
+
+## Menu e transições locais — 18/11/2026
+
+UIMotionProbe, GersonShopProbe e HowToPlayProbe passaram no Godot 4.7.1 com perfis isolados. Os testes cobriram navegação rápida, reposicionamento do indicador após redimensionar, reabertura de painéis, preferência de movimento reduzido, guia durante a pausa, transações da loja e substituição de um cartão de captura durante a saída do anterior. Menu e Opções foram renderizados e conferidos em capturas de 1280×720 e 1920×1080. O aviso conhecido de recursos ainda em uso apareceu ao encerrar algumas execuções. As verificações não incluíram controle físico nem nova exportação Windows.
+
+## Telas secundárias e mapa — 18/11/2026
+
+WorldMapProbe, UIMotionProbe, GersonShopProbe e HowToPlayProbe passaram durante a revisão. Com renderização em 1280×720 e 1920×1080, a verificação abriu as telas do menu, acionou o seletor de idioma, conferiu o foco seguro na confirmação de Novo Jogo e simulou o ponteiro sobre o marcador, o rótulo e um destino bloqueado. Também conferiu o foco com movimento reduzido. Algumas execuções exibiram o aviso conhecido de recursos em uso ao encerrar. Esta alteração permanece no código local e o pacote Windows distribuído corresponde à versão anterior.
+
+Após o alinhamento do mapa ao menu inicial, WorldMapProbe voltou a passar e as capturas das telas secundárias foram geradas em 1280×720 e 1920×1080. A navegação por foco, o destaque por ponteiro e o movimento reduzido foram exercitados novamente.
+
+O teste de mapa confirmou que o oceano anima durante a pausa e permanece estático com movimento reduzido. A comparação de duas fases em 1280×720 e 1920×1080 confirmou mudança no mar e zero pixels alterados no interior da área protegida, com margem ao redor da borda filtrada da máscara. A maior diferença medida por canal foi de 6 em 255. Esta verificação foi feita no Godot 4.7.1, em Compatibility. Desempenho e exportação Windows ficam para a validação da próxima entrega.
+
+Após o ajuste das cristas, WorldMapProbe passou. Capturas com 1,25 s de diferença entre as fases, em 1280×720 e 1920×1080, tiveram mudanças na água e zero pixels alterados no interior da área protegida pela máscara. A maior diferença por canal foi de 31 em 255.
+
+Após o ajuste inspirado na referência de água estilizada, WorldMapProbe passou e a comparação de fases em 1280×720 e 1920×1080 manteve zero pixels alterados no interior da área protegida. A diferença máxima medida na imagem foi de 35 em 255 por canal.
+
+## Verificação do commit de 18/11/2026
+
+Passaram WorldMapProbe, UIMotionProbe, GersonShopProbe, HowToPlayProbe e ItacimirimNightProbe. RunVisualReference.ps1 passou em modo sem janela nas duas resoluções. A comparação gráfica de fases do oceano foi reexecutada em 720p e 1080p com zero mudanças no interior da área protegida. Alguns percursos ainda registram avisos de recursos em uso ao encerrar. Não houve nova exportação Windows.

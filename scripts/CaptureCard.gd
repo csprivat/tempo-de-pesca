@@ -1,6 +1,8 @@
 class_name CaptureCard
 extends PanelContainer
 
+const Motion = preload("res://scripts/UIMotion.gd")
+
 const CAPTURE_WIN: AudioStream = preload("res://assets/audio/sfx/fish_capture_win.wav")
 const CAPTURE_VOLUME_DB := -6.0
 
@@ -65,6 +67,7 @@ func present(species_id: String, weight: float, length_cm: float = -1.0) -> void
 		_details.text += " · %.1f cm" % length_cm
 	_remaining = 3.0
 	show()
+	Motion.reveal(self, Motion.REWARD_SECONDS)
 	effect.stop()
 	effect.play(&"capture")
 	# The fishing controllers present the card only after inventory accepts
@@ -72,6 +75,7 @@ func present(species_id: String, weight: float, length_cm: float = -1.0) -> void
 	_capture_audio.play()
 
 func dismiss() -> void:
+	Motion.reset(self)
 	_remaining = 0.0
 	if effect != null:
 		effect.stop()
@@ -81,7 +85,9 @@ func _process(delta: float) -> void:
 	if _remaining > 0.0:
 		_remaining -= delta
 		if _remaining <= 0.0:
-			dismiss()
+			_remaining = 0.0
+			effect.stop()
+			Motion.fade_out(self)
 
 func _exit_tree() -> void:
 	if is_instance_valid(_capture_audio):

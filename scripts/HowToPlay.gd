@@ -1,5 +1,7 @@
 extends Control
 
+const Motion = preload("res://scripts/UIMotion.gd")
+
 signal closed
 
 var _title: Label
@@ -11,10 +13,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	theme = UISkin.THEME
-	UISkin.scrim(self)
+	theme = UISkin.menu_theme()
+	UISkin.scrim(self, UISkin.MENU_SCRIM)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UISkin.box(0.98, 20))
+	panel.add_theme_stylebox_override("panel", UISkin.menu_panel())
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	panel.offset_left = -760
 	panel.offset_right = 760
@@ -29,7 +31,7 @@ func _ready() -> void:
 	layout.add_theme_constant_override("separation", 20)
 	margin.add_child(layout)
 	_title = Label.new()
-	UISkin.title(_title, 40)
+	UISkin.menu_title(_title, 40)
 	layout.add_child(_title)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -78,9 +80,11 @@ func open_guide() -> void:
 		text = text.substr(first_break + 1)
 		_columns[i].text = text.replace("     ", "\n").replace("   ", ": ")
 	show()
+	Motion.reveal(self)
 	_back.grab_focus()
 
 func _close() -> void:
+	Motion.reset(self)
 	hide()
 	closed.emit()
 
