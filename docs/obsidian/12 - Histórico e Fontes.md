@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-18
+atualizado: 2026-11-19
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -94,3 +94,7 @@ O commit reúne a iluminação noturna de Itacimirim, o contato dos pedalinhos c
 ### Pacote Windows com as melhorias de 18/11/2026
 
 O ZIP baseado em 1b97e4d substitui o pacote anterior no link de distribuição do repositório privado via Git LFS. O executável e os recursos foram conferidos e o checksum acompanha a entrega. Ver [[11 - Validação e Entrega Windows]].
+
+### Partida limpa em cada exportação Windows — 19/11/2026
+
+O jogador passou a iniciar uma partida do zero ao abrir uma nova exportação Windows mesmo quando há progresso salvo de outra versão no computador. O progresso é isolado por exportação e continua disponível ao reabrir a mesma versão. A correção foi validada com duas exportações. A entrega local de 19/11/2026 também substitui o ZIP de distribuição no GitHub, no mesmo endereço. Ver [[11 - Validação e Entrega Windows]].

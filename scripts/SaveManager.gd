@@ -2,15 +2,34 @@ extends Node
 
 const SAVE_SCHEMA_VERSION: int = 2
 const LEGACY_SAVE_SCHEMA_VERSION: int = 1
-const SAVE_PATH: String = "user://act_1_save.json"
-const TEMP_SAVE_PATH: String = "user://act_1_save.tmp"
-const BACKUP_SAVE_PATH: String = "user://act_1_save.backup.json"
+const WINDOWS_PROFILE_PATH := "res://windows_save_profile.id"
+
+var _save_dir := "user://"
+var _save_path := "user://act_1_save.json"
+var _temp_save_path := "user://act_1_save.tmp"
+var _backup_save_path := "user://act_1_save.backup.json"
+var _save_profile_valid := true
 
 var _initial_load_complete: bool = false
 var save_request_count: int = 0
 
 func _ready() -> void:
+	_configure_save_profile()
 	call_deferred("_load_initial_state")
+
+func _configure_save_profile() -> void:
+	if not OS.has_feature("windows_distribution"):
+		return
+	# Failing closed prevents an export without a profile from loading or overwriting an older game.
+	var profile_id := FileAccess.get_file_as_string(WINDOWS_PROFILE_PATH).strip_edges()
+	_save_profile_valid = profile_id.length() == 32 and profile_id.is_valid_hex_number(false)
+	if not _save_profile_valid:
+		push_error("[SaveManager] Windows export is missing a valid save profile. Re-export with Windows Save Profile enabled.")
+		return
+	_save_dir = "user://partidas".path_join(profile_id)
+	_save_path = _save_dir.path_join(_save_path.get_file())
+	_temp_save_path = _save_dir.path_join(_temp_save_path.get_file())
+	_backup_save_path = _save_dir.path_join(_backup_save_path.get_file())
 
 func _load_initial_state() -> void:
 	if _initial_load_complete:
@@ -23,14 +42,20 @@ func _load_initial_state() -> void:
 
 func save_game() -> bool:
 	save_request_count += 1
+	if not _save_profile_valid:
+		_save_failed("missing_export_profile")
+		return false
+	if DirAccess.make_dir_recursive_absolute(_save_dir) != OK:
+		_save_failed("profile_directory")
+		return false
 	var data: Dictionary = _build_save_data()
 	var snapshot_coins: int = int(data["coins"])
 	print("[SaveManager] SAVE_BEGIN coins=%d" % snapshot_coins)
 	var serialized_data: String = JSON.stringify(data, "\t")
-	if not _write_text_file(TEMP_SAVE_PATH, serialized_data):
+	if not _write_text_file(_temp_save_path, serialized_data):
 		_save_failed("temporary_write")
 		return false
-	if _read_valid_save(TEMP_SAVE_PATH).is_empty():
+	if _read_valid_save(_temp_save_path).is_empty():
 		_save_failed("temporary_validation")
 		return false
 	if not _preserve_active_save_backup():
@@ -45,11 +70,13 @@ func save_game() -> bool:
 	return true
 
 func load_game() -> bool:
+	if not _save_profile_valid:
+		return false
 	_ensure_species_registry_loaded()
-	var result: Dictionary = _read_save_result(SAVE_PATH)
+	var result: Dictionary = _read_save_result(_save_path)
 	var source: String = "active"
 	if result.is_empty():
-		result = _read_save_result(BACKUP_SAVE_PATH)
+		result = _read_save_result(_backup_save_path)
 		source = "backup"
 	if result.is_empty():
 		return false
@@ -65,13 +92,17 @@ func load_game() -> bool:
 	return true
 
 func has_save() -> bool:
+	if not _save_profile_valid:
+		return false
 	_ensure_species_registry_loaded()
-	return not _read_save_result(SAVE_PATH).is_empty() or not _read_save_result(BACKUP_SAVE_PATH).is_empty()
+	return not _read_save_result(_save_path).is_empty() or not _read_save_result(_backup_save_path).is_empty()
 
 func delete_save() -> void:
-	_remove_if_present(SAVE_PATH)
-	_remove_if_present(TEMP_SAVE_PATH)
-	_remove_if_present(BACKUP_SAVE_PATH)
+	if not _save_profile_valid:
+		return
+	_remove_if_present(_save_path)
+	_remove_if_present(_temp_save_path)
+	_remove_if_present(_backup_save_path)
 
 func _build_save_data() -> Dictionary:
 	GameState.normalize_act_1_completion()
@@ -474,43 +505,43 @@ func _to_typed_string_array(validated_values: Array) -> Array[String]:
 	return typed_values
 
 func _preserve_active_save_backup() -> bool:
-	var active_data: Dictionary = _read_valid_save(SAVE_PATH)
+	var active_data: Dictionary = _read_valid_save(_save_path)
 	if active_data.is_empty():
 		return true
-	var active_file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var active_file: FileAccess = FileAccess.open(_save_path, FileAccess.READ)
 	if not active_file:
 		return false
 	var active_contents: String = active_file.get_as_text()
 	active_file.close()
-	if not _write_text_file(BACKUP_SAVE_PATH, active_contents):
+	if not _write_text_file(_backup_save_path, active_contents):
 		push_warning("[SaveManager] Falha ao atualizar o backup do save")
 		return false
-	return not _read_valid_save(BACKUP_SAVE_PATH).is_empty()
+	return not _read_valid_save(_backup_save_path).is_empty()
 
 func _promote_temp_save() -> bool:
-	var rename_error: Error = DirAccess.rename_absolute(TEMP_SAVE_PATH, SAVE_PATH)
+	var rename_error: Error = DirAccess.rename_absolute(_temp_save_path, _save_path)
 	if rename_error == OK:
 		return true
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(_save_path):
 		return false
-	var remove_error: Error = DirAccess.remove_absolute(SAVE_PATH)
+	var remove_error: Error = DirAccess.remove_absolute(_save_path)
 	if remove_error != OK:
 		return false
-	rename_error = DirAccess.rename_absolute(TEMP_SAVE_PATH, SAVE_PATH)
+	rename_error = DirAccess.rename_absolute(_temp_save_path, _save_path)
 	if rename_error == OK:
 		return true
 	_restore_backup_after_failed_promotion()
 	return false
 
 func _restore_backup_after_failed_promotion() -> void:
-	if _read_valid_save(BACKUP_SAVE_PATH).is_empty():
+	if _read_valid_save(_backup_save_path).is_empty():
 		return
-	var backup_file: FileAccess = FileAccess.open(BACKUP_SAVE_PATH, FileAccess.READ)
+	var backup_file: FileAccess = FileAccess.open(_backup_save_path, FileAccess.READ)
 	if not backup_file:
 		return
 	var backup_contents: String = backup_file.get_as_text()
 	backup_file.close()
-	if not _write_text_file(SAVE_PATH, backup_contents):
+	if not _write_text_file(_save_path, backup_contents):
 		push_error("[SaveManager] Falha ao restaurar o backup do save")
 
 func _verify_active_save(expected_data: Dictionary) -> bool:
@@ -522,7 +553,7 @@ func _verify_active_save(expected_data: Dictionary) -> bool:
 	if expected_canonical.is_empty():
 		push_warning("[SaveManager] Readback falhou: payload esperado não passou pela validação canônica")
 		return false
-	var active_result: Dictionary = _read_save_result(SAVE_PATH)
+	var active_result: Dictionary = _read_save_result(_save_path)
 	if active_result.is_empty():
 		push_warning("[SaveManager] Readback falhou: save ativo não pôde ser aberto, analisado ou validado")
 		return false

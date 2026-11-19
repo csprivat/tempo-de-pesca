@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-18
+atualizado: 2026-11-19
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, gerado a partir de 1b97e4d e incluído via Git LFS em distributions, com checksum SHA-256 ao lado. Substitui no caminho de download o pacote anterior de e0fab8a, gerado de 5a938df. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. Substitui o ZIP de 18/11/2026 no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -103,3 +103,11 @@ Pacote Windows x86_64 0.1.0-alpha gerado a partir do commit 1b97e4d. A pasta jog
 O executável iniciou em perfil isolado. O teste do PCK abriu o menu e os três cenários e conferiu que a máscara do oceano foi incluída e que a fase da animação avançou. O teste do executável registrou o aviso conhecido de recursos em uso ao encerrar. A verificação não foi uma partida completa.
 
 O ZIP tem 752.823.859 bytes. A leitura integral confirmou a integridade, a varredura não apontou credenciais e os hashes conferiram após a cópia. SHA-256: dc4abbf1387ebfcff7b74b7d773323861763223b62172574b18e72343e52eaf4.
+
+## Partida independente por exportação — 19/11/2026
+
+Cada exportação com a opção Windows Desktop recebe um identificador próprio pelo plugin Windows Save Profile, habilitado no projeto. O pacote inclui esse identificador, e o jogo grava progresso e backup em %APPDATA%/Tempo de Pesca/partidas/<identificador>. Preferências continuam na pasta comum. Uma nova exportação não importa partidas legadas nem de outra exportação. A mesma exportação conserva sua partida entre execuções.
+
+WindowsSaveProfileProbe verificou duas exportações do mesmo código no mesmo perfil isolado: a primeira ignorou um save legado, gravou e retomou seu progresso em outro processo, e a segunda abriu com Novo Jogo e sem Continuar ou Mapas. Os dois executáveis reais também confirmaram a retomada e a partida inicial, respectivamente. O save legado permaneceu intacto. RunAct3 registrou sucesso nos três percursos e o aviso conhecido de encerramento apareceu nas verificações Windows.
+
+A versão corrigida foi entregue localmente em D:\Tempo de Pesca. ZIP de 752.825.984 bytes. SHA-256: 181a39128980c7b948a4a62b9aee80ab433a1a905ba3b17e2bcbf43e5beeaf6a. A integridade e a cópia foram conferidas. O ZIP foi incluído neste commit para substituir o pacote de 11bc191 no repositório privado.
