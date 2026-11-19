@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, gerado a partir de 5a938df e incluído via Git LFS em distributions neste commit, com checksum SHA-256 ao lado. Substitui o pacote de f692429, que usava código de c0c2232. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, gerado a partir de 1b97e4d e incluído via Git LFS em distributions, com checksum SHA-256 ao lado. Substitui no caminho de download o pacote anterior de e0fab8a, gerado de 5a938df. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -95,3 +95,11 @@ Após o ajuste inspirado na referência de água estilizada, WorldMapProbe passo
 ## Verificação do commit de 18/11/2026
 
 Passaram WorldMapProbe, UIMotionProbe, GersonShopProbe, HowToPlayProbe e ItacimirimNightProbe. RunVisualReference.ps1 passou em modo sem janela nas duas resoluções. A comparação gráfica de fases do oceano foi reexecutada em 720p e 1080p com zero mudanças no interior da área protegida. Alguns percursos ainda registram avisos de recursos em uso ao encerrar. Não houve nova exportação Windows.
+
+## Exportação e publicação Windows — 18/11/2026
+
+Pacote Windows x86_64 0.1.0-alpha gerado a partir do commit 1b97e4d. A pasta jogável TempoDePesca-Windows-20261118 e o ZIP TempoDePesca-0.1.0-alpha-windows-x86_64.zip foram entregues em D:\Tempo de Pesca. O mesmo ZIP foi preparado para publicação no repositório privado, no caminho de distribuição existente.
+
+O executável iniciou em perfil isolado. O teste do PCK abriu o menu e os três cenários e conferiu que a máscara do oceano foi incluída e que a fase da animação avançou. O teste do executável registrou o aviso conhecido de recursos em uso ao encerrar. A verificação não foi uma partida completa.
+
+O ZIP tem 752.823.859 bytes. A leitura integral confirmou a integridade, a varredura não apontou credenciais e os hashes conferiram após a cópia. SHA-256: dc4abbf1387ebfcff7b74b7d773323861763223b62172574b18e72343e52eaf4.

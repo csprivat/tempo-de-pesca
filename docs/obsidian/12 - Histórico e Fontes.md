@@ -89,4 +89,8 @@ A referência [Creating a Stylized 3D Water Shader](https://gameidea.org/2026/02
 
 ### Consolidação das melhorias de 18/11/2026
 
-O commit reúne a iluminação noturna de Itacimirim, o contato dos pedalinhos com a lagoa de Pituaçu, o tratamento visual da loja e a interface revisada. Menu inicial e pausa acessam a mesma tela de mapa. A animação do oceano com espuma foi aprovada por Cristian. O pacote Windows distribuído permanece baseado no código de 5a938df.
+O commit reúne a iluminação noturna de Itacimirim, o contato dos pedalinhos com a lagoa de Pituaçu, o tratamento visual da loja e a interface revisada. Menu inicial e pausa acessam a mesma tela de mapa. A animação do oceano com espuma foi aprovada por Cristian. Na data deste commit de código, o pacote Windows distribuído ainda se baseava em 5a938df.
+
+### Pacote Windows com as melhorias de 18/11/2026
+
+O ZIP baseado em 1b97e4d substitui o pacote anterior no link de distribuição do repositório privado via Git LFS. O executável e os recursos foram conferidos e o checksum acompanha a entrega. Ver [[11 - Validação e Entrega Windows]].
