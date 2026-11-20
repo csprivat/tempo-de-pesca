@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-19
+atualizado: 2026-11-20
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -121,3 +121,11 @@ Capturas da loja em OpenGL Compatibility foram conferidas em 1280×720 e 1920×1
 ## 20/11/2026 — Validação da revisão de pesca e interface
 
 No Godot 4.7.1 em modo headless, EconomyProbe, FightBalanceProbe, RodProgressionProbe, Act3Integration, GersonShopProbe e UIMotionProbe passaram em perfis isolados. A simulação de luta avaliou 150 combinações. A integração percorreu os atos e confirmou capturas com as iscas regionais. Os testes da loja e da interface cobriram compra, equipagem, saudações, expiração e movimento reduzido.
+
+## 20/11/2026 — Exportação Windows da revisão 26c662f
+
+O preset Windows Desktop gerou TempoDePesca.exe e TempoDePesca.pck x86_64 a partir dos arquivos de produção dessa revisão. O executável iniciou em perfil isolado. O PCK carregou os três mapas e abriu a loja em cada um. WindowsSaveProfileProbe confirmou a partida inicial e a retomada em outro processo do mesmo pacote. A primeira execução do probe registrou um recurso em uso no encerramento. A verificação automatizada não inclui uma partida humana integral.
+
+O ZIP de 752.828.490 bytes passou na leitura integral. A pasta jogável e o ZIP foram verificados por hash após a cópia para builds/windows no projeto local. SHA-256: f05fef3aa9dd7223db962ae16246a2efd9bc2d81dba27f60e9a2c8e494437b00. O objeto Git LFS contém o mesmo arquivo, com o ponteiro no caminho de distribuição existente.
+
+Na conferência da entrega em D:\Tempo de Pesca, o ZIP passou pela leitura integral sem indícios de credenciais. Os arquivos extraídos corresponderam aos da pasta jogável validada. Em perfil isolado, o pacote começou do início, retomou o progresso e abriu a loja nos três mapas. O teste dos mapas registrou quatro instâncias e dois recursos ainda em uso ao encerrar.

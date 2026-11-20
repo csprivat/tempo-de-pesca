@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-19
+atualizado: 2026-11-20
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -122,3 +122,7 @@ O raio dos botões e das caixas de texto foi ampliado de 4 px para 6 px a pedido
 ## 20/11/2026 — Revisão de pesca, economia e interface
 
 O catálogo unificado reúne compra e equipagem. Gerson ganhou animação de repouso e saudações temporárias. Os diálogos usam Texts reveal, e botões e caixas de texto adotam 6 px. O comprimento e o peso de captura passaram a derivar da escala visual do espécime, e o preço de venda considera espécie, peso e raridade. As arrancadas e a exaustão ganharam ajustes de resistência e apresentação. A profundidade subaquática afeta a apresentação da linha, dos apetrechos e dos peixes nos três atos. Ver [[03 - Mecânica de Pesca]], [[06 - UI-UX]] e [[10 - Economia e Equipamentos]].
+
+## 20/11/2026 — Entrega Windows
+
+O pacote da revisão 26c662f reúne as melhorias de pesca, loja e diálogos. A pasta jogável de 20/11 e o ZIP foram entregues em D:\Tempo de Pesca. O mesmo ZIP substitui o pacote de distribuição via Git LFS. Ver [[11 - Validação e Entrega Windows]].
