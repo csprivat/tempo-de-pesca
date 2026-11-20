@@ -99,9 +99,7 @@ func _run() -> void:
 			var phase: int = scene.current_phase if entry.map_id == "dique_do_tororo" else scene.fishing.current_phase
 			check(phase == 0, "resume key does not cast: " + entry.map_id)
 			await key(KEY_E)
-			check(ui.current_modal == SharedRuntimeUI.Modal.EQUIPMENT, "equipment shortcut: " + entry.map_id)
-			await key(KEY_ESCAPE)
-			check(ui.current_modal == SharedRuntimeUI.Modal.NONE and not get_tree().paused, "equipment escape: " + entry.map_id)
+			check(ui.current_modal == SharedRuntimeUI.Modal.NONE, "equipment shortcut removed: " + entry.map_id)
 			await key(KEY_L)
 			check(ui.current_modal == SharedRuntimeUI.Modal.SHOP, "shop shortcut: " + entry.map_id)
 			await key(KEY_ESCAPE)

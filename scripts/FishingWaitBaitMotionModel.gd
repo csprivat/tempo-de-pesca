@@ -14,6 +14,13 @@ const BAIT_PHYSICS_PROFILES := {
 	"minhoca": {"gravity": 52.0, "drag": 4.1, "max_sink_speed": 62.0, "current_scale": 1.0},
 	"massa": {"gravity": 82.0, "drag": 4.7, "max_sink_speed": 88.0, "current_scale": 0.7},
 	"artificial": {"gravity": 118.0, "drag": 5.4, "max_sink_speed": 116.0, "current_scale": 0.4},
+	EquipmentRegistry.BAIT_COASTAL_PLUG_ID: {
+		"gravity": 28.0, "drag": 5.4, "max_sink_speed": 32.0, "current_scale": 0.4,
+	},
+	EquipmentRegistry.BAIT_BOTTOM_LURE_ID: {
+		"gravity": 280.0, "drag": 4.8, "max_sink_speed": 130.0, "current_scale": 0.3,
+		"retrieve_speed_scale": 0.72,
+	},
 }
 
 ## Whole WAIT step, including the release transition after retrieval. Geometry
@@ -29,8 +36,9 @@ static func advance(
 ) -> Dictionary:
 	if vertical_depth_control and depth_input > 0.0:
 		reel_held = false
+	var profile := get_bait_profile(bait_id)
 	velocity = advance_free_velocity(
-		velocity, delta, depth_input, get_bait_profile(bait_id),
+		velocity, delta, depth_input, profile,
 		current_acceleration + get_horizontal_restore_acceleration(origin_x, position.x)
 	)
 	if vertical_depth_control and depth_input > 0.0:
@@ -41,7 +49,8 @@ static func advance(
 		retrieval_active = true
 		retrieval_started = true
 		var step := FishingRetrieveModel.advance_toward_surface(
-			previous_position, rod_position, water_bounds.position.y, delta
+			previous_position, rod_position, water_bounds.position.y, delta,
+			FishingRetrieveModel.DEFAULT_RETRIEVE_SPEED * float(profile.get("retrieve_speed_scale", 1.0))
 		)
 		position = step.position
 		velocity = (position - previous_position) / maxf(delta, 0.000001)

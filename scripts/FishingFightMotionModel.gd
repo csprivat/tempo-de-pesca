@@ -16,7 +16,6 @@ const FIGHT_OUTWARD_EXHAUSTED_FACTOR: float = 0.55
 const FIGHT_OUTWARD_TENSION_FACTOR_RANGE: Vector2 = Vector2(0.90, 1.10)
 const FIGHT_MOTION_RESPONSE_SPEED: float = 5.0
 const FIGHT_BOUNDARY_STEERING_WEIGHT: float = 2.5
-const FIGHT_EXHAUSTED_RESISTING_RETRIEVAL_SPEED: float = 44.0
 const FIGHT_EXHAUSTED_MIN_INWARD_SPEED: float = 20.0
 const OPPORTUNITY_VISUAL_MULTIPLIER: float = 0.65
 const RESISTING_VISUAL_MULTIPLIER: float = 1.35
@@ -59,11 +58,11 @@ static func advance(
 		sin(secondary_time + 0.65) * FIGHT_STRUGGLE_VERTICAL_MAX
 	) * struggle_ease * fight_state_visual_multiplier
 	var target_velocity: Vector2 = struggle_velocity * 0.60
-	if fish_is_exhausted and is_reeling:
-		var exhausted_retrieval_speed: float = FIGHT_INWARD_RETRIEVAL_SPEED
-		if fight_resistance_state == FishingFightRules.ResistanceState.RESISTING:
-			exhausted_retrieval_speed = FIGHT_EXHAUSTED_RESISTING_RETRIEVAL_SPEED
-		target_velocity = -radial_outward_direction * exhausted_retrieval_speed + struggle_velocity * 0.20
+	if fish_is_exhausted:
+		target_velocity = -radial_outward_direction * FIGHT_INWARD_RETRIEVAL_SPEED if is_reeling else Vector2.ZERO
+		# Remove any residual outward or sideways velocity from the last burst.
+		var inward_speed := maxf(-fight_motion_velocity.dot(radial_outward_direction), 0.0)
+		fight_motion_velocity = -radial_outward_direction * inward_speed if is_reeling else Vector2.ZERO
 	elif fight_resistance_state == FishingFightRules.ResistanceState.RESISTING:
 		var horizontal_escape_direction: float = signf(radial_outward_direction.x)
 		if is_zero_approx(horizontal_escape_direction):

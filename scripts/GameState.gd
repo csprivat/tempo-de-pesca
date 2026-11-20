@@ -23,7 +23,11 @@ var money: int = 0
 const BAIT_PRICES: Dictionary = {
 	# Permanent unlocks: entry-level variety, then rare/legendary access.
 	"massa": 60,
-	"artificial": 300
+	"artificial": 300,
+	"camarao": 90,
+	"sardinha": 120,
+	EquipmentRegistry.BAIT_COASTAL_PLUG_ID: 350,
+	EquipmentRegistry.BAIT_BOTTOM_LURE_ID: 450,
 }
 
 var rod_level: int = DEFAULT_ROD_LEVEL:
@@ -71,6 +75,12 @@ func spend_money(amount: int) -> bool:
 
 func has_bait(bait_id: String) -> bool:
 	return EquipmentRegistry.is_known_bait(bait_id) and bait_id in unlocked_baits
+
+func is_bait_offered(bait_id: String) -> bool:
+	if not BAIT_PRICES.has(bait_id):
+		return false
+	var map_id := String(EquipmentRegistry.get_bait_entry(bait_id).get("required_map_id", ""))
+	return map_id.is_empty() or is_map_available(map_id)
 
 func unlock_bait(bait_id: String) -> bool:
 	if not EquipmentRegistry.is_known_bait(bait_id) or has_bait(bait_id):

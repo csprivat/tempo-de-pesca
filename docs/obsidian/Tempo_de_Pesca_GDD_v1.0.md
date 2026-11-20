@@ -48,9 +48,9 @@ Varas ampliam tolerância à tensão. O equipamento inicial pode vencer os trof�
 
 ## Economia, inventário e recompensa
 
-Espécime vendável tem catch_id, espécie e peso. Descobertas guardam contagem/maior peso e permanecem após a venda. Venda paga uma única vez. Preço atual é arredondar(5 + 20 × peso_valorizado + bônus de raridade), com compressão logarítmica acima de 1 kg.
+Espécime vendável tem catch_id, espécie e peso. Descobertas guardam contagem/maior peso e permanecem após a venda. Venda paga uma única vez. O preço resulta do peso valorizado, da tarifa por quilograma da espécie e da raridade. Acima do peso de referência da espécie, o valor cresce de forma logarítmica. O peso é calculado a partir do comprimento visual do espécime.
 
-Minhoca grátis, Massa 60, Plug 300. Desbloqueios permanentes sem cobrança por uso. Maré Mansa é presente; Brisa custa 600 e Correnteza 1800. Resistências 40/65/100. Comprar equipa; reequipar é gratuito; receber a vara narrativa preserva vara superior. Não prometer upgrade de anzol, camarão/sardinha compráveis ou alcance extra. Ver [[10 - Economia e Equipamentos]].
+Minhoca grátis, Massa 60 e Isca Artificial 300. Itacimirim libera Camarão (90), Sardinha (120) e Plug costeiro (350). Pituaçu libera a Isca de fundo (450). A compra equipa o item e o desbloqueio é permanente. Maré Mansa é presente de Fábio. Brisa custa 600 e Correnteza 1800. As resistências das três varas são 40, 65 e 100. Reequipar é gratuito. Receber a vara narrativa preserva uma vara superior já equipada. Ver [[10 - Economia e Equipamentos]].
 
 ## Persistência e fluxo
 
@@ -58,7 +58,7 @@ SaveManager schema 2, compatível com schema 1; act_1_save.json/temporário/back
 
 Narrativa pendente é persistida para retomada; recompensa/captura não pode ser duplicada. Na entrega Windows, dados em %APPDATA%/Tempo de Pesca, separados do editor. Preferências de idioma/volumes em preferences.cfg, preservadas ao reiniciar progresso. Ver [[02 - Arquitetura Técnica]].
 
-Main oferece novo jogo/continuação/mapas/opções/guia/saída. Introdução tem duas passagens, agrupando quatro textos do CSV. Transições usam cobertura, carga e recuperação, sem duração mínima artificial. MapRegistry lista os três destinos; seleção respeita desbloqueio e revisita. Loja e equipamentos são painéis compartilhados, não cenas independentes previstas no pré-projeto.
+Main oferece novo jogo/continuação/mapas/opções/guia/saída. Introdução tem duas passagens, agrupando quatro textos do CSV. Transições usam cobertura, carga e recuperação, sem duração mínima artificial. MapRegistry lista os três destinos; seleção respeita desbloqueio e revisita. A Loja do Gerson, compartilhada pelos três atos, reúne compra, troca de equipamentos e venda de peixes. As abas Iscas e Varas exibem até três itens por página.
 
 ## Apresentação e áudio
 

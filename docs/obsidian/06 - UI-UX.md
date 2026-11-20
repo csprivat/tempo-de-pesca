@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-18
+atualizado: 2026-11-20
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -8,11 +8,13 @@ status: documentação consolidada
 
 ## Implementado
 
-Tela inicial com Novo jogo, Continuar, mapas, opções, Como Jogar e saída. Novo jogo confirma substituição de progresso existente. Menus têm foco para teclado/controle e retorno; pausa, loja e equipamentos usam componentes compartilhados. Há confirmação de saída e tratamento de falha ao salvar.
+Tela inicial com Novo jogo, Continuar, mapas, opções, Como Jogar e saída. Novo jogo confirma substituição de progresso existente. Menus têm foco para teclado/controle e retorno; a pausa e a Loja do Gerson usam componentes compartilhados pelos três atos. Há confirmação de saída e tratamento de falha ao salvar.
 
-HUD mostra instruções por contexto, isca equipada, carga e medidores durante as fases pertinentes. CaptureCard apresenta a captura confirmada. A loja mostra espécimes, valores e saldo; equipamentos distinguem disponível, equipado e indisponível. Iscas são desbloqueios permanentes, não um estoque consumível com contador obrigatório.
+HUD mostra instruções por contexto, isca equipada, carga e medidores durante as fases pertinentes. CaptureCard apresenta a captura confirmada. A loja mostra espécimes, valores e saldo. As abas Iscas e Varas indicam quais itens podem ser comprados ou equipados e quais ainda dependem da história. Iscas são desbloqueios permanentes, não um estoque consumível com contador obrigatório.
 
 ## Identidade e introdução
+
+Botões e caixas de texto usam raio de canto de 6 px na resolução de referência. O padrão se aplica também aos estados de foco, passagem do ponteiro, pressionado e desabilitado, às abas da loja e às caixas de fala.
 
 Tema tempo_de_pesca_v2.tres via UISkin: fundo verde-azulado escuro, texto areia, destaques dourados/menta e tipografia integrada. A antiga proposta de painéis pixelados de madeira e fontes manuscritas não é a implementação atual.
 
@@ -32,9 +34,17 @@ Não declarar tradução integral concluída: falas de PituacuCutscene e textos 
 
 Não há comprovação de opções implementadas de tamanho de fonte ajustável, alto contraste, remapeamento, caderno independente ou galeria de replay. Resolução-base 1920×1080; documentos registram revisões de interface em 1280×720 e 1920×1080. Proporções adicionais e controle físico ainda precisam de conferência na entrega. Testes de eventos simulados não equivalem a ensaio com controle real.
 
-## Loja do Gerson — revisão de 15/11/2026
+## Loja do Gerson
 
-GersonShopView apresenta a loja com fundo e personagem próprios e três abas. A abertura direciona o foco à aba atual. A interface compartilhada mantém o fluxo de venda, equipamentos e mensagens; se as duas artes exigidas não estiverem disponíveis, preserva a apresentação anterior.
+A Loja do Gerson concentra a compra e a troca de iscas e varas e a venda de peixes. Abre pelo menu de pausa, por L no teclado ou por X no Xbox quando o personagem está livre para navegar. A tela separada de Equipamentos e seus atalhos foram removidos.
+
+Na loja, o sprite original de Gerson tem um ciclo de repouso de oito segundos, com duas piscadas, respiração leve e inclinação discreta da cabeça. As mãos ficam apoiadas no balcão. O ciclo recomeça a cada abertura da loja. Com a opção de reduzir animações ligada, Gerson permanece na pose original.
+
+Ao abrir a loja, Gerson diz uma de oito saudações sorteadas, sem repetir a frase da visita anterior na mesma sessão do mapa. Uma legenda sobre a frente do balcão exibe a fala em duas linhas. A saudação começa a desaparecer após sete segundos e as abas, páginas e ações de compra ficam disponíveis durante toda a apresentação.
+
+O efeito Texts reveal usa subida curta, desfoque e opacidade nos textos de Gerson, Maré Mansa e Pituaçu. A segunda linha da saudação e a fala que segue o nome do personagem em Maré Mansa começam 40 ms depois. A preferência de reduzir animações mostra as falas imediatamente e remove a transição de saída da saudação.
+
+O catálogo mantém as abas Iscas, Varas e Vender peixes. Iscas e Varas exibem até três itens por página, com Anterior e Próxima quando a categoria ocupa mais de uma página. Ao trocar de aba, o catálogo começa na primeira página. Itens bloqueados continuam visíveis com a condição de desbloqueio. A abertura direciona o foco à aba atual. Se os recursos do cenário ilustrado estiverem ausentes, a mesma loja é exibida em um painel central.
 
 Varas e iscas já equipadas ficam indisponíveis para nova seleção. Compras sem saldo suficiente ficam desabilitadas e exibem a indicação de saldo insuficiente junto ao preço; itens já adquiridos continuam equipáveis sem nova cobrança. Foram acrescentados textos PT-BR/EN para a loja. Isso não encerra as pendências de tradução do final do jogo.
 

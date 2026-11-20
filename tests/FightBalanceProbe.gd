@@ -20,8 +20,7 @@ func _run() -> void:
 		var last_strength := 0.0
 		var last_stamina := 0.0
 		for ratio: float in [0.0, 0.15, 0.5, 0.85, 1.0]:
-			var weight := lerpf(float(species.min_weight), float(species.max_weight), ratio)
-			var profile := FishingFightRules.specimen_profile(species, weight)
+			var profile := FishingFightRules.specimen_profile(species, ratio)
 			check(profile.strength > last_strength and profile.maximum_stamina > last_stamina, "continuous size progression " + String(species.id))
 			last_strength = profile.strength
 			last_stamina = profile.maximum_stamina
@@ -45,7 +44,7 @@ func _run() -> void:
 	var strong_species := FishData.get_species("traira").duplicate(true)
 	strong_species.fight_strength = 14
 	strong_species.fight_stamina = 14
-	var trophy := FishingFightRules.specimen_profile(strong_species, float(strong_species.max_weight))
+	var trophy := FishingFightRules.specimen_profile(strong_species, 1.0)
 	for line: float in [40.0, 65.0, 100.0]:
 		var skilled := simulate(trophy, line, true, "traira")
 		check(skilled.success and skilled.time < 60.0, "largest story trophy remains beatable with line " + str(line))
@@ -53,13 +52,63 @@ func _run() -> void:
 		print("FIGHT_TROPHY line=%d exhaustion_seconds=%.2f" % [line, skilled.time])
 	_test_frame_partition()
 	_test_recovery()
+	_test_burst_recovery()
+	_test_exhausted_retrieval()
 	await _test_production_profiles()
 	print("FIGHT_BALANCE combinations=%d longest_regular_exhaustion=%.2fs" % [combinations, longest])
 	print("FIGHT_BALANCE_OK" if failures == 0 else "FIGHT_BALANCE_FAILED")
 	get_tree().quit(0 if failures == 0 else 1)
 
-func simulate(profile: Dictionary, line: float, skilled: bool, species_id: String = "") -> Dictionary:
-	var behavior := FishingFightRules.new_behavior(12345, species_id)
+func _test_burst_recovery() -> void:
+	var tilapia := FishData.get_species("tilapia")
+	var tucunare := FishData.get_species("tucunare")
+	var previous_ratio := 0.5
+	for profile: Dictionary in [
+		FishingFightRules.specimen_profile(tilapia, 0.0),
+		FishingFightRules.specimen_profile(tilapia, 1.0),
+		FishingFightRules.specimen_profile(tucunare, 1.0),
+	]:
+		var behavior := FishingFightRules.new_behavior(4)
+		FishingFightRules.configure_burst_recovery(behavior, float(profile.strength), float(profile.maximum_stamina))
+		behavior.duration = 1.5
+		var maximum := float(profile.maximum_stamina)
+		var result := FishingFightRules.advance(0.5, true, float(profile.strength), 1000.0, 1, 0.0, 0.0, maximum * 0.5, maximum, 0.0, behavior)
+		var ratio := float(result.fish_stamina) / maximum
+		check(ratio > previous_ratio, "visible burst recovery increases with species and specimen weight")
+		previous_ratio = ratio
+	var behavior := FishingFightRules.new_behavior(4)
+	FishingFightRules.configure_burst_recovery(behavior, 10.0, 100.0)
+	behavior.duration = 1.5
+	var capped := FishingFightRules.advance(0.5, false, 10.0, 1000.0, 1, 0.0, 20.0, 99.9, 100.0, 0.0, behavior)
+	check(capped.fish_stamina == 100.0 and capped.line_tension == 10.0, "recovery is capped and releasing relieves the line")
+	var depleted := FishingFightRules.advance(0.5, true, 10.0, 1000.0, 0, 0.0, 0.0, 50.0, 100.0, 0.0, behavior)
+	check(depleted.fish_stamina == 44.0, "reeling during an opportunity depletes the bar")
+	var exhausted := FishingFightRules.advance(0.5, true, 10.0, 1000.0, 1, 0.0, 0.0, 0.0, 100.0, 0.0, behavior)
+	check(exhausted.exhausted and exhausted.fish_stamina == 0.0, "exhausted fish cannot regain resistance")
+
+func _test_exhausted_retrieval() -> void:
+	var behavior := FishingFightRules.new_behavior(12)
+	behavior.duration = 1.5
+	behavior.intensity = 1.0
+	var crossing := FishingFightRules.advance(0.5, true, 10.0, 100.0, 0, 0.0, 20.0, 1.21, 100.0, 0.0, behavior)
+	check(crossing.exhausted and is_equal_approx(float(crossing.line_tension), 22.0), "line pressure stops at the exact exhaustion time")
+	var exhausted := FishingFightRules.advance(0.5, true, 10.0, 100.0, 1, 0.0, 80.0, 0.0, 100.0, 0.0, behavior)
+	check(exhausted.line_tension == 80.0 and exhausted.resistance_elapsed == 0.0, "reeling a tired fish adds no pressure or new bursts")
+	var released := FishingFightRules.advance(1.0, false, 10.0, 100.0, 1, 0.0, 80.0, 0.0, 100.0, 0.0, behavior)
+	check(not released.escaped and released.line_tension == 60.0, "releasing still relieves existing tension after exhaustion")
+	var no_bias := func(_point: Vector2) -> Vector2: return Vector2.ZERO
+	var unbounded := func(_point: Vector2, displacement: Vector2) -> Vector2: return displacement
+	var fish_position := Vector2(260.0, 120.0)
+	var residual_burst := Vector2(40.0, 20.0)
+	var idle := FishingFightMotionModel.advance(0.1, false, 10.0, 100.0, 100.0, Vector2.ZERO, fish_position, 0.0, 80.0, true, 1, 2.0, 1.35, residual_burst, false, no_bias, unbounded)
+	var reel := FishingFightMotionModel.advance(0.1, true, 10.0, 100.0, 100.0, Vector2.ZERO, fish_position, 0.0, 80.0, true, 1, 2.0, 1.35, residual_burst, false, no_bias, unbounded)
+	var movement: Vector2 = reel.position - fish_position
+	check(idle.position == fish_position and idle.velocity == Vector2.ZERO, "exhaustion cancels outward momentum")
+	check(movement.dot(fish_position) < 0.0 and absf(movement.cross(fish_position)) < 0.01, "exhausted retrieval is directly inward without thrashing")
+
+func simulate(profile: Dictionary, line: float, skilled: bool, species_id: String = "", seed_value: int = 12345) -> Dictionary:
+	var behavior := FishingFightRules.new_behavior(seed_value, species_id)
+	FishingFightRules.configure_burst_recovery(behavior, float(profile.strength), float(profile.maximum_stamina))
 	behavior.recovery_rate = 0.011
 	behavior.recovery_remaining = float(profile.maximum_stamina) * FishingFightRules.RECOVERY_BUDGET_RATIO
 	var tension := 0.0
@@ -128,7 +177,7 @@ func _test_production_profiles() -> void:
 	var standard_pressure := FishingFightRules.advance(0.5, true, 5.0, 100.0, FishingFightRules.ResistanceState.RESISTING, 0.0, 0.0, 100.0, 100.0, 0.0)
 	check(is_equal_approx(beginner_pressure.line_tension, standard_pressure.line_tension * 0.5), "Act I tuning reduces actual line pressure")
 	var tambaqui := FishData.get_species("tambaqui")
-	var heavy_profile := FishingFightRules.specimen_profile(tambaqui, float(tambaqui.max_weight))
+	var heavy_profile := FishingFightRules.specimen_profile(tambaqui, 1.0)
 	var capped := FishingFightRules.advance(2.0, true, float(heavy_profile.strength), 40.0, FishingFightRules.ResistanceState.RESISTING, 0.0, 0.0, float(heavy_profile.maximum_stamina), float(heavy_profile.maximum_stamina), 0.0, FishingFightRules.new_behavior(4), 0.28, 40.0 * 0.27)
 	check(capped.line_tension <= 21.61 and not capped.line_broken, "heavy tambaqui cannot fill the line in two seconds")
 	var peak := FishingFightRules.new_behavior(19)
@@ -143,6 +192,8 @@ func _test_production_profiles() -> void:
 	check(relieved.line_tension <= danger.line_tension - 9.99, "releasing the reel promptly relieves tucunaré pressure")
 	check(is_equal_approx(dique.fish_fight_strength, float(fish.get_fight_profile().strength)) and is_equal_approx(dique.fish_max_stamina, float(fish.get_fight_profile().maximum_stamina)), "Dique consumes authoritative specimen profile")
 	fish.global_position = dique.rod_tip.global_position + Vector2(180.0, 100.0)
+	var expected_weight := fish.individual_weight
+	var expected_length := fish.individual_length_cm
 	dique._enter_phase(dique.Phase.FIGHT)
 	for tick in range(7200):
 		if dique.current_phase != dique.Phase.FIGHT:
@@ -155,22 +206,32 @@ func _test_production_profiles() -> void:
 		dique._process_fight(1.0 / 60.0)
 	Input.action_release("recolher")
 	check(dique.current_phase == dique.Phase.CATCH and GameState.fish_inventory.size() == 1, "Dique fight reaches actual committed capture")
+	if not GameState.fish_inventory.is_empty():
+		check(is_equal_approx(float(GameState.fish_inventory.back().weight), expected_weight), "Dique inventory uses the measured weight")
+	check(dique.capture_card._details.text == "%.2f kg · %.1f cm" % [expected_weight, expected_length], "Dique capture displays both specimen measurements")
 	var tucunare := load("res://scenes/Fish.tscn").instantiate() as FishAI
 	check(tucunare.set_species(FishData.get_species("tucunare").duplicate(true)), "tucunaré initialized")
 	dique.add_child(tucunare)
 	dique._hooked_fish = tucunare
+	tucunare.get_hooked()
 	dique._setup_fight()
 	check(float(dique.fight_behavior.get("tension_high_rate", 0.0)) == 0.10, "Dique tucunaré uses reaction limit")
 	check(FishingFightRules.maximum_tension_after(32.0, 0.5, 40.0, dique.fight_behavior) <= 34.01, "jump and reel share the high-tension limit")
 	tucunare.global_position = dique.rod_tip.global_position + Vector2(500.0, 150.0)
+	check(is_equal_approx(dique.fight_hud.fish_stamina_bar.value, dique.fish_max_stamina), "Dique fight starts with a full bar")
 	dique.fish_stamina = dique.fish_max_stamina * 0.5
 	dique._refresh_fight_meters()
 	var halfway_progress: float = dique.fight_hud.fish_stamina_bar.value
-	check(halfway_progress > 0.0 and halfway_progress < dique.fish_max_stamina, "tucunaré capture progress falls while fish remains distant")
+	check(is_equal_approx(halfway_progress, dique.fish_max_stamina * 0.5), "tucunaré HUD shows remaining resistance before exhaustion")
 	dique.fish_stamina = 0.0
 	dique.fish_is_exhausted = true
 	dique._refresh_fight_meters()
 	check(dique.fight_hud.fish_stamina_bar.value > 0.0, "capture progress stays visible until exhausted tucunaré is retrieved")
+	dique.set_physics_process(false)
+	dique._process_fight(1.0 / 60.0)
+	var tired_frame := tucunare.sprite.frame
+	await get_tree().create_timer(0.55).timeout
+	check(tucunare.sprite.animation == &"swim" and tucunare.sprite.frame != tired_frame, "Dique exhausted fish keeps animating across physics frames")
 	tucunare.global_position = dique.rod_tip.global_position + Vector2(120.0, 0.0)
 	dique._refresh_fight_meters()
 	check(dique.fight_hud.fish_stamina_bar.value == 0.0 and dique._is_hooked_fish_capture_ready(), "tucunaré capture progress ends with actual catch eligibility")
@@ -187,8 +248,31 @@ func _test_production_profiles() -> void:
 		var encounter: ShoreFishingEncounter = scene.encounter
 		encounter.selected_fish = encounter.fish_in_scene[0]
 		encounter.begin_fight()
+		check(is_equal_approx(encounter.fight_hud.fish_stamina_bar.value, encounter.fish_max_stamina), "shore fight starts with a full bar " + path)
 		var profile := encounter.selected_fish.get_fight_profile()
 		check(is_equal_approx(encounter.fish_fight_strength, float(profile.strength)) and is_equal_approx(encounter.fish_max_stamina, float(profile.maximum_stamina)), "shore consumer shares specimen calculation " + path)
+		var tired_fish := encounter.selected_fish
+		tired_fish.get_hooked()
+		encounter.fish_stamina = 0.0
+		encounter.process_fight(1.0 / 60.0)
+		var previous_frame := tired_fish.sprite.frame
+		await get_tree().create_timer(0.55).timeout
+		check(tired_fish.sprite.animation == &"swim" and tired_fish.sprite.frame != previous_frame, "exhausted fish keeps animating across physics frames " + path)
+		check(tired_fish.state == FishAI.State.HOOKED and encounter.fish_stamina == 0.0, "slow animation keeps exhausted fish hooked " + path)
+		if path == "res://scenes/Itacimirim.tscn":
+			_test_corre_costa_difficulty(encounter.population_configs["corre_costa"])
 		scene.queue_free()
 		await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
+
+func _test_corre_costa_difficulty(config: Dictionary) -> void:
+	var species := FishData.get_species("corre_costa").duplicate(true)
+	species.merge(config.get("fight_overrides", {}), true)
+	var small := FishingFightRules.specimen_profile(species, 0.15)
+	var large := FishingFightRules.specimen_profile(species, 0.85)
+	for seed_value: int in [7, 42, 12345]:
+		var small_result := simulate(small, 40.0, true, "corre_costa", seed_value)
+		var large_result := simulate(large, 40.0, true, "corre_costa", seed_value)
+		check(small_result.success and large_result.success and large_result.time >= small_result.time * 1.3, "Itacimirim large Corre-Costa takes longer than a small specimen with the starting rod")
+		for line: float in [40.0, 65.0, 100.0]:
+			check(not simulate(large, line, false, "corre_costa", seed_value).success, "holding the reel fails against a large Corre-Costa on line %.0f" % line)

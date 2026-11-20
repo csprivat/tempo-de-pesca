@@ -2,6 +2,7 @@ class_name UISkin
 extends RefCounted
 
 const THEME: Theme = preload("res://assets/shared/ui/themes/tempo_de_pesca_v2.tres")
+const CORNER_RADIUS := 6
 const INK := Color("102d32")
 const SAND := Color("f5ead2")
 const GOLD := Color("d9b66f")
@@ -15,19 +16,25 @@ const MENU_TEXT := Color("f1eee8")
 const MENU_ACCENT := Color("e98a64")
 const MENU_SCRIM := Color(0.07, 0.08, 0.09, 0.74)
 static var _menu_theme: Theme
+const PLUG_ART := "res://assets/acts/act_2/equipment/fishing/midwater_plug_right_v1.png"
+const HOOK_ART := "res://assets/acts/act_2/equipment/fishing/universal_hook_v1.png"
 const BAIT_ART := {
 	"minhoca": "res://assets/acts/act_1/equipment/baits/worm_bait_v1.png",
 	"massa": "res://assets/acts/act_1/equipment/baits/dough_bait_v1.png",
-	"artificial": "res://assets/acts/act_2/equipment/fishing/midwater_plug_right_v1.png",
+	"camarao": HOOK_ART,
+	"sardinha": HOOK_ART,
+	EquipmentRegistry.BAIT_ARTIFICIAL_ID: PLUG_ART,
+	EquipmentRegistry.BAIT_COASTAL_PLUG_ID: PLUG_ART,
+	EquipmentRegistry.BAIT_BOTTOM_LURE_ID: PLUG_ART,
 }
 static var _item_textures: Dictionary = {}
 
-static func box(alpha: float = 1.0, radius: int = 16) -> StyleBoxFlat:
+static func box(alpha: float = 1.0) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(INK, alpha)
 	style.border_color = Color("547277", alpha * 0.6)
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(radius)
+	style.set_corner_radius_all(CORNER_RADIUS)
 	return style
 
 static func place(control: Control, bounds: Rect2) -> void:
@@ -48,7 +55,7 @@ static func secondary(button: Button, font_size: int = 24) -> void:
 static func exit_confirmation(dialog: ConfirmationDialog, menu_style: bool = false) -> void:
 	var base_theme := menu_theme() if menu_style else THEME
 	var dialog_theme := base_theme.duplicate() as Theme
-	var panel := menu_panel() if menu_style else box(0.98, 20)
+	var panel := menu_panel() if menu_style else box(0.98)
 	if not menu_style:
 		panel.border_color = Color(GOLD, 0.45)
 	panel.content_margin_left = 24
@@ -142,7 +149,6 @@ static func menu_theme() -> Theme:
 	var panel := local_theme.get_stylebox("panel", "PanelContainer").duplicate() as StyleBoxFlat
 	panel.bg_color = Color("202528")
 	panel.border_color = Color("555354")
-	panel.set_corner_radius_all(8)
 	local_theme.set_stylebox("panel", "PanelContainer", panel)
 	for type: String in ["Button", "SecondaryButton", "OptionButton", "CheckButton"]:
 		for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
@@ -152,7 +158,7 @@ static func menu_theme() -> Theme:
 			style.content_margin_right = 16.0
 			style.content_margin_top = 8.0
 			style.content_margin_bottom = 8.0
-			style.set_corner_radius_all(4)
+			style.set_corner_radius_all(CORNER_RADIUS)
 			if state == "focus":
 				style.draw_center = false
 				style.set_border_width_all(2)
@@ -183,6 +189,7 @@ static func menu_title(label: Label, font_size: int = 40) -> void:
 static func menu_command(button: Button) -> void:
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color.TRANSPARENT
+	normal.set_corner_radius_all(CORNER_RADIUS)
 	normal.content_margin_left = 20.0
 	normal.content_margin_right = 20.0
 	var hover := normal.duplicate() as StyleBoxFlat
@@ -192,6 +199,7 @@ static func menu_command(button: Button) -> void:
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("hover_pressed", pressed)
 	button.add_theme_stylebox_override("focus", hover)
 	button.add_theme_stylebox_override("disabled", normal)
 	for state: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
@@ -207,6 +215,7 @@ static func menu_command_text(label: Label, font_size: int, color: Color = MENU_
 
 static func menu_command_backdrop() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
+	style.set_corner_radius_all(CORNER_RADIUS)
 	style.bg_color = MENU_COMMAND_INK
 	style.content_margin_left = 20.0
 	style.content_margin_right = 20.0

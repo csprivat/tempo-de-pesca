@@ -12,15 +12,16 @@ var rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	rng.randomize()
+	rng.seed = 2 if enter_from_right else 1
 	for i in range(GROUP_SIZE):
 		fish.append({
 			"offset": Vector2(rng.randf_range(-65.0, 65.0), rng.randf_range(-22.0, 22.0)),
 			"phase": rng.randf_range(0.0, TAU),
-			"frequency": rng.randf_range(0.32, 0.65),
-			"amplitude": rng.randf_range(38.0, 65.0),
+			"frequency": rng.randf_range(0.16, 0.38),
+			"amplitude": rng.randf_range(14.0, 35.0),
+			"vertical_phase": rng.randf_range(0.0, TAU),
 			"size": rng.randf_range(38.0, 62.0),
-			"fps": rng.randf_range(8.0, 12.0),
+			"fps": rng.randf_range(8.0, 11.0),
 			"frame_offset": rng.randi_range(0, FRAME_COUNT - 1),
 		})
 
@@ -39,11 +40,11 @@ func _draw() -> void:
 		var phase: float = elapsed * float(member.frequency) + float(member.phase)
 		var offset: Vector2 = member.offset
 		var position := Vector2(group_x, group_y) + offset
-		position += Vector2(sin(phase) * float(member.amplitude), sin(phase * 0.73) * 16.0)
+		position += Vector2(sin(phase) * float(member.amplitude), sin(phase * 0.67 + float(member.vertical_phase)) * 7.0)
 		var velocity_x := group_velocity + cos(phase) * float(member.frequency) * float(member.amplitude)
 		var facing := -1.0 if velocity_x < 0.0 else 1.0
 		var frame := (int(elapsed * float(member.fps)) + int(member.frame_offset)) % FRAME_COUNT
-		var source := Rect2(float(frame % 5) * FRAME_SIZE, float(frame / 5) * FRAME_SIZE, FRAME_SIZE, FRAME_SIZE)
+		var source := Rect2(float(frame % 5) * FRAME_SIZE, floori(frame / 5.0) * FRAME_SIZE, FRAME_SIZE, FRAME_SIZE)
 		var size: float = member.size
 		draw_set_transform(position, 0.0, Vector2(facing, 1.0))
 		draw_texture_rect_region(FISH, Rect2(-size * 0.5, -size * 0.5, size, size), source, Color.WHITE)

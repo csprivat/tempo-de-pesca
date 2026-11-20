@@ -191,6 +191,7 @@ story_metadata_key = "act_3_story_trophy"
 presentation_overrides = {"tucunare": {"mouth_anchor_source_offset": [626.0, 21.0]}}
 playable_water_bottom_y = 1460.0
 population_water_bottom_y = 1500.0
+centimeters_per_world_pixel = 0.5291005291
 fishing_path = NodePath("../../Arthur/FishingAdapter")
 hook_prompt_path = NodePath("../../UI/HookPrompt")
 fight_hud_path = NodePath("../../UI/FishingFightHUD")

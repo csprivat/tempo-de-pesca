@@ -71,7 +71,7 @@ func run() -> void:
 			var opening := float(temperament.duration)
 			FishingFightRules._roll_phase(temperament, FishingFightRules.ResistanceState.RESISTING)
 			if species_id == "corre_costa":
-				check(opening <= 1.0 and temperament.duration <= 0.75, "corre-costa short frequent movements")
+				check(opening <= 1.05 and temperament.duration <= 0.95, "corre-costa short frequent movements")
 			elif species_id == "bagre_bandeira":
 				check(temperament.duration >= 1.65 and temperament.intensity <= 1.35, "bagre sustained pressure")
 			else:

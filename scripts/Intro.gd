@@ -33,7 +33,7 @@ func _ready() -> void:
 	text_label.add_theme_font_size_override("normal_font_size", 56)
 	var caption_background := StyleBoxFlat.new()
 	caption_background.bg_color = Color(UISkin.INK, 0.3)
-	caption_background.set_corner_radius_all(16)
+	caption_background.set_corner_radius_all(UISkin.CORNER_RADIUS)
 	caption_background.content_margin_left = 16
 	caption_background.content_margin_right = 16
 	caption_background.content_margin_top = 10

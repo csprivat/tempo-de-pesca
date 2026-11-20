@@ -16,7 +16,7 @@ func _ready() -> void:
 	name = "CaptureCard"
 	theme = UISkin.THEME
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_theme_stylebox_override("panel", UISkin.box(0.48, 20))
+	add_theme_stylebox_override("panel", UISkin.box(0.48))
 	set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	offset_left = -340
 	offset_right = 340

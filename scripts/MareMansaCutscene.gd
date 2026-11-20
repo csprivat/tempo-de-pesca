@@ -4,6 +4,7 @@ extends CanvasLayer
 signal completed
 signal completion_failed(message: String)
 
+const Motion = preload("res://scripts/UIMotion.gd")
 const REFERENCE_SIZE := Vector2(1920.0, 1080.0)
 const ADVANCE_DEBOUNCE_MSEC: int = 180
 const ROD_ID: String = "rod_fabio"
@@ -91,11 +92,15 @@ func _show_shot(index: int) -> void:
 			dialogue_panel.visible = true
 			speaker_label.text = "FÁBIO"
 			dialogue_label.text = tr("ui_fabio_gift")
+			Motion.reveal_text(speaker_label)
+			Motion.reveal_text(dialogue_label, Motion.TEXT_STAGGER_SECONDS)
 			shot_animation.play(&"shot_1")
 		1:
 			shot_02_actor_plate.visible = true
 			speaker_label.text = "ARTHUR"
 			dialogue_label.text = tr("ui_arthur_thanks")
+			Motion.reveal_text(speaker_label)
+			Motion.reveal_text(dialogue_label, Motion.TEXT_STAGGER_SECONDS)
 			shot_animation.play(&"shot_2")
 		2:
 			shot_03_actor_plate.visible = true
@@ -176,8 +181,8 @@ func _fail_completion(message: String) -> void:
 
 func _apply_identity() -> void:
 	reference_canvas.theme = UISkin.THEME
-	dialogue_panel.add_theme_stylebox_override("panel", UISkin.box(0.82, 20))
-	reward_card.add_theme_stylebox_override("panel", UISkin.box(0.82, 20))
+	dialogue_panel.add_theme_stylebox_override("panel", UISkin.box(0.82))
+	reward_card.add_theme_stylebox_override("panel", UISkin.box(0.82))
 	UISkin.title(speaker_label, 30)
 	speaker_label.add_theme_color_override("font_color", UISkin.GOLD)
 	dialogue_label.add_theme_color_override("font_color", UISkin.SAND)

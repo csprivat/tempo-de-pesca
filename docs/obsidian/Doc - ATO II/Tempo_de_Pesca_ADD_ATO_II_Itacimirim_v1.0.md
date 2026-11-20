@@ -525,7 +525,7 @@ A apresentação de coleção/progresso deve mostrar apenas informações básic
 
 ### 16.3 Equipamentos
 
-O painel de equipamentos é acessível fora de uma tentativa ativa, preservando o estado de pesca. Seleção/equipagem deve refletir `GameState`.
+A Loja do Gerson abre fora de uma tentativa ativa. Comprar e equipar itens na loja atualiza o estado em `GameState`.
 
 ### 16.4 Mapas
 

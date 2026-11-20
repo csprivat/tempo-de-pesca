@@ -24,6 +24,8 @@ NPC com ciclo autônomo de espera, arremesso, pesca e recuperação. Enrosco é 
 
 ## Encerramento atual
 
+As caixas de fala do encerramento usam fundo creme, contorno escuro e cantos de 6 px. A cauda aponta para quem fala.
+
 Comemoração → PituacuCutscene → FinalCredits → menu principal. A cutscene combina caminhada, mídia e três falas sobre crescimento e próximas pescarias. Música Childhood, de Scott Buckley, contínua entre planos e falas, com ambiente de água/vento reduzido.
 
 Créditos finais: Growing Up, fotos reais, vídeo memoria.ogv, autoria/ferramentas, agradecimento a Ricardo Andrade e créditos de terceiros. Há opção de pular. O fim retorna ao menu; a cena isolada dos créditos também possui retorno de segurança ao menu.

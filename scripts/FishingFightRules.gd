@@ -14,6 +14,8 @@ const ESCAPE_NO_REEL_DURATION: float = 4.0
 const CAPTURE_DISTANCE: float = 150.0
 const STAMINA_EXHAUSTION_EPSILON: float = 0.01
 const RECOVERY_BUDGET_RATIO: float = 0.25
+const BURST_RECOVERY_BASE: float = 0.012
+const BURST_RECOVERY_PER_STRENGTH: float = 0.0016
 const RARITY_FIGHT_FACTORS: Dictionary = {
 	"common": 1.0, "uncommon": 1.08, "rare": 1.16, "legendary": 1.24,
 }
@@ -40,8 +42,8 @@ static func _roll_phase(behavior: Dictionary, state: int) -> void:
 	# Every burst is followed by a readable opportunity to reel.
 	match String(behavior.get("species_id", "")):
 		"corre_costa":
-			behavior.duration = rng.randf_range(0.45, 0.75) if resisting else rng.randf_range(0.65, 1.0)
-			behavior.intensity = rng.randf_range(1.15, 1.4) if resisting else rng.randf_range(0.8, 0.95)
+			behavior.duration = rng.randf_range(0.60, 0.95) if resisting else rng.randf_range(0.70, 1.05)
+			behavior.intensity = rng.randf_range(1.40, 1.75) if resisting else rng.randf_range(0.8, 0.95)
 			behavior.escape_angle = rng.randf_range(-0.45, 0.45)
 		"pampo_galhudo":
 			behavior.duration = rng.randf_range(0.75, 1.15) if resisting else rng.randf_range(1.4, 2.0)
@@ -54,22 +56,16 @@ static func _roll_phase(behavior: Dictionary, state: int) -> void:
 			behavior.duration = rng.randf_range(0.65, 0.95) if resisting else rng.randf_range(1.8, 2.4)
 			behavior.intensity = rng.randf_range(1.8, 2.05) if resisting else rng.randf_range(0.7, 0.85)
 
-## Species defines temperament; rarity adds a modest premium; actual weight
-## varies continuously within the species range. Size class already determines
-## weight in FishAI, so multiplying by that class again would count size twice.
-## No equipment, map identity or random roll participates in this calculation.
-static func specimen_profile(species: Dictionary, weight: float) -> Dictionary:
-	var low := float(species.get("min_weight", 0.0))
-	var high := float(species.get("max_weight", low))
-	var size_ratio := 0.5
-	if is_finite(weight) and high > low:
-		size_ratio = clampf((weight - low) / (high - low), 0.0, 1.0)
+## Use the same relative size as the sprite. Converting the display to kg
+## cannot change the fight or how different maps balance the same species.
+static func specimen_profile(species: Dictionary, specimen_size_ratio: float) -> Dictionary:
+	var size_ratio := clampf(specimen_size_ratio, 0.0, 1.0) if is_finite(specimen_size_ratio) else 0.5
 	var rarity := float(RARITY_FIGHT_FACTORS.get(species.get("rarity", "common"), 1.0))
 	var strength := maxf(float(species.get("fight_strength", 1.0)), 1.0)
 	var stamina := maxf(float(species.get("fight_stamina", 1.0)), 1.0)
 	return {
-		"strength": strength * rarity * lerpf(0.8, 1.2, size_ratio),
-		"maximum_stamina": maximum_stamina(stamina) * rarity * lerpf(0.85, 1.15, size_ratio),
+		"strength": strength * rarity * lerpf(0.76, 1.20, size_ratio),
+		"maximum_stamina": maximum_stamina(stamina) * rarity * lerpf(0.78, 1.20, size_ratio),
 		"size_ratio": size_ratio,
 	}
 
@@ -82,6 +78,10 @@ static func is_capture_ready(
 
 static func maximum_stamina(fight_stamina: float) -> float:
 	return 30.0 + float(fight_stamina) * 5.0
+
+static func configure_burst_recovery(behavior: Dictionary, specimen_strength: float, maximum_resistance: float) -> void:
+	# Specimen strength already accounts for species, rarity and individual weight.
+	behavior.burst_recovery_rate = maximum_resistance * (BURST_RECOVERY_BASE + specimen_strength * BURST_RECOVERY_PER_STRENGTH)
 
 ## Rates are fractions of maximum stamina per second, applied only to shore acts.
 static func recovery_rate(size_class: int, rarity: String, size_ratio: float) -> float:
@@ -130,10 +130,19 @@ static func advance(
 	# spend only its actual remaining time at the old tension/stamina rates.
 	var remaining := maxf(delta, 0.0)
 	while remaining > 0.0000001:
+		if fish_stamina <= STAMINA_EXHAUSTION_EPSILON:
+			if not is_reeling:
+				line_tension -= RELEASE_TENSION_RATE * remaining
+			break
 		var duration := float(behavior.get("duration", _resistance_duration(resistance_state)))
 		var step := minf(remaining, maxf(duration - resistance_elapsed, 0.0))
+		var opportunity := resistance_state == ResistanceState.OPPORTUNITY
+		var burst_recovery_rate := float(behavior.get("burst_recovery_rate", 0.0))
+		var recovering_during_burst := not opportunity and burst_recovery_rate > 0.0
 		if is_reeling:
-			var opportunity := resistance_state == ResistanceState.OPPORTUNITY
+			var stamina_rate := OPPORTUNITY_STAMINA_RATE if opportunity else RESISTING_STAMINA_RATE
+			var time_to_exhaustion := INF if recovering_during_burst else (fish_stamina - STAMINA_EXHAUSTION_EPSILON) / stamina_rate
+			step = minf(step, time_to_exhaustion)
 			var intensity := float(behavior.get("intensity", 1.0))
 			# Integrate a smooth surge exactly, independent of frame rate.
 			var pressure_time := step
@@ -143,14 +152,18 @@ static func advance(
 			var tension_gain := fish_strength * (OPPORTUNITY_TENSION_FACTOR if opportunity else RESISTING_TENSION_FACTOR) * pressure_time * intensity * maxf(tension_multiplier, 0.0)
 			var capped_gain := minf(tension_gain, maxf(maximum_tension_gain_per_second, 0.0) * step)
 			line_tension = minf(line_tension + capped_gain, maximum_tension_after(line_tension, step, line_strength, behavior))
-			fish_stamina -= (OPPORTUNITY_STAMINA_RATE if opportunity else RESISTING_STAMINA_RATE) * step
+			if not recovering_during_burst:
+				fish_stamina = 0.0 if step >= time_to_exhaustion else fish_stamina - stamina_rate * step
 		else:
 			line_tension -= RELEASE_TENSION_RATE * step
-			if fish_stamina > STAMINA_EXHAUSTION_EPSILON and behavior.has("recovery_remaining"):
+			if not recovering_during_burst and fish_stamina > STAMINA_EXHAUSTION_EPSILON and behavior.has("recovery_remaining"):
 				var gain := minf(fish_max_stamina * float(behavior.get("recovery_rate", 0.0)) * step, float(behavior.recovery_remaining))
 				gain = minf(gain, maxf(fish_max_stamina - fish_stamina, 0.0))
 				fish_stamina += gain
 				behavior.recovery_remaining = maxf(0.0, float(behavior.recovery_remaining) - gain)
+		# During a burst the fish regains stamina up to its initial maximum.
+		if recovering_during_burst and fish_stamina > STAMINA_EXHAUSTION_EPSILON:
+			fish_stamina += burst_recovery_rate * step
 		line_tension = clampf(line_tension, 0.0, line_strength)
 		fish_stamina = clampf(fish_stamina, 0.0, fish_max_stamina)
 		resistance_elapsed += step

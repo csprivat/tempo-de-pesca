@@ -266,7 +266,8 @@ func configure_terminal(bait_id: String, terminal_global_position: Vector2) -> v
 	_presentation_time = 0.0
 	terminal_rig.global_position = terminal_global_position
 	terminal_rig.visible = true
-	var uses_plug := bait_id == EquipmentRegistry.BAIT_ARTIFICIAL_ID
+	var uses_plug := EquipmentRegistry.is_artificial_bait(bait_id)
+	plug_sprite.self_modulate = EquipmentRegistry.get_bait_tint(bait_id)
 	plug_visual.visible = uses_plug
 	sinker.visible = not uses_plug
 	hook.visible = not uses_plug
@@ -293,7 +294,7 @@ func update_terminal(
 		synchronize_hooked_terminal()
 		return
 	terminal_rig.global_position = terminal_global_position
-	if active_bait_id != EquipmentRegistry.BAIT_ARTIFICIAL_ID:
+	if not EquipmentRegistry.is_artificial_bait(active_bait_id):
 		return
 	_presentation_time += maxf(delta, 0.0)
 	plug_visual.scale.x = -1.0 if travel_direction < 0.0 else 1.0
@@ -313,7 +314,7 @@ func enter_hooked_mode(fish: FishAI) -> void:
 	hooked_fish = fish
 	terminal_state = TerminalState.HOOKED_TO_FISH
 	_hooked_endpoint_diagnostic_reported = false
-	if active_bait_id == EquipmentRegistry.BAIT_ARTIFICIAL_ID:
+	if EquipmentRegistry.is_artificial_bait(active_bait_id):
 		plug_visual.position = Vector2.ZERO
 		plug_visual.rotation = 0.0
 	synchronize_hooked_terminal()
@@ -347,7 +348,7 @@ func get_hook_line_attachment_global_position() -> Vector2:
 func get_line_terminal_attachment_global_position() -> Vector2:
 	if terminal_state == TerminalState.HOOKED_TO_FISH:
 		return hook_mouth_attachment.global_position
-	if active_bait_id == EquipmentRegistry.BAIT_ARTIFICIAL_ID:
+	if EquipmentRegistry.is_artificial_bait(active_bait_id):
 		return terminal_rig.global_position
 	return hook_line_attachment.global_position
 
@@ -364,7 +365,7 @@ func is_hooked_to_fish() -> bool:
 	return terminal_state == TerminalState.HOOKED_TO_FISH
 
 func is_plug_active() -> bool:
-	return terminal_rig.visible and active_bait_id == EquipmentRegistry.BAIT_ARTIFICIAL_ID
+	return terminal_rig.visible and EquipmentRegistry.is_artificial_bait(active_bait_id)
 
 func clear_terminal() -> void:
 	active_bait_id = ""

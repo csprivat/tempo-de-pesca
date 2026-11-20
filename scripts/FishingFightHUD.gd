@@ -5,11 +5,14 @@ var line_tension_label: Label
 var line_tension_bar: ProgressBar
 var fish_stamina_label: Label
 var fish_stamina_bar: ProgressBar
-var capture_progress_mode: bool = false
+var _fish_label_key := "fish_stamina"
 
-func set_capture_progress_mode(enabled: bool) -> void:
-	capture_progress_mode = enabled
-	_refresh_translated_labels()
+func update_resistance(line_tension: float, resistance_remaining: float, tired: bool) -> void:
+	var key := "fish_exhausted" if tired else "fish_stamina"
+	if key != _fish_label_key:
+		_fish_label_key = key
+		_refresh_translated_labels()
+	update_meters(line_tension, resistance_remaining)
 
 func _ready() -> void:
 	_ensure_nodes()
@@ -33,6 +36,7 @@ func configure_fight(
 	line_tension_bar.max_value = line_tension_maximum
 	fish_stamina_bar.min_value = 0.0
 	fish_stamina_bar.max_value = fish_stamina_maximum
+	fish_stamina_bar.step = 0.0
 	var configured_stamina := (
 		fish_stamina_maximum
 		if initial_fish_stamina < 0.0
@@ -69,7 +73,7 @@ func hide_and_reset() -> void:
 func _refresh_translated_labels() -> void:
 	_ensure_nodes()
 	line_tension_label.text = tr("line_tension")
-	fish_stamina_label.text = tr("capture_progress") if capture_progress_mode else tr("fish_stamina")
+	fish_stamina_label.text = tr(_fish_label_key)
 
 func _ensure_nodes() -> void:
 	if line_tension_label == null:

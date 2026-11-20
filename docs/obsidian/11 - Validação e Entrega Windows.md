@@ -111,3 +111,13 @@ Cada exportação com a opção Windows Desktop recebe um identificador próprio
 WindowsSaveProfileProbe verificou duas exportações do mesmo código no mesmo perfil isolado: a primeira ignorou um save legado, gravou e retomou seu progresso em outro processo, e a segunda abriu com Novo Jogo e sem Continuar ou Mapas. Os dois executáveis reais também confirmaram a retomada e a partida inicial, respectivamente. O save legado permaneceu intacto. RunAct3 registrou sucesso nos três percursos e o aviso conhecido de encerramento apareceu nas verificações Windows.
 
 A versão corrigida foi entregue localmente em D:\Tempo de Pesca. ZIP de 752.825.984 bytes. SHA-256: 181a39128980c7b948a4a62b9aee80ab433a1a905ba3b17e2bcbf43e5beeaf6a. A integridade e a cópia foram conferidas. O ZIP foi incluído neste commit para substituir o pacote de 11bc191 no repositório privado.
+
+## 19/11/2026 — Loja do Gerson e equipamentos
+
+No código de trabalho, importação com Godot 4.7.1 em modo headless concluída com código 0. GersonShopProbe, BaitHUDProbe, EconomyProbe, RodProgressionProbe, UIIdentityProbe, UIFinalReview, UIMotionProbe e Act3Integration passaram em modo headless com perfis isolados. Foram exercitados catálogo e paginação nos três mapas, compra, troca gratuita, persistência, reversão de transação, HUD, atalhos simulados e ciclos de captura de Carapicu com Camarão e Corre-costa com Sardinha.
+
+Capturas da loja em OpenGL Compatibility foram conferidas em 1280×720 e 1920×1080. O teste confirmou que três itens cabem no catálogo e que o foco permanece navegável nos limites da paginação. O controle Xbox físico não foi exercitado. A validação se refere ao código de trabalho. O pacote Windows distribuído pertence a uma revisão anterior.
+
+## 20/11/2026 — Validação da revisão de pesca e interface
+
+No Godot 4.7.1 em modo headless, EconomyProbe, FightBalanceProbe, RodProgressionProbe, Act3Integration, GersonShopProbe e UIMotionProbe passaram em perfis isolados. A simulação de luta avaliou 150 combinações. A integração percorreu os atos e confirmou capturas com as iscas regionais. Os testes da loja e da interface cobriram compra, equipagem, saudações, expiração e movimento reduzido.

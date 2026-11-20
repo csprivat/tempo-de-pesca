@@ -3,6 +3,7 @@ extends CanvasLayer
 
 signal completed
 
+const Motion = preload("res://scripts/UIMotion.gd")
 const MEDIA := "res://assets/acts/act_3/cutscenes/encerramento_pituacu/media/"
 const ENDING_MUSIC: AudioStream = preload("res://assets/audio/music/childhood_scott_buckley.mp3")
 const MUSIC_VOLUME_DB := -16.0
@@ -24,7 +25,6 @@ var dialogue: Label
 var advance: Button
 var shade: ColorRect
 var motion: Tween
-var reveal: Tween
 var transition: Tween
 var _was_paused := false
 var _done := false
@@ -52,7 +52,7 @@ func _exit_tree() -> void:
 	# Unexpected teardown stops our music; normal completion keeps the fade
 	# running on AudioManager, which survives this cutscene and its pause.
 	_stop_ending_music(0.0)
-	for tween: Tween in [motion, reveal, transition]:
+	for tween: Tween in [motion, transition]:
 		if tween != null:
 			tween.kill()
 	if is_instance_valid(video):
@@ -154,9 +154,7 @@ func _input(event: InputEvent) -> void:
 func request_advance() -> void:
 	if _done or _transitioning or shot_index not in [1, 2, 3] or _shot_elapsed < 0.4:
 		return
-	if dialogue.visible_ratio < 1.0:
-		reveal.kill()
-		dialogue.visible_ratio = 1.0
+	if Motion.finish_text(dialogue):
 		return
 	_change_shot(shot_index + 1)
 
@@ -215,12 +213,7 @@ func _show_dialogue(index: int) -> void:
 	motion = create_tween()
 	motion.tween_property(portrait, "scale", Vector2.ONE * 1.018, 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	dialogue.text = LINES[dialogue_index]
-	dialogue.visible_ratio = 0.0
-	if reveal != null:
-		reveal.kill()
-	reveal = create_tween()
-	reveal.tween_interval(0.3)
-	reveal.tween_property(dialogue, "visible_ratio", 1.0, dialogue.text.length() / 34.0)
+	Motion.reveal_text(dialogue, 0.3)
 	advance.text = "Continuar  ›"
 	advance.grab_focus()
 

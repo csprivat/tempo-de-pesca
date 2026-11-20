@@ -98,3 +98,27 @@ O ZIP baseado em 1b97e4d substitui o pacote anterior no link de distribuição d
 ### Partida limpa em cada exportação Windows — 19/11/2026
 
 O jogador passou a iniciar uma partida do zero ao abrir uma nova exportação Windows mesmo quando há progresso salvo de outra versão no computador. O progresso é isolado por exportação e continua disponível ao reabrir a mesma versão. A correção foi validada com duas exportações. A entrega local de 19/11/2026 também substitui o ZIP de distribuição no GitHub, no mesmo endereço. Ver [[11 - Validação e Entrega Windows]].
+
+## 19/11/2026 — Catálogo unificado da Loja do Gerson
+
+Cristian pediu que o catálogo da Loja do Gerson exibisse todos os equipamentos, concentrasse a compra e a equipagem e usasse paginação para manter o visual limpo. A tela de Equipamentos saiu do jogo. A loja lista as sete iscas e as três varas, com até três itens por página e rótulos para itens bloqueados. Camarão e Sardinha foram disponibilizados ao liberar Itacimirim por 90 e 120 moedas, respectivamente. Maré Mansa aparece no catálogo e pode ser equipada após o presente de Fábio. Ver [[06 - UI-UX]], [[10 - Economia e Equipamentos]] e [[11 - Validação e Entrega Windows]].
+
+## 20/11/2026 — Animação de repouso de Gerson
+
+A loja passou a animar o sprite original por shader. O ciclo de oito segundos inclui respiração, inclinação da cabeça e duas piscadas, com as mãos apoiadas no balcão. A animação respeita a opção de reduzir movimentos. A importação e os testes UIMotionProbe e GersonShopProbe passaram no Godot 4.7.1 headless. A conferência de quadros em OpenGL Compatibility, em 1280×720 e 1920×1080, verificou a pose da piscada, a respiração, a posição das mãos e a emenda do ciclo. O pacote Windows distribuído pertence a uma revisão anterior.
+
+## 20/11/2026 — Saudações de Gerson e transição de diálogo
+
+Gerson recebe o jogador com uma saudação escrita por visita, com oito variações em português do Brasil e equivalentes em inglês. A legenda sobre o balcão começa a desaparecer aos sete segundos. O efeito Texts reveal foi adaptado ao Godot nas falas de Gerson, Maré Mansa e Pituaçu. Ver [[06 - UI-UX]] e a [referência de Texts reveal](https://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-dev/18-texts-reveal.md).
+
+No Godot 4.7.1, passaram GersonShopProbe, UIMotionProbe, PituacuCutsceneProbe e UIResultsProbe em modo headless. GersonShopProbe verificou abertura, sorteio, permanência ao mudar de aba e expiração com a loja aberta. A composição e os quadros da entrada de texto da loja foram conferidos em OpenGL Compatibility a 1280×720 e 1920×1080. A mudança está no projeto local.
+
+## 20/11/2026 — Cantos da interface de jogo
+
+Botões e caixas de texto passaram a usar raio de 4 px no tema compartilhado e nos estilos próprios. A caixa de fala de Pituaçu ganhou corpo retangular de 4 px e conserva a cauda. Passaram UIFinalReview, UIIdentityProbe, GersonShopProbe e UIResultsProbe em modo headless. A introdução e o encerramento de Pituaçu passaram em OpenGL Compatibility. A validação se refere ao projeto local.
+
+O raio dos botões e das caixas de texto foi ampliado de 4 px para 6 px a pedido de Cristian.
+
+## 20/11/2026 — Revisão de pesca, economia e interface
+
+O catálogo unificado reúne compra e equipagem. Gerson ganhou animação de repouso e saudações temporárias. Os diálogos usam Texts reveal, e botões e caixas de texto adotam 6 px. O comprimento e o peso de captura passaram a derivar da escala visual do espécime, e o preço de venda considera espécie, peso e raridade. As arrancadas e a exaustão ganharam ajustes de resistência e apresentação. A profundidade subaquática afeta a apresentação da linha, dos apetrechos e dos peixes nos três atos. Ver [[03 - Mecânica de Pesca]], [[06 - UI-UX]] e [[10 - Economia e Equipamentos]].

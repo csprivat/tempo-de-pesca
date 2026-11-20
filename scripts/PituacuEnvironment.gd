@@ -31,6 +31,15 @@ var _celebration_title: Label
 var _ending_cutscene: CanvasLayer
 
 func _ready() -> void:
+	var equipment := fishing.equipment_rig
+	UnderwaterDepthGrade.apply(
+		to_global(Vector2(0.0, fishing.water_surface_y)).y,
+		Color(0.19, 0.56, 0.57),
+		[fishing.fishing_line, equipment.leader],
+		[equipment.sinker, equipment.hook, equipment.natural_bait_sprite, equipment.plug_sprite],
+		$Underwater/CardumesOrnamentais.get_children(),
+		encounter
+	)
 	var ambience := IntermittentAmbience.new()
 	ambience.name = "LagoonAmbience"
 	ambience.source = preload("res://assets/audio/ambience/pituacu_water_wind.ogg")
@@ -38,7 +47,7 @@ func _ready() -> void:
 	add_child(ambience)
 	var panel := $Celebration/Panel as Panel
 	panel.theme = UISkin.THEME
-	panel.add_theme_stylebox_override("panel", UISkin.box(0.82, 20))
+	panel.add_theme_stylebox_override("panel", UISkin.box(0.82))
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	panel.offset_left = -832
 	panel.offset_right = 832

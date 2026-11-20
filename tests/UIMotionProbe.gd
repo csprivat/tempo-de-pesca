@@ -75,6 +75,8 @@ func run() -> void:
 	ui.resume_gameplay()
 	ui.toggle_shop()
 	var shop = ui._gerson_shop
+	await settle()
+	check(shop._gerson_idle_time > 0.0, "Gerson animates while the shop is visible")
 	for i in range(30):
 		shop.select_tab(i % 3)
 	await get_tree().create_timer(0.3).timeout
@@ -89,6 +91,14 @@ func run() -> void:
 	check(ui.shop_panel.modulate.a == 1.0, "shop reopening completes")
 	check(GameState.money == money_before, "presentation does not change money")
 	ui.close_shop()
+	check(shop._gerson_idle_time == 0.0 and not shop.is_processing(), "closing the shop resets Gerson's pose")
+	check(Motion.set_reduced(true) == OK, "reduce shop motion")
+	ui.toggle_shop()
+	await settle()
+	check(shop._gerson_idle_time == 0.0, "Gerson stays still with reduced motion")
+	check(shop._greeting.self_modulate.a == 1.0 and shop._greeting_reply.self_modulate.a == 1.0, "reduced motion shows the whole greeting immediately")
+	ui.close_shop()
+	check(Motion.set_reduced(false) == OK, "restore shop motion")
 	var card := CaptureCard.new()
 	scene.add_child(card)
 	card.present("tilapia",1.0)

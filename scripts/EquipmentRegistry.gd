@@ -2,6 +2,9 @@ extends RefCounted
 class_name EquipmentRegistry
 
 const BAIT_ARTIFICIAL_ID: String = "artificial"
+const BAIT_COASTAL_PLUG_ID: String = "plug_costeiro"
+const BAIT_BOTTOM_LURE_ID: String = "isca_fundo"
+const REGIONAL_BAIT_IDS: Array[String] = [BAIT_COASTAL_PLUG_ID, BAIT_BOTTOM_LURE_ID]
 
 const RODS: Array[Dictionary] = [
 	{
@@ -57,15 +60,39 @@ const BAITS: Array[Dictionary] = [
 		"id": "camarao",
 		"slot_index": 3,
 		"display_name": "Camarão",
-		"origin_act_id": "act_2"
+		"origin_act_id": "act_2",
+		"required_map_id": "itacimirim"
 	},
 	{
 		"id": "sardinha",
 		"slot_index": 4,
 		"display_name": "Sardinha",
-		"origin_act_id": "act_2"
+		"origin_act_id": "act_2",
+		"required_map_id": "itacimirim"
+	},
+	{
+		"id": BAIT_COASTAL_PLUG_ID,
+		"slot_index": 5,
+		"display_name": "Plug costeiro",
+		"origin_act_id": "act_2",
+		"required_map_id": "itacimirim",
+		"tint": Color("81d6ed")
+	},
+	{
+		"id": BAIT_BOTTOM_LURE_ID,
+		"slot_index": 6,
+		"display_name": "Isca de fundo",
+		"origin_act_id": "act_3",
+		"required_map_id": "pituacu",
+		"tint": Color("faad67")
 	}
 ]
+
+static func is_artificial_bait(bait_id: String) -> bool:
+	return bait_id == BAIT_ARTIFICIAL_ID or bait_id in REGIONAL_BAIT_IDS
+
+static func get_bait_tint(bait_id: String) -> Color:
+	return get_bait_entry(bait_id).get("tint", Color.WHITE)
 
 static func get_all_rods() -> Array[Dictionary]:
 	return RODS.duplicate(true)

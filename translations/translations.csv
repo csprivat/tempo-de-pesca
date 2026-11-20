@@ -18,6 +18,18 @@ buy,Comprar,Buy
 bait_minhoca,Minhoca,Worm
 bait_massa,Massa,Dough Bait
 bait_artificial,Isca Artificial,Artificial Lure
+bait_plug_costeiro,Plug costeiro,Coastal Plug
+bait_isca_fundo,Isca de fundo,Bottom Lure
+ui_shop_bait_camarao,Para pescar Carapicu em Itacimirim.,For Carapicu at Itacimirim.
+ui_shop_bait_sardinha,Para pescar Corre-costa em Itacimirim.,For Corre-costa at Itacimirim.
+ui_shop_unlock_map,Libera em %s,Unlocks at %s
+ui_shop_rod_story_reward,Presente da história,Story gift
+ui_shop_page_previous,Anterior,Previous
+ui_shop_page_next,Próxima,Next
+ui_shop_page_number,Página %d de %d,Page %d of %d
+ui_shop_bait_plug_costeiro,"Afunda devagar nas pausas. Para pescar Pampo-galhudo em Itacimirim.","Sinks slowly during pauses. For Great Pompano at Itacimirim."
+ui_shop_bait_isca_fundo,"Afunda rápido e sobe devagar ao recolher. Para pescar Traíra em Pituaçu.","Sinks quickly and rises slowly on retrieve. For Traíra at Pituaçu."
+ui_bait_save_failed,Não foi possível salvar a isca. Tente novamente.,Could not save the bait. Please try again.
 rod_bambu,Vara de Bambu,Bamboo Rod
 rod_fibra,Vara de Fibra,Fiberglass Rod
 rod_pro,Vara Profissional,Pro Rod
@@ -32,7 +44,8 @@ rarity_rare,Raro,Rare
 rarity_legendary,Lendário,Legendary
 cast_power,Potência,Cast Power
 line_tension,Tensão da linha,Line Tension
-fish_stamina,Resistência do peixe,Fish Stamina
+fish_stamina,Resistência do peixe,Fish Resistance
+fish_exhausted,Cansado · recolha,Tired · reel in
 capture_progress,Progresso da captura,Catch Progress
 press_space_to_fish,Pressione Espaço para Arremessar,Press Space to Cast
 hold_to_charge,Segure para Carregar,Hold to Charge
@@ -120,6 +133,14 @@ ui_rod_level_3,Resistência 100 · Preparada para lutas exigentes,Strength 100 �
 ui_rod_strength,Resistência da linha: %d,Line strength: %d
 ui_rod_save_failed,Não foi possível salvar a vara. Tente novamente.,Could not save the rod. Please try again.
 ui_gerson_shop,Loja do Gerson,Gerson’s Shop
+ui_gerson_greeting_1,"Olá, Arthur!|Veio atrás de quê hoje?","Hi, Arthur!|What brings you in today?"
+ui_gerson_greeting_2,"Ô, Arthur!|O que vai ser hoje?","Hey there, Arthur!|What’ll it be today?"
+ui_gerson_greeting_3,"Chegue mais, Arthur.|Como posso ajudar?","Come on in, Arthur.|How can I help?"
+ui_gerson_greeting_4,"E aí, Arthur?|Como anda a pescaria?","Hey, Arthur!|How’s the fishing?"
+ui_gerson_greeting_5,"Olhe à vontade, Arthur.|As iscas não mordem.","Have a look around, Arthur.|The bait doesn’t bite."
+ui_gerson_greeting_6,"Até que enfim, Arthur!|Já ia mandar um peixe te chamar.","There you are, Arthur!|I nearly sent a fish to fetch you."
+ui_gerson_greeting_7,"Bom te ver, Arthur!|Tá atrás de isca ou de conversa?","Good to see you, Arthur!|Here for bait or a chat?"
+ui_gerson_greeting_8,"Olha o Arthur aí!|O peixe que escapou já cresceu um palmo?","Well, Arthur!|Has that fish grown another inch yet?"
 ui_shop_sell_tab,Vender peixes,Sell fish
 ui_shop_permanent_bait,Desbloqueio permanente · sem custo por uso,Permanent unlock · no per-use cost
 ui_shop_keyboard_hints,Teclado e mouse: setas / Tab selecionar · Clique / Enter confirmar · Esc voltar,Keyboard and mouse: arrows / Tab select · Click / Enter confirm · Esc back

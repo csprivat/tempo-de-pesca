@@ -175,6 +175,17 @@ var _loss_audio: FishingLossAudio
 var _completion_effect: AnimatedSprite2D
 
 func _ready() -> void:
+	UnderwaterDepthGrade.apply(
+		to_global(Vector2(0.0, WATER_SURFACE_Y)).y,
+		Color(0.33, 0.51, 0.38),
+		[fishing_line, $Hook/NaturalBaitVisual/Leader],
+		[
+			$Hook/NaturalBaitVisual/Sinker, $Hook/NaturalBaitVisual/UniversalHook,
+			worm_bait_sprite, dough_bait_sprite, $Hook/ArtificialBaitVisual/Plug,
+		],
+		[$OrnamentalShoal, $OrnamentalShoalRight],
+		fish_container
+	)
 	_loss_audio = FishingLossAudio.new()
 	_loss_audio.name = "FishingLossAudio"
 	add_child(_loss_audio)
@@ -399,6 +410,7 @@ func _setup_fight() -> void:
 	fish_fight_strength = float(profile.strength)
 	fish_max_stamina = float(profile.maximum_stamina)
 	fish_stamina = fish_max_stamina
+	FishingFightRules.configure_burst_recovery(fight_behavior, fish_fight_strength, fish_max_stamina)
 	fish_is_exhausted = false
 	fight_resistance_state = FightResistanceState.OPPORTUNITY
 	fight_resistance_elapsed = 0.0
@@ -420,7 +432,6 @@ func _setup_fight() -> void:
 		line_tension,
 		fish_stamina
 	)
-	fight_hud.set_capture_progress_mode(_hooked_fish.species_data.get("id", "") == "tucunare")
 	fight_hud.show_fight()
 	_refresh_fight_meters()
 
@@ -442,7 +453,7 @@ func _setup_catch() -> void:
 		_release_fish()
 		_enter_phase(Phase.NAVIGATE)
 		return
-	capture_card.present(species_id, weight)
+	capture_card.present(species_id, weight, _hooked_fish.individual_length_cm)
 	fish_in_scene.erase(_hooked_fish)
 	_hooked_fish.queue_free()
 	_hooked_fish = null
@@ -795,11 +806,11 @@ func _process_fight(delta: float) -> void:
 		else FightResistanceState.RESISTING
 	)
 	fight_resistance_elapsed = float(fight_step["resistance_elapsed"])
-	_hooked_fish.set_fight_intensity(float(fight_behavior.get("intensity", 1.0)))
 	line_tension = float(fight_step["line_tension"])
 	fish_stamina = float(fight_step["fish_stamina"])
 	fight_continuous_no_reel_time = float(fight_step["continuous_no_reel_time"])
 	fish_is_exhausted = fish_is_exhausted or bool(fight_step["exhausted"])
+	_hooked_fish.set_fight_intensity(float(fight_behavior.get("intensity", 1.0)), fish_is_exhausted)
 	if bool(fight_step["line_broken"]):
 		_loss_audio.play_loss()
 		_refresh_fight_meters()
@@ -829,7 +840,7 @@ func _process_fight(delta: float) -> void:
 		fight_resistance_state == FightResistanceState.RESISTING and not fish_is_exhausted,
 		fight_behavior
 	)
-	if jump_pressure and is_reeling:
+	if jump_pressure and is_reeling and not fish_is_exhausted:
 		line_tension = minf(line_strength, line_tension + fish_strength * ACT_1_JUMP_TENSION_FACTOR * delta)
 		line_tension = minf(line_tension, FishingFightRules.maximum_tension_after(tension_at_frame_start, delta, line_strength, fight_behavior))
 		if line_tension >= line_strength:
@@ -866,12 +877,12 @@ func _get_act_1_maximum_tension_gain(line_strength: float) -> float:
 
 func _refresh_fight_meters() -> void:
 	var displayed_remaining := fish_stamina
-	if _hooked_fish and _hooked_fish.species_data.get("id", "") == "tucunare":
+	if fish_is_exhausted and _hooked_fish and _hooked_fish.species_data.get("id", "") == "tucunare":
 		displayed_remaining = FishingFightRules.capture_bar_remaining(
 			fish_stamina, fish_max_stamina, fight_initial_capture_distance,
 			_get_hooked_fish_rod_distance(), fish_is_exhausted
 		)
-	fight_hud.update_meters(line_tension, displayed_remaining)
+	fight_hud.update_resistance(line_tension, displayed_remaining, fish_is_exhausted)
 
 func _get_hooked_fish_rod_distance() -> float:
 	if not _hooked_fish or not is_instance_valid(_hooked_fish):
@@ -1126,6 +1137,7 @@ func _spawn_fish(local_bounds: Vector2, visible_bounds: Vector2, reserved_encoun
 	if not fish.set_species(species):
 		fish.queue_free()
 		return false
+	fish.smooth_free_swim = true
 	var movement_profile: Dictionary = _create_encounter_member_movement_profile(encounter, fish)
 	var logical_destination: Vector2 = movement_profile["logical_destination"]
 	var swim_min_x: float = float(movement_profile["swim_min_x"])
@@ -1625,7 +1637,8 @@ func _reset_fishing_line_simulation() -> void:
 	artificial_bait_visual.rotation = 0.0
 
 func _configure_terminal_visual(bait_id: String) -> void:
-	var uses_plug := bait_id == EquipmentRegistry.BAIT_ARTIFICIAL_ID
+	var uses_plug := EquipmentRegistry.is_artificial_bait(bait_id)
+	$Hook/ArtificialBaitVisual/Plug.self_modulate = EquipmentRegistry.get_bait_tint(bait_id)
 	natural_bait_visual.visible = not uses_plug
 	artificial_bait_visual.visible = uses_plug
 	worm_bait_sprite.visible = bait_id == "minhoca"

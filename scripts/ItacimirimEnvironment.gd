@@ -39,6 +39,15 @@ var _gameplay_ui_was_visible: bool = true
 var _runtime_ui_layer_visibility: Dictionary = {}
 
 func _ready() -> void:
+	var equipment := fishing.equipment_rig
+	UnderwaterDepthGrade.apply(
+		to_global(Vector2(0.0, fishing.water_surface_y)).y,
+		Color(0.22, 0.38, 0.56),
+		[fishing.fishing_line, equipment.leader],
+		[equipment.sinker, equipment.hook, equipment.natural_bait_sprite, equipment.plug_sprite],
+		ornamental_shoals.get_children(),
+		encounter
+	)
 	# Keep the reusable Arthur visual and the daylight acts unchanged.
 	if character_night_material != null:
 		$Arthur/ArthurVisual/VisualRig/Sprite.material = character_night_material

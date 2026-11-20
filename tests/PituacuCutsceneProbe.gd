@@ -68,13 +68,12 @@ func _run() -> void:
 		if held_position < 0.0:
 			held_position = position_before
 		check(is_equal_approx(held_position, position_before), "no video between dialogue panels")
-		cutscene.request_advance()
-		check(cutscene.dialogue.visible_ratio == 1.0, "first confirm reveals line")
+		check(cutscene.dialogue.self_modulate.a == 1.0, "line finishes revealing on its own")
 		await get_tree().create_timer(0.3).timeout
 		check(is_equal_approx(position_before, cutscene.video.stream_position), "walking position held")
 		check(cutscene.portrait.scale.x > 1.0, "native portrait tween advances")
 		check(cutscene.dialogue.get_line_count() * cutscene.dialogue.get_line_height() <= cutscene.dialogue.size.y, "dialogue fits speech balloon")
-		check(cutscene.dialogue_panel.size.x == cutscene.dialogue_panel.size.y, "circular speech balloon")
+		check(cutscene.dialogue_panel.get("_body_style").get_corner_radius(CORNER_TOP_LEFT) == UISkin.CORNER_RADIUS, "speech box uses the shared corner radius")
 		await capture("quadro%d" % expected)
 		cutscene.request_advance()
 		await get_tree().process_frame

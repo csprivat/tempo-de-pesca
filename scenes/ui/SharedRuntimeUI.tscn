@@ -109,39 +109,6 @@ layout_mode = 2
 [node name="Separator" type="HSeparator" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
 layout_mode = 2
 
-[node name="WormRow" type="HBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
-layout_mode = 2
-
-[node name="WormLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox/WormRow"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-
-[node name="WormButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox/WormRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="DoughRow" type="HBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
-layout_mode = 2
-
-[node name="DoughLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox/DoughRow"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-
-[node name="DoughButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox/DoughRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ArtificialRow" type="HBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
-layout_mode = 2
-
-[node name="ArtificialLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox/ArtificialRow"]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-
-[node name="ArtificialButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox/ArtificialRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
 [node name="CloseButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
 layout_mode = 2
 
@@ -195,9 +162,5 @@ custom_minimum_size = Vector2(320, 42)
 layout_mode = 2
 
 [node name="MapsButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
-custom_minimum_size = Vector2(320, 42)
-layout_mode = 2
-
-[node name="EquipmentButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
 custom_minimum_size = Vector2(320, 42)
 layout_mode = 2

@@ -63,13 +63,13 @@ func _test_complete_keyboard_bindings() -> void:
 			)
 
 func _test_complete_gamepad_bindings() -> void:
+	check(not InputMap.has_action(&"equipment"), "standalone equipment shortcut removed")
 	var expected_buttons := {
 		&"mover_esquerda": JOY_BUTTON_DPAD_LEFT,
 		&"mover_direita": JOY_BUTTON_DPAD_RIGHT,
 		&"arremessar": JOY_BUTTON_A,
 		&"fisgar": JOY_BUTTON_A,
 		&"pausar": JOY_BUTTON_START,
-		&"equipment": JOY_BUTTON_Y,
 		&"loja": JOY_BUTTON_X,
 		&"ui_left": JOY_BUTTON_DPAD_LEFT,
 		&"ui_right": JOY_BUTTON_DPAD_RIGHT,
@@ -619,7 +619,16 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 	if not check(not candidates.is_empty(), "fish exists: " + species_id):
 		return
 	var fish := candidates[0]
-	game.current_bait = "artificial" if species_id == "tucunare" else "minhoca"
+	var bait_id := "minhoca"
+	match species_id:
+		"tucunare": bait_id = "artificial"
+		"carapicu": bait_id = "camarao"
+		"corre_costa": bait_id = "sardinha"
+		"pampo_galhudo": bait_id = EquipmentRegistry.BAIT_COASTAL_PLUG_ID
+		"traira": bait_id = EquipmentRegistry.BAIT_BOTTOM_LURE_ID
+	if bait_id in ["camarao", "sardinha"] or bait_id in EquipmentRegistry.REGIONAL_BAIT_IDS:
+		game.unlock_bait(bait_id)
+	check(game.select_bait(bait_id), species_id + " equips the selected bait")
 	fishing.controller.set_facing_left(left)
 	fishing.request_aim()
 	# Keep the larger ACT III trophy away from the far shoreline boundary so
@@ -640,6 +649,8 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, species_id + " cast reaches water"):
 		return
 	check(fishing.equipment_rig.terminal_session_id == terminal_session_before + 1, "one launch per cast")
+	if bait_id in EquipmentRegistry.REGIONAL_BAIT_IDS:
+		check(fishing.equipment_rig.is_plug_active() and fishing.equipment_rig.active_bait_id == bait_id, species_id + " renders the regional lure on the terminal")
 	if fishing.visual.cast_release_frame >= 0:
 		check(fishing.cast_origin_position.is_equal_approx(projected_cast_origin), "preview origin matches authored cast release")
 		for frame_index: int in [0, 12, 24]:
@@ -729,6 +740,9 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 		fishing._process_landing_visual(DT)
 	check(fishing.current_phase == ArthurFishingFoundation.Phase.CATCH, species_id + " landing")
 	check(encounter.capture_card.visible, species_id + " capture card follows committed catch")
+	check(encounter.capture_card._details.text == "%.2f kg · %.1f cm" % [fish.individual_weight, fish.individual_length_cm], species_id + " capture displays the spawned specimen measurements")
+	if not game.fish_inventory.is_empty():
+		check(is_equal_approx(float(game.fish_inventory.back().weight), fish.individual_weight), species_id + " inventory stores the measured weight")
 	check(encounter.capture_card.effect.animation == &"capture", species_id + " AutoSprite capture effect")
 	check(
 		fishing.equipment_rig.rod_grip.visible != fishing.visual.catch_hides_rod,

@@ -32,7 +32,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var ui: SharedRuntimeUI = scene.runtime_ui
-	check(ui._rod_buttons.size() == 2, "two purchasable rod cards")
+	check(ui._rod_buttons.size() == 3, "shop lists the story gift and both purchasable rods")
 	ui._on_rod_button_pressed("rod_purchasable_1")
 	check(not GameState.has_rod("rod_purchasable_1"), "closed shop rejects purchase")
 	ui.toggle_shop()
@@ -62,11 +62,9 @@ func _run() -> void:
 	check(GameState.has_rod("rod_purchasable_1") and GameState.has_rod("rod_purchasable_2") and GameState.get_line_strength() == 100.0, "ownership and effective stats survive reload")
 	ui._on_rod_button_pressed("rod_purchasable_1")
 	check(GameState.get_line_strength() == 65.0 and GameState.money == 0, "switching to owned rod is free and restores its stats")
+	ui._rod_buttons["rod_purchasable_2"].pressed.emit()
+	check(GameState.get_line_strength() == 100.0, "shop applies rod stats")
 	ui.close_shop()
-	ui.open_equipment_direct()
-	ui._on_equipment_rod_selected("rod_purchasable_2")
-	check(GameState.get_line_strength() == 100.0, "equipment panel applies rod stats")
-	ui._close_equipment_panel()
 	GameState.pending_mare_mansa_cutscene = true
 	var cinematic := load("res://scenes/MareMansaCutscene.tscn").instantiate() as MareMansaCutscene
 	get_tree().root.add_child(cinematic)
@@ -75,9 +73,11 @@ func _run() -> void:
 	# Leave the Act II story armed below to exercise its production trophy too.
 	GameState.completed_act_ids.erase("act_2")
 	await get_tree().process_frame
-	GameState.equip_rod("rod_fabio")
-	check(GameState.get_line_strength() == 40.0 and GameState.rod_level == 1, "gifted rod returns to base stats")
-	GameState.equip_rod("rod_purchasable_1")
+	ui.toggle_shop()
+	ui._rod_buttons["rod_fabio"].pressed.emit()
+	check(GameState.equipped_rod_id == "rod_fabio" and GameState.get_line_strength() == 40.0, "shop equips the gifted rod for free")
+	ui._rod_buttons["rod_purchasable_1"].pressed.emit()
+	ui.close_shop()
 	check(SaveManager.save_game(), "save before legacy mismatch")
 	var snapshot: Dictionary = SaveManager._build_save_data()
 	snapshot.rod_level = 1
@@ -106,8 +106,10 @@ func _run() -> void:
 	scene = load("res://scenes/Pituacu.tscn").instantiate()
 	get_tree().root.add_child(scene)
 	get_tree().current_scene = scene
-	await get_tree().process_frame
-	await get_tree().process_frame
+	for tick in range(120):
+		if not scene.encounter.get_active_fish("traira").is_empty():
+			break
+		await get_tree().physics_frame
 	var trophy_seen := false
 	for fish: FishAI in scene.encounter.fish_in_scene:
 		if fish.species_data.id == "traira":
@@ -125,15 +127,11 @@ func _run() -> void:
 	if "--visual" in OS.get_cmdline_user_args():
 		ui = scene.get_node("SharedRuntimeUI")
 		ui.toggle_shop()
+		ui._gerson_shop.select_tab(1)
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("res://.validation/rods-shop.png")
 		ui.close_shop()
-		ui.open_equipment_direct()
-		await get_tree().process_frame
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("res://.validation/rods-equipment.png")
-		ui._close_equipment_panel()
 	scene.queue_free()
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout

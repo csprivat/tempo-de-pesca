@@ -47,6 +47,8 @@ const LANDING_VISUAL_MAX_HORIZONTAL_TRAVEL: float = 36.0
 @export var population_water_bottom_y: float = POPULATION_WATER_BOTTOM_Y
 @export var population_horizontal_bounds := Vector2(1000.0, 2840.0)
 @export var expand_population_domain: bool = false
+## Itacimirim: Arthur's 255.94 px standing pose corresponds to 118 cm.
+@export var centimeters_per_world_pixel: float = 118.0 / 255.94
 var capture_progression: Callable = Callable()
 
 @export var fishing_path: NodePath
@@ -262,6 +264,8 @@ func _spawn_fish(species_id: String, slot: int, from_left: bool) -> void:
 	var fish_data: Node = get_node("/root/FishData")
 	var species: Dictionary = fish_data.get_species(species_id).duplicate(true)
 	species.merge(presentation_overrides.get(species_id, {}), true)
+	if config.has("additional_baits"):
+		species.bait_preference = species.bait_preference + config.additional_baits
 	# Local encounter difficulty never depends on the player's equipment and
 	# never changes the global species used by other maps.
 	var is_story_trophy := species_id == story_species_id and is_story_trophy_armed()
@@ -297,21 +301,16 @@ func _spawn_fish(species_id: String, slot: int, from_left: bool) -> void:
 			assert(configured_size_class >= 0, "Unknown configured fish size class")
 			var size_configured := fish.force_size_class(configured_size_class)
 			assert(size_configured, "Configured fish size class could not be applied")
-	var length_range := _array_to_vector2(config["length_range_cm"])
 	var visual_range := _array_to_vector2(config["visual_length_range"])
 	var speed_range := _array_to_vector2(config["swim_speed_range"])
-	var length_cm := lerpf(
-		length_range.x, length_range.y, fish.normalized_weight_ratio
-	)
 	var visual_length := lerpf(
-		visual_range.x, visual_range.y, fish.normalized_weight_ratio
+		visual_range.x, visual_range.y, fish.normalized_size_ratio
 	)
 	fish.set_meta("population_species_id", species_id)
 	fish.set_meta("population_slot", slot)
-	fish.set_meta("length_cm", length_cm)
 	fish.set_meta("visual_length", visual_length)
 	fish.set_meta("entry_from_left", from_left)
-	fish.configure_visual_length(visual_length)
+	fish.configure_visual_length(visual_length, centimeters_per_world_pixel)
 	fish.speed = randf_range(speed_range.x, speed_range.y)
 	var home_x_offsets: Array = config["home_x_offsets"]
 	var home_y_offsets: Array = config["home_y_offsets"]
@@ -857,6 +856,7 @@ func begin_fight() -> void:
 	fish_fight_strength = float(profile.strength)
 	fish_max_stamina = float(profile.maximum_stamina)
 	fish_stamina = fish_max_stamina
+	FishingFightRules.configure_burst_recovery(fight_behavior, fish_fight_strength, fish_max_stamina)
 	fight_behavior.recovery_rate = FishingFightRules.recovery_rate(selected_fish.size_class, String(selected_fish.species_data.get("rarity", "common")), float(profile.size_ratio))
 	fight_behavior.recovery_remaining = fish_max_stamina * FishingFightRules.RECOVERY_BUDGET_RATIO
 	resistance_state = FishingFightRules.ResistanceState.OPPORTUNITY
@@ -885,6 +885,7 @@ func begin_fight() -> void:
 		line_tension,
 		fish_stamina
 	)
+	fight_hud.update_resistance(line_tension, fish_stamina, false)
 	fight_hud.show_fight()
 
 func process_fight(delta: float) -> StringName:
@@ -906,11 +907,11 @@ func process_fight(delta: float) -> StringName:
 	)
 	resistance_state = int(result["resistance_state"])
 	resistance_elapsed = float(result["resistance_elapsed"])
-	selected_fish.set_fight_intensity(float(fight_behavior.get("intensity", 1.0)))
 	line_tension = float(result["line_tension"])
 	fish_stamina = float(result["fish_stamina"])
 	continuous_no_reel_time = float(result["continuous_no_reel_time"])
 	var exhausted := bool(result["exhausted"])
+	selected_fish.set_fight_intensity(float(fight_behavior.get("intensity", 1.0)), exhausted)
 	if exhausted:
 		_enter_exhausted_retrieval()
 	# Match the shared cycle: a broken line ends the fight before movement;
@@ -923,12 +924,13 @@ func process_fight(delta: float) -> StringName:
 		release_selected_fish()
 		return &"escaped"
 	if capture_ready:
-		fight_hud.update_meters(line_tension, 0.0)
+		fight_hud.update_resistance(line_tension, 0.0, true)
 		return &"fighting"
 	_move_hooked_fish(delta, is_reeling, exhausted)
-	fight_hud.update_meters(
+	fight_hud.update_resistance(
 		line_tension,
-		fish_stamina
+		fish_stamina,
+		exhausted
 	)
 	return &"fighting"
 
@@ -1151,7 +1153,7 @@ func begin_catch() -> void:
 	last_catch = {
 		"species_id": species_id,
 		"name": display_name,
-		"length_cm": float(selected_fish.get_meta("length_cm")),
+		"length_cm": selected_fish.individual_length_cm,
 		"weight_kg": selected_fish.get_individual_weight(),
 	}
 	var game_state: Node = fishing.game_state

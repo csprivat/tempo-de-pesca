@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-19
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -8,9 +8,9 @@ status: documentação consolidada
 
 ## Venda
 
-Captura adiciona um espécime ao inventário; moedas entram ao vender. FishData.calculate_price usa arredondar(5 + peso_valorizado × 20 + bônus). Até 1 kg, peso_valorizado é o peso real; acima de 1 kg, é 1 + ln(peso). Bônus: comum 0, incomum 5, raro 12, lendário 25. Espécie desconhecida ou peso inválido não tem valor.
+Cada captura adiciona um espécime ao inventário. A loja só credita moedas na venda. O preço multiplica o peso valorizado pela tarifa por quilograma da espécie e pelo fator de raridade. Os fatores são 1,00 para comum, 1,15 para incomum, 1,30 para raro e 1,50 para lendário. Até o peso de referência da espécie, vale o peso real. Acima dele, o peso valorizado é peso de referência × (1 + ln(peso real ÷ peso de referência)). Vendas válidas arredondam para moedas inteiras, com mínimo de uma moeda. Espécie desconhecida ou peso inválido retorna zero.
 
-Os multiplicadores antigos de raridade não são a fórmula atual de venda. O tucunaré de 5–12 kg vale 82–100 moedas, não milhares. Vender não apaga descobertas e recordes; deve impedir crédito duplicado pelo mesmo espécime.
+A venda consome o espécime e conserva as descobertas e os recordes.
 
 ## Aquisições permanentes
 
@@ -18,12 +18,16 @@ Os multiplicadores antigos de raridade não são a fórmula atual de venda. O tu
 |---|---:|---|
 | Minhoca | Grátis | Isca inicial |
 | Massa | 60 | Amplia opções de captura |
-| Plug de meia-água | 300 | Isca artificial |
+| Isca Artificial (plug de meia-água) | 300 | Isca artificial inicial |
+| Camarão | 90 | Após liberar Itacimirim. Atrai Carapicu nesse mapa |
+| Sardinha | 120 | Após liberar Itacimirim. Atrai Corre-costa nesse mapa |
+| Plug costeiro | 350 | Após liberar Itacimirim. Afunda devagar nas pausas e atrai Pampo-galhudo |
+| Isca de fundo | 450 | Após liberar Pituaçu. Afunda rápido, sobe devagar ao recolher e atrai Traíra |
 | Maré Mansa | Presente de Fábio | Vara narrativa; resistência 40 |
 | Brisa | 600 | Resistência 65 |
 | Correnteza | 1800 | Resistência 100 |
 
-Não há cobrança por uso das iscas desbloqueadas. Camarão e sardinha não têm oferta de compra implementada. Upgrade de anzol e bônus de alcance não devem ser prometidos como funções atuais.
+Comprar uma isca equipa o item. O desbloqueio é permanente e reequipar é gratuito. Camarão e Sardinha usam o símbolo de anzol no catálogo e no HUD.
 
 Varas compradas são equipadas; trocar para uma já adquirida é gratuito. Receber Maré Mansa preserva uma vara superior já equipada. A identidade da vara determina o nível efetivo, com compatibilidade para saves legados. As varas identificadas compartilham potência de carga 30 e carga completa em 0,5 s; a progressão principal é tolerância à tensão. Não há compra obrigatória para vencer os troféus.
 
@@ -33,6 +37,6 @@ EconomyProbe, RodProgressionProbe e FightBalanceProbe passaram na bateria execut
 
 Referências: docs/ECONOMIA.md, docs/BALANCEAMENTO_BRIGA.md e código atual. Ver [[03 - Mecânica de Pesca]] para a variação de fases que atualiza o relato antigo de cadência fixa.
 
-## Apresentação das compras — 15/11/2026
+## Apresentação das compras
 
-A loja do Gerson usa artes próprias e abas. SharedRuntimeUI bloqueia a compra de varas e iscas quando o saldo é insuficiente, informa o preço e distingue itens equipados, adquiridos e ainda compráveis. Esta revisão altera a apresentação e disponibilidade dos botões, sem redefinir a tabela de preços. Ver [[06 - UI-UX]].
+A loja do Gerson usa artes próprias e abas. SharedRuntimeUI bloqueia a compra de varas e iscas quando o saldo é insuficiente, informa o preço e distingue itens equipados, adquiridos e ainda compráveis. O catálogo é construído a partir do cadastro de equipamentos e também lista itens que ainda dependem de um mapa ou de um presente da história. Ver [[06 - UI-UX]].

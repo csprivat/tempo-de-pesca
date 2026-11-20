@@ -10,6 +10,9 @@ var state: State = State.SWIM
 var species_data: Dictionary = {}
 var swim_target: Vector2 = Vector2.ZERO
 var speed: float = 50.0
+var smooth_free_swim := false
+var _swim_velocity := Vector2.ZERO
+var _fight_exhausted := false
 var bite_timer: float = 0.0
 var swim_min_x: float = 200.0
 var swim_max_x: float = 1720.0
@@ -20,9 +23,13 @@ var size_class: SizeClass = SizeClass.MEDIUM
 var size_multiplier: float = 1.0
 var visual_scale: float = 0.0220
 var individual_weight: float
-var normalized_weight_ratio: float = 0.0
+var individual_length_cm: float
+var normalized_size_ratio: float = 0.0
 var sprite_base_scale: Vector2 = Vector2.ONE
 var swim_max_frame_width: float = 0.0
+var _swim_body_width_source: float = 0.0
+var _centimeters_per_world_pixel: float = DIQUE_CENTIMETERS_PER_WORLD_PIXEL
+static var _swim_body_widths: Dictionary = {}
 var swim_frame_count: int = 0
 var presentation_initialized: bool = false
 var encounter_id: String = ""
@@ -59,12 +66,13 @@ var _mouth_anchor_fallback_reported: bool = false
 
 const FISH_ENTRANCE_EDGE_PADDING: float = 16.0
 const SWIM_ANIMATION: StringName = &"swim"
+## Dique wait pose: Arthur's visible head is about 37 world px, calibrated to 18.5 cm.
+const DIQUE_CENTIMETERS_PER_WORLD_PIXEL: float = 18.5 / 37.0
+const EXHAUSTED_SWIM_SPEED: float = 0.55
 const SIZE_SMALL_THRESHOLD: float = 0.30
 const SIZE_LARGE_THRESHOLD: float = 0.70
 const SIZE_TROPHY_THRESHOLD: float = 0.92
 const SIZE_SMALL_MULTIPLIER: float = 0.82
-const SIZE_MEDIUM_MULTIPLIER: float = 1.00
-const SIZE_LARGE_MULTIPLIER: float = 1.18
 const SIZE_TROPHY_MULTIPLIER: float = 1.38
 const SIZE_RATIO_UPPER_BOUND_MARGIN: float = 0.000001
 const SIZE_CLASS_PROBABILITY_TOTAL: int = 100
@@ -97,6 +105,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_sync_animation()
+	var initial_position := global_position
+	var initial_state := state
 	match state:
 		State.ENTERING:
 			_process_entrance(delta)
@@ -110,6 +120,8 @@ func _physics_process(delta: float) -> void:
 			pass
 		State.FLEEING:
 			_flee_behavior(delta)
+	if smooth_free_swim and initial_state != State.SWIM:
+		_swim_velocity = (global_position - initial_position) / delta
 
 func set_species(data: Dictionary) -> bool:
 	if presentation_initialized:
@@ -165,14 +177,11 @@ func set_species(data: Dictionary) -> bool:
 		_sync_mouth_anchor()
 	swim_frame_count = configured_frame_count
 	swim_max_frame_width = maximum_frame_width
-	var species_min_weight: float = float(species_data["min_weight"])
-	var species_max_weight: float = float(species_data["max_weight"])
-	var species_weight_interval: float = species_max_weight - species_min_weight
-	if species_weight_interval <= 0.0:
-		return _fail_species_initialization(species_id, visual_path, "invalid species weight interval")
+	_swim_body_width_source = _get_swim_body_width(loaded_frames)
+	if _swim_body_width_source <= 0.0:
+		return _fail_species_initialization(species_id, visual_path, "swim frames have no visible body")
 	size_class = _select_size_class()
-	normalized_weight_ratio = _generate_normalized_weight_ratio(size_class)
-	individual_weight = species_min_weight + (normalized_weight_ratio * species_weight_interval)
+	normalized_size_ratio = _generate_size_ratio(size_class)
 	speed = 40.0 + (10.0 * float(data.get("fight_strength", 1)))
 	species_base_visual_scale = 0.0220
 	match data.get("rarity", "common"):
@@ -180,7 +189,7 @@ func set_species(data: Dictionary) -> bool:
 		"rare": species_base_visual_scale = 0.0440
 		"legendary": species_base_visual_scale = 0.0597
 	species_base_visual_scale *= float(data.get("presentation_scale_correction", 1.0))
-	size_multiplier = _get_size_multiplier(size_class)
+	size_multiplier = lerpf(SIZE_SMALL_MULTIPLIER, SIZE_TROPHY_MULTIPLIER, normalized_size_ratio)
 	visual_scale = species_base_visual_scale * size_multiplier
 	_apply_final_visual_scale()
 	presentation_initialized = true
@@ -192,12 +201,8 @@ func force_size_class(configured_size_class: SizeClass) -> bool:
 	if not presentation_initialized or is_inside_tree():
 		return false
 	size_class = configured_size_class
-	var ratio_range := _get_size_class_ratio_range(size_class)
-	normalized_weight_ratio = randf_range(ratio_range.x, ratio_range.y)
-	var minimum_weight: float = float(species_data.get("min_weight", 0.0))
-	var maximum_weight: float = float(species_data.get("max_weight", 0.0))
-	individual_weight = lerpf(minimum_weight, maximum_weight, normalized_weight_ratio)
-	size_multiplier = _get_size_multiplier(size_class)
+	normalized_size_ratio = _generate_size_ratio(size_class)
+	size_multiplier = lerpf(SIZE_SMALL_MULTIPLIER, SIZE_TROPHY_MULTIPLIER, normalized_size_ratio)
 	visual_scale = species_base_visual_scale * size_multiplier
 	_apply_final_visual_scale()
 	return true
@@ -222,7 +227,7 @@ func _select_size_class() -> SizeClass:
 		return SizeClass.LARGE
 	return SizeClass.TROPHY
 
-func _generate_normalized_weight_ratio(configured_size_class: SizeClass) -> float:
+func _generate_size_ratio(configured_size_class: SizeClass) -> float:
 	var ratio_range: Vector2 = _get_size_class_ratio_range(configured_size_class)
 	var maximum_ratio: float = ratio_range.y
 	if configured_size_class != SizeClass.TROPHY:
@@ -241,21 +246,27 @@ func _get_size_class_ratio_range(configured_size_class: SizeClass) -> Vector2:
 			return Vector2(SIZE_TROPHY_THRESHOLD, 1.0)
 	return Vector2(SIZE_SMALL_THRESHOLD, SIZE_LARGE_THRESHOLD)
 
-func _get_size_multiplier(configured_size_class: SizeClass) -> float:
-	match configured_size_class:
-		SizeClass.SMALL:
-			return SIZE_SMALL_MULTIPLIER
-		SizeClass.MEDIUM:
-			return SIZE_MEDIUM_MULTIPLIER
-		SizeClass.LARGE:
-			return SIZE_LARGE_MULTIPLIER
-		SizeClass.TROPHY:
-			return SIZE_TROPHY_MULTIPLIER
-	return SIZE_MEDIUM_MULTIPLIER
+func _get_swim_body_width(frames: SpriteFrames) -> float:
+	var path := frames.resource_path
+	if _swim_body_widths.has(path):
+		return _swim_body_widths[path]
+	var width := 0.0
+	for index in range(swim_frame_count):
+		var image := frames.get_frame_texture(SWIM_ANIMATION, index).get_image()
+		width = maxf(width, float(image.get_used_rect().size.x))
+	if not path.is_empty():
+		_swim_body_widths[path] = width
+	return width
 
 func _apply_final_visual_scale() -> void:
 	if sprite:
 		sprite.scale = sprite_base_scale * visual_scale
+		individual_length_cm = _swim_body_width_source * absf(sprite.scale.x) * _centimeters_per_world_pixel
+		individual_weight = weight_from_length(species_data, individual_length_cm)
+
+## FishBase coefficients use total length in cm and return mass in grams.
+static func weight_from_length(species: Dictionary, length_cm: float) -> float:
+	return float(species.length_weight_a) * pow(length_cm, float(species.length_weight_b)) / 1000.0
 
 func has_authoritative_mouth_anchor() -> bool:
 	return mouth_anchor_configured and mouth_anchor != null
@@ -293,7 +304,7 @@ func get_individual_weight() -> float:
 	return individual_weight
 
 func get_fight_profile() -> Dictionary:
-	return FishingFightRules.specimen_profile(species_data, individual_weight)
+	return FishingFightRules.specimen_profile(species_data, normalized_size_ratio)
 
 func configure_encounter(
 		configured_encounter_id: String,
@@ -446,9 +457,24 @@ func _swim_behavior(delta: float) -> void:
 		_pick_new_target()
 		to_target = swim_target - global_position
 	var direction: Vector2 = to_target.normalized()
+	if smooth_free_swim:
+		_move_in_free_swim(direction * speed, delta)
+		return
 	global_position += direction * speed * delta
 	if sprite:
 		set_facing_left(direction.x < 0.0)
+
+func _move_in_free_swim(target_velocity: Vector2, delta: float) -> void:
+	# Smooth only free swimming. Bait and fight still use their exact movement.
+	_swim_velocity = _swim_velocity.move_toward(target_velocity, speed * 5.0 * delta)
+	var next_position := global_position + _swim_velocity * delta
+	# A fish entering from beyond the habitat can swim inward without snapping.
+	next_position.x = clampf(next_position.x, minf(swim_min_x, global_position.x), maxf(swim_max_x, global_position.x))
+	next_position.y = clampf(next_position.y, minf(swim_min_y, global_position.y), maxf(swim_max_y, global_position.y))
+	_swim_velocity = (next_position - global_position) / delta
+	global_position = next_position
+	if sprite and absf(_swim_velocity.x) > speed * 0.08:
+		set_facing_left(_swim_velocity.x < 0.0)
 
 func _interested_behavior(delta: float) -> void:
 	var hook: Node2D = interest_target
@@ -517,6 +543,7 @@ func set_interest_contact(position: Vector2) -> void:
 
 func get_hooked() -> void:
 	state = State.HOOKED
+	_fight_exhausted = false
 	reset_fight_jump()
 	_sync_animation()
 
@@ -528,7 +555,7 @@ func advance_fight_jump(delta: float, surface_y: float, resisting: bool, behavio
 	var entered_resistance := resisting and jump_last_resistance != 1
 	jump_last_resistance = 1 if resisting else 0
 	if jump_elapsed < 0.0 and entered_resistance and jump_cooldown <= 0.0:
-		var size_ratio := clampf(normalized_weight_ratio, 0.0, 1.0)
+		var size_ratio := normalized_size_ratio
 		var chance := 0.38 + 0.26 * size_ratio
 		var near_surface := global_position.y - surface_y <= 125.0
 		var rng: RandomNumberGenerator = behavior.get("rng")
@@ -568,19 +595,21 @@ func reset_fight_jump() -> void:
 func _sync_animation() -> void:
 	if not sprite or not presentation_initialized:
 		return
-	var animation: StringName = &"fight" if state in [State.BITING, State.HOOKED] else SWIM_ANIMATION
-	if not sprite.sprite_frames.has_animation(animation):
-		animation = SWIM_ANIMATION
-	if sprite.animation != animation:
+	var animation := SWIM_ANIMATION
+	if not _fight_exhausted and state in [State.BITING, State.HOOKED] and sprite.sprite_frames.has_animation(&"fight"):
+		animation = &"fight"
+	if sprite.animation != animation or not sprite.is_playing():
 		sprite.play(animation)
 	_sync_mouth_anchor()
 
-func set_fight_intensity(intensity: float) -> void:
+func set_fight_intensity(intensity: float, exhausted: bool = false) -> void:
+	_fight_exhausted = exhausted
 	_sync_animation()
-	sprite.speed_scale = clampf(intensity, 0.75, 1.65)
+	sprite.speed_scale = EXHAUSTED_SWIM_SPEED if exhausted else clampf(intensity, 0.75, 1.65)
 
 func release_from_hook() -> void:
 	reset_fight_jump()
+	_fight_exhausted = false
 	interest_target = null
 	interest_has_contact = false
 	bite_timer = 0.0
@@ -590,9 +619,10 @@ func release_from_hook() -> void:
 	_sync_animation()
 	sprite.speed_scale = randf_range(0.85, 1.15)
 
-func configure_visual_length(world_length: float) -> void:
+func configure_visual_length(world_length: float, centimeters_per_world_pixel: float) -> void:
 	if not presentation_initialized or swim_max_frame_width <= 0.0:
 		return
+	_centimeters_per_world_pixel = centimeters_per_world_pixel
 	visual_scale = maxf(world_length, 1.0) / swim_max_frame_width
 	_apply_final_visual_scale()
 

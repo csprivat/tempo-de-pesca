@@ -45,6 +45,7 @@ func _run() -> void:
 	check(not card.effect.sprite_frames.get_animation_loop(&"capture"), "capture effect is one-shot")
 	await capture("01_capture_act1.png")
 	card._process(3.1)
+	await get_tree().create_timer(0.2).timeout
 	check(not card.visible and GameState.fish_inventory.size() == inventory_count, "card expires without inventory effects")
 	GameState.act_1_completed = true
 	GameState.complete_act("act_1")
@@ -69,7 +70,7 @@ func _run() -> void:
 	check(act3._reward_effect.visible and act3.celebration_active, "act III reward starts on actual pending achievement")
 	await capture("04_celebration_act3.png")
 	act3.get_node("Celebration/Panel/Continue").pressed.emit()
-	check(not act3.celebration_active and not GameState.pending_pituacu_celebration, "act III continue clears pending presentation")
+	check(is_instance_valid(act3._ending_cutscene) and GameState.pending_pituacu_celebration, "act III continue opens the ending and retains the pending result until the credits finish")
 	act3.queue_free()
 	await settle()
 	GameState.reset_new_game()

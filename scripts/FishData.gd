@@ -1,7 +1,8 @@
 extends Node
 
 const REQUIRED_SPECIES_FIELDS: Array[String] = [
-	"id", "name_pt", "name_en", "rarity", "min_weight", "max_weight",
+	"id", "name_pt", "name_en", "rarity",
+	"length_weight_a", "length_weight_b", "sale_price_per_kg",
 	"fight_strength", "fight_stamina", "bite_speed", "bite_window_ms",
 	"bait_preference", "description_pt", "description_en", "sprite"
 ]
@@ -13,17 +14,12 @@ const RARITY_WEIGHTS: Dictionary = {
 }
 
 var species: Array = []
-var rarity_multipliers: Dictionary = {}
-
-# A small catch remains useful toward permanent bait unlocks.
-# Weight is in kilograms; rarity adds a fixed premium to the sale value.
-const BASE_CATCH_VALUE: float = 5.0
-const COINS_PER_KG: float = 20.0
-const RARITY_SALE_BONUS := {
-	"common": 0.0,
-	"uncommon": 5.0,
-	"rare": 12.0,
-	"legendary": 25.0,
+const DEFAULT_FULL_PRICE_KG: float = 1.0
+const RARITY_SALE_MULTIPLIER := {
+	"common": 1.0,
+	"uncommon": 1.15,
+	"rare": 1.30,
+	"legendary": 1.50,
 }
 
 func _ready() -> void:
@@ -49,8 +45,6 @@ func load_data() -> void:
 			species.append(record)
 		else:
 			push_warning("[FishData] Registro de espécie inválido ignorado")
-	var loaded_multipliers = data.get("rarity_multipliers", {})
-	rarity_multipliers = loaded_multipliers if loaded_multipliers is Dictionary else {}
 
 func _is_valid_species(record: Variant) -> bool:
 	if not record is Dictionary:
@@ -64,6 +58,12 @@ func _is_valid_species(record: Variant) -> bool:
 		return false
 	if record["rarity"] not in RARITY_WEIGHTS:
 		return false
+	for value: Variant in [
+		record.length_weight_a, record.length_weight_b, record.sale_price_per_kg,
+		record.get("sale_full_price_kg", DEFAULT_FULL_PRICE_KG),
+	]:
+		if not (value is float or value is int) or not is_finite(float(value)) or float(value) <= 0.0:
+			return false
 	return true
 
 func get_species(species_id: String) -> Dictionary:
@@ -111,8 +111,10 @@ func calculate_price(species_id: String, weight: float) -> int:
 	var s = get_species(species_id)
 	if s.is_empty() or not is_finite(weight) or weight <= 0.0:
 		return 0
-	# Diminishing returns above 1 kg prevent heavy legendary catches from
-	# bypassing the permanent equipment progression in a single sale.
-	var valued_weight := weight if weight <= 1.0 else 1.0 + log(weight)
-	var rarity_bonus := float(RARITY_SALE_BONUS.get(s["rarity"], 0.0))
-	return maxi(1, roundi(BASE_CATCH_VALUE + valued_weight * COINS_PER_KG + rarity_bonus))
+	var full_price_kg := float(s.get("sale_full_price_kg", DEFAULT_FULL_PRICE_KG))
+	# Extra weight gradually earns less per kg after the species' reference size.
+	var valued_weight := weight
+	if weight > full_price_kg:
+		valued_weight = full_price_kg * (1.0 + log(weight) - log(full_price_kg))
+	var rate := float(s.sale_price_per_kg) * float(RARITY_SALE_MULTIPLIER[s.rarity])
+	return maxi(1, roundi(valued_weight * rate))
