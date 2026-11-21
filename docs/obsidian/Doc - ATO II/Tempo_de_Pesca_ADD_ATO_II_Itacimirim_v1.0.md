@@ -235,6 +235,8 @@ A referência de sensação é uma câmera que **acompanha a ação após o arre
 - peixes devem permanecer dentro de uma composição jogável durante luta;
 - oclusão entre superfície, peixe, linha e camadas submersas deve ser consistente.
 
+O domínio da isca vai até o leito, em Y=1500. Em descida livre ou com o comando de afundar, a linha acompanha o conjunto até a profundidade permitida pelo seu tamanho e pelo enquadramento. As faixas usadas pela população de peixes e pelas lutas são configuradas separadamente.
+
 ### 7.4 Regra de câmera
 
 Nenhum peixe deve se tornar impossível de jogar porque saiu do enquadramento por comportamento normal da luta.

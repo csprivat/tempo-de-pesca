@@ -100,6 +100,7 @@ shader_parameter/shadow_gamma = 0.78
 shader_parameter/exposure = 1.08
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_statues"]
+resource_local_to_scene = true
 shader = ExtResource("16_city_blur")
 shader_parameter/blur_intensity = 0.2
 shader_parameter/saturation = 0.88
@@ -246,6 +247,7 @@ script = ExtResource("background_parallax")
 
 [node name="WaterSurfaceMotion" type="Node" parent="StableBackground"]
 script = ExtResource("dique_water_surface")
+reflection_material = SubResource("ShaderMaterial_depth_statues")
 
 [node name="WorldBackdrop" type="Polygon2D" parent="StableBackground"]
 polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 1080, 0, 1080)
@@ -468,8 +470,8 @@ default_color = Color(0.94, 0.94, 0.94, 0.8)
 antialiased = true
 
 [node name="Sinker" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
-position = Vector2(-9.6, -3.2)
-scale = Vector2(0.2, 0.2)
+position = Vector2(-7.68, -2.56)
+scale = Vector2(0.16, 0.16)
 texture_filter = 4
 texture = ExtResource("29_terminal_sinker")
 centered = false
@@ -481,16 +483,19 @@ texture_filter = 4
 texture = ExtResource("28_terminal_hook")
 centered = false
 
+[node name="BiteContact" type="Marker2D" parent="Hook/NaturalBaitVisual/UniversalHook"]
+position = Vector2(78, 65)
+
 [node name="WormBait" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
-position = Vector2(4, 24)
-scale = Vector2(0.018, 0.018)
+position = Vector2(2.24, 31.84)
+scale = Vector2(0.011, 0.011)
 texture_filter = 4
 texture = ExtResource("31_worm_bait")
 
 [node name="DoughBait" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
 visible = false
-position = Vector2(4, 25)
-scale = Vector2(0.02, 0.02)
+position = Vector2(2.24, 31.84)
+scale = Vector2(0.014, 0.014)
 texture_filter = 4
 texture = ExtResource("32_dough_bait")
 
@@ -498,8 +503,8 @@ texture = ExtResource("32_dough_bait")
 visible = false
 
 [node name="Plug" type="Sprite2D" parent="Hook/ArtificialBaitVisual"]
-position = Vector2(-44.8, -12.8)
-scale = Vector2(0.2, 0.2)
+position = Vector2(-35.84, -10.24)
+scale = Vector2(0.16, 0.16)
 texture_filter = 4
 texture = ExtResource("30_terminal_plug")
 centered = false

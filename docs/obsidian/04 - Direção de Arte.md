@@ -30,6 +30,14 @@ Créditos finais usam fotos reais e vídeo memoria.ogv; o encerramento de Pitua�
 
 Recursos por ato em assets/acts; itens compartilhados em assets/shared. assets/README.md orienta organização. Ajustes visuais devem preservar composição aprovada, transparência, contatos de mãos/vara e legibilidade. Não aplicar automaticamente as escalas e parâmetros numéricos antigos de julho a todos os mapas. A verificação geométrica não substitui avaliação em movimento.
 
+### Proporções do equipamento de pesca
+
+Nos três atos, a arte visível mede cerca de 15 px de altura para o anzol, 16 px para a minhoca, 9 px para a massa, 14 px para a chumbada e 26 px de comprimento para os plugs. Os valores são em coordenadas do jogo, antes do zoom da câmera. A isca natural fica encaixada no anzol. Camarão e Sardinha usam o conjunto natural existente, sem sprite de isca próprio.
+
+Maré Mansa, Brisa e Correnteza têm cerca de 157 px entre a empunhadura e a ponta. Cada uma conserva sua silhueta. A vara do Dique é pintada nos quadros do Arthur no barco e conserva o comprimento e as poses da animação.
+
+Em Itacimirim, os pontos de empunhadura seguem a mão de Arthur em cada quadro do arremesso, do balanço até a extensão à frente. A vara e o personagem compartilham o espelhamento ao arremessar para a esquerda.
+
 Referências técnicas: docs/DIQUE_PARALLAX.md, ITACIMIRIM_PARALLAX.md, PLANO_ATO_III_PITUACU.md, ATO_III_DESENVOLVIMENTO.md e MAPA_REGIONAL_INTERFACE.md.
 
 ## Acabamento de ambientes — 15/11/2026

@@ -76,6 +76,8 @@ func _run() -> void:
 	ui.toggle_shop()
 	ui._rod_buttons["rod_fabio"].pressed.emit()
 	check(GameState.equipped_rod_id == "rod_fabio" and GameState.get_line_strength() == 40.0, "shop equips the gifted rod for free")
+	var shore_rig: ArthurAct2EquipmentRig = scene.fishing.equipment_rig
+	check(absf(shore_rig.rod_tip.position.length() - ArthurAct2EquipmentRig.ROD_TIP_OFFSET.length()) < 0.1, "Mare Mansa matches the shore rods' grip-to-tip length")
 	ui._rod_buttons["rod_purchasable_1"].pressed.emit()
 	ui.close_shop()
 	check(SaveManager.save_game(), "save before legacy mismatch")

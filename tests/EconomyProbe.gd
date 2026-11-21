@@ -21,6 +21,17 @@ func _run() -> void:
 		return
 	for record: Dictionary in FishData.species:
 		var id := String(record.id)
+		var fish := (load("res://scenes/Fish.tscn") as PackedScene).instantiate() as FishAI
+		var initialized := fish.set_species(record)
+		check(initialized, "size data initializes a specimen: " + id)
+		if initialized:
+			fish.force_size_class(FishAI.SizeClass.SMALL)
+			var ordinary_length := fish.individual_length_cm
+			fish.force_size_class(FishAI.SizeClass.TROPHY)
+			check(fish.individual_length_cm >= float(record.length_range_cm[0]) and fish.individual_length_cm <= float(record.length_range_cm[1]), "trophy fits the species range: " + id)
+			check_specimen_measurements(fish, record, id)
+			check(fish.individual_length_cm > ordinary_length, "larger size class increases specimen length: " + id)
+		fish.free()
 		var previous := 0
 		for i in range(101):
 			var weight := FishAI.weight_from_length(record, lerpf(10.0, 125.0, i / 100.0))
@@ -91,6 +102,11 @@ func _run() -> void:
 	print("ECONOMY_OK" if failures == 0 else "ECONOMY_FAILED")
 	get_tree().quit(0 if failures == 0 else 1)
 
+func check_specimen_measurements(fish: FishAI, record: Dictionary, id: String) -> void:
+	var measured_length := fish._swim_body_width_source * absf(fish.sprite.scale.x) * FishAI.CENTIMETERS_PER_WORLD_PIXEL
+	check(is_equal_approx(fish.individual_length_cm, measured_length), "visible body matches recorded length: " + id)
+	check(is_equal_approx(fish.individual_weight, FishAI.weight_from_length(record, measured_length)), "weight follows measured length: " + id)
+
 func _test_regional_offers(ui: SharedRuntimeUI) -> void:
 	var coastal := EquipmentRegistry.BAIT_COASTAL_PLUG_ID
 	var bottom := EquipmentRegistry.BAIT_BOTTOM_LURE_ID
@@ -126,13 +142,17 @@ func _test_regional_lure_motion() -> void:
 	check(_lure_depth_after_second(coastal, false) < legacy_depth - 10.0, "coastal plug stays higher through a pause")
 	check(_lure_depth_after_second(bottom, false) > legacy_depth + 25.0, "bottom lure reaches deeper water sooner")
 	check(_lure_depth_after_second(bottom, true) > _lure_depth_after_second("artificial", true) + 20.0, "bottom lure rises more slowly on retrieve")
+	var near_floor_y := 535.0
+	var passive_depth := _lure_depth_after_second(bottom, false, near_floor_y)
+	check(passive_depth > near_floor_y and passive_depth < _lure_depth_after_second("artificial", false, near_floor_y), "bottom lure slows its passive descent near the floor")
+	check(_lure_depth_after_second(bottom, false, near_floor_y, 1.0) > passive_depth + 30.0, "manual sinking still takes the bottom lure deeper")
 
-func _lure_depth_after_second(bait_id: String, reel: bool) -> float:
-	var position := Vector2(240, 220)
+func _lure_depth_after_second(bait_id: String, reel: bool, initial_y: float = 220.0, depth_input: float = 0.0) -> float:
+	var position := Vector2(240.0, initial_y)
 	var velocity := Vector2.ZERO
 	for tick in range(60):
 		var step := FishingWaitBaitMotionModel.advance(
-			position, velocity, 1.0 / 60.0, reel, 0.0, bait_id, 240.0,
+			position, velocity, 1.0 / 60.0, reel, depth_input, bait_id, 240.0,
 			Vector2(0, -60), Rect2(0, 0, 600, 600), reel, reel
 		)
 		position = step.position

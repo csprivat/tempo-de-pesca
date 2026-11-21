@@ -2,7 +2,7 @@ extends Node
 
 const REQUIRED_SPECIES_FIELDS: Array[String] = [
 	"id", "name_pt", "name_en", "rarity",
-	"length_weight_a", "length_weight_b", "sale_price_per_kg",
+	"length_range_cm", "length_weight_a", "length_weight_b", "sale_price_per_kg",
 	"fight_strength", "fight_stamina", "bite_speed", "bite_window_ms",
 	"bait_preference", "description_pt", "description_en", "sprite"
 ]
@@ -58,13 +58,17 @@ func _is_valid_species(record: Variant) -> bool:
 		return false
 	if record["rarity"] not in RARITY_WEIGHTS:
 		return false
+	var length_range: Variant = record.length_range_cm
+	if not length_range is Array or length_range.size() != 2:
+		return false
 	for value: Variant in [
+		length_range[0], length_range[1],
 		record.length_weight_a, record.length_weight_b, record.sale_price_per_kg,
 		record.get("sale_full_price_kg", DEFAULT_FULL_PRICE_KG),
 	]:
 		if not (value is float or value is int) or not is_finite(float(value)) or float(value) <= 0.0:
 			return false
-	return true
+	return float(length_range[0]) < float(length_range[1])
 
 func get_species(species_id: String) -> Dictionary:
 	for s in species:

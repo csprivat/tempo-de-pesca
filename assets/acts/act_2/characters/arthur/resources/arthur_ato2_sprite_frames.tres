@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=209 format=3]
+[gd_resource type="SpriteFrames" load_steps=185 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/acts/act_2/characters/arthur/frames/arthur_idle_sheet.png" id="sheet_idle"]
 [ext_resource type="Texture2D" path="res://assets/acts/act_2/characters/arthur/frames/arthur_walk_sheet.png" id="sheet_walk"]
@@ -764,126 +764,6 @@ atlas = ExtResource("sheet_wait")
 region = Rect2(0, 0, 512, 512)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Atlas_wait_01"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(512, 0, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_02"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1024, 0, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_03"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1536, 0, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_04"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(2048, 0, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_05"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(0, 512, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_06"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(512, 512, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_07"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1024, 512, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_08"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1536, 512, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_09"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(2048, 512, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_10"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(0, 1024, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_11"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(512, 1024, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_12"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1024, 1024, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_13"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1536, 1024, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_14"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(2048, 1024, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_15"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(0, 1536, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_16"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(512, 1536, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_17"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1024, 1536, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_18"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1536, 1536, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_19"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(2048, 1536, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_20"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(0, 2048, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_21"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(512, 2048, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_22"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1024, 2048, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_23"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(1536, 2048, 512, 512)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="Atlas_wait_24"]
-atlas = ExtResource("sheet_wait")
-region = Rect2(2048, 2048, 512, 512)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="Atlas_hook_00"]
 atlas = ExtResource("sheet_hook")
 region = Rect2(0, 0, 512, 512)
@@ -1056,7 +936,7 @@ animations = [{
 "name": &"aim",
 "speed": 12.5
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("Atlas_wait_00")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_01")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_02")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_03")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_04")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_05")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_06")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_07")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_08")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_09")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_10")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_11")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_12")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_13")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_14")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_15")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_16")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_17")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_18")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_19")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_20")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_21")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_22")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_23")}, {"duration": 1.0, "texture": SubResource("Atlas_wait_24")}],
+"frames": [{"duration": 1.0, "texture": SubResource("Atlas_wait_00")}],
 "loop": true,
 "name": &"wait",
 "speed": 12.5

@@ -10,6 +10,9 @@ const CONTROL_ACCELERATION: float = 300.0
 const MAX_MANUAL_SINK_SPEED_BONUS: float = 140.0
 const MIN_FREE_DEPTH_BELOW_SURFACE: float = 40.0
 const HORIZONTAL_RESTORE_ACCELERATION: float = 0.12
+const BOTTOM_LURE_BRAKING_DISTANCE_PX: float = 100.0
+const BOTTOM_LURE_DESCENT_DAMPING: float = 0.22
+const BOTTOM_LURE_MIN_SINK_SPEED: float = 12.0
 const BAIT_PHYSICS_PROFILES := {
 	"minhoca": {"gravity": 52.0, "drag": 4.1, "max_sink_speed": 62.0, "current_scale": 1.0},
 	"massa": {"gravity": 82.0, "drag": 4.7, "max_sink_speed": 88.0, "current_scale": 0.7},
@@ -32,15 +35,22 @@ static func advance(
 	reel_held: bool, depth_input: float, bait_id: String,
 	origin_x: float, rod_position: Vector2, water_bounds: Rect2,
 	retrieval_active: bool, retrieval_started: bool,
-	current_acceleration: float = 0.0, vertical_depth_control: bool = false
+	current_acceleration: float = 0.0, vertical_depth_control: bool = false,
+	restore_toward_origin: bool = true
 ) -> Dictionary:
 	if vertical_depth_control and depth_input > 0.0:
 		reel_held = false
 	var profile := get_bait_profile(bait_id)
+	var horizontal_acceleration := current_acceleration
+	if restore_toward_origin:
+		horizontal_acceleration += get_horizontal_restore_acceleration(origin_x, position.x)
 	velocity = advance_free_velocity(
-		velocity, delta, depth_input, profile,
-		current_acceleration + get_horizontal_restore_acceleration(origin_x, position.x)
+		velocity, delta, depth_input, profile, horizontal_acceleration
 	)
+	if bait_id == EquipmentRegistry.BAIT_BOTTOM_LURE_ID and not reel_held and depth_input <= 0.0:
+		var braking_distance := water_bounds.end.y - position.y - BOTTOM_LURE_BRAKING_DISTANCE_PX
+		var sink_limit := maxf(braking_distance * BOTTOM_LURE_DESCENT_DAMPING, BOTTOM_LURE_MIN_SINK_SPEED)
+		velocity.y = minf(velocity.y, sink_limit)
 	if vertical_depth_control and depth_input > 0.0:
 		velocity.x = 0.0
 	var previous_position := position

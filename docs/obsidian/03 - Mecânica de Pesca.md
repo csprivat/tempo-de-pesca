@@ -8,9 +8,17 @@ status: documentação consolidada
 
 ## Ciclo
 
-Navegar → mirar → carregar e arremessar → esperar/mover isca → fisgar → lutar → aproximar/desembarcar → confirmar captura. O Dique usa barco; atos II e III usam caminhada e pesca de margem. O comprimento do espécime parte do tamanho visual e da escala de cada mapa. O peso em quilogramas deriva desse comprimento em centímetros pela relação a × comprimentoᵇ ÷ 1000, com coeficientes por espécie. O mesmo espécime conserva as medidas apresentadas na captura.
+Navegar → mirar → carregar e arremessar → esperar/mover isca → fisgar → lutar → aproximar/desembarcar → confirmar captura. O Dique usa barco; atos II e III usam caminhada e pesca de margem. Cada espécie tem uma faixa de comprimento em centímetros em `assets/data/fish.json`. A categoria e o sorteio do espécime determinam sua posição nessa faixa. Nos três mapas, 1 cm corresponde a 2 px de corpo visível. O peso em quilogramas deriva do comprimento pela relação a × comprimentoᵇ ÷ 1000, com coeficientes por espécie. O mesmo espécime conserva as medidas apresentadas na captura.
 
 Os peixes existem na população do cenário. Elegibilidade de mordida considera preferência de isca e encontro real; seleção e reserva evitam disputa duplicada pelo mesmo anzol. Linha/anzol acompanham os pontos funcionais de vara e boca. Ornamentos ambientais não integram o inventário nem a população capturável.
+
+As populações mantêm suas espécies, quantidades, faixas de profundidade e categorias de tamanho. Por exemplo, Pituaçu tem tainhas de 22 a 42 cm, tucunarés de 33,1 a 55,8 cm e traíras de 33 a 62 cm. O Tucunaré usa a mesma faixa no Dique. A Traíra da história ocupa a categoria troféu dentro da faixa da espécie.
+
+Nos três atos, a boca procura o ponto da isca no anzol do conjunto natural ou a garateia inferior do plug. A garateia acompanha o espelhamento e a animação do plug. Durante a mordida e a luta, esse ponto acompanha a boca do peixe. A linha permanece ligada à chumbada no conjunto natural e ao olhal dianteiro do plug no artificial.
+
+Em Itacimirim, a linha tem curvatura flexível durante o voo e ganha folga na entrada na água. A isca cruza a superfície antes de atingir o ponto submerso, em até 0,42 s. O comando de afundar acelera essa passagem e o recolhimento pode interrompê-la. Na descida livre, a velocidade lateral se dissipa após a entrada na água. A linha acompanha a ponta da vara na troca para a pose de espera.
+
+Em Itacimirim, Arthur mantém a mão firme na vara durante a espera. Ele volta a essa pose ao soltar o comando de recolher e inicia a animação de fisgada quando o jogador confirma a mordida.
 
 ## Controles atuais
 

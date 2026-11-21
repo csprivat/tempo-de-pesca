@@ -155,6 +155,7 @@ const ENCOUNTER_TRAVEL_MIN_LEG_DISTANCE: float = 260.0
 @onready var artificial_bait_visual: Node2D = $Hook/ArtificialBaitVisual
 @onready var worm_bait_sprite: Sprite2D = $Hook/NaturalBaitVisual/WormBait
 @onready var dough_bait_sprite: Sprite2D = $Hook/NaturalBaitVisual/DoughBait
+@onready var natural_bite_contact: Marker2D = $Hook/NaturalBaitVisual/UniversalHook/BiteContact
 @onready var fishing_line: Line2D = $FishingLine
 @onready var fight_hud: FishingFightHUD = $UI/FishingFightHUD
 @onready var hook_prompt: Label = $UI/HookPrompt
@@ -184,7 +185,8 @@ func _ready() -> void:
 			worm_bait_sprite, dough_bait_sprite, $Hook/ArtificialBaitVisual/Plug,
 		],
 		[$OrnamentalShoal, $OrnamentalShoalRight],
-		fish_container
+		fish_container,
+		0.30
 	)
 	_loss_audio = FishingLossAudio.new()
 	_loss_audio.name = "FishingLossAudio"
@@ -390,6 +392,7 @@ func _setup_wait() -> void:
 
 func _setup_hook() -> void:
 	hook_window_timer = 0.0
+	_sync_hooked_tackle()
 	hook_prompt.visible = true
 	hook_prompt.text = tr("hook_now")
 	fishing_line.visible = true
@@ -417,7 +420,7 @@ func _setup_fight() -> void:
 	fight_continuous_no_reel_time = 0.0
 	fight_state_visual_multiplier = FIGHT_OPPORTUNITY_VISUAL_MULTIPLIER
 	fight_motion_velocity = Vector2.ZERO
-	fight_hook_anchor = hook_sprite.global_position
+	_sync_hooked_tackle()
 	fight_fish_hook_offset = _hooked_fish.global_position - fight_hook_anchor
 	fight_initial_capture_distance = maxf(
 		_get_hooked_fish_rod_distance() - FishingFightRules.CAPTURE_DISTANCE,
@@ -532,6 +535,8 @@ func _physics_process(delta: float) -> void:
 		Phase.HOOK: _process_hook(delta)
 		Phase.FIGHT: _process_fight(delta)
 	_update_terminal_presentation(delta)
+	if current_phase == Phase.HOOK:
+		_sync_hooked_tackle()
 	_update_fight_pull_pose(delta)
 	if current_phase == Phase.FIGHT:
 		_update_fight_presentation(delta)
@@ -709,8 +714,10 @@ func _process_wait(delta: float) -> void:
 		_is_ato_1_bite_candidate_allowed,
 		_score_ato_1_bite_candidate
 	)
-	if bite_candidate != null and bite_candidate.is_swimming():
-		bite_candidate.become_interested()
+	if bite_candidate != null:
+		if bite_candidate.is_swimming():
+			bite_candidate.become_interested()
+		bite_candidate.set_interest_contact(get_bait_contact_global_position())
 	if _commit_waiting_bite():
 		return
 	if retrieval_held and hook_position.y <= WATER_SURFACE_Y:
@@ -736,10 +743,29 @@ func _commit_waiting_bite() -> bool:
 	return false
 
 func _is_ato_1_bite_candidate_allowed(fish: FishAI) -> bool:
-	return fish.global_position.distance_to(hook_sprite.global_position) < 120.0
+	return _score_ato_1_bite_candidate(fish) < 120.0
 
 func _score_ato_1_bite_candidate(fish: FishAI) -> float:
-	return fish.global_position.distance_to(hook_sprite.global_position)
+	return fish.global_position.distance_to(get_bait_contact_global_position())
+
+func get_bait_contact_global_position() -> Vector2:
+	if artificial_bait_visual.visible:
+		return artificial_bait_visual.to_global(ArthurAct2EquipmentRig.PLUG_BITE_OFFSET)
+	return natural_bite_contact.global_position
+
+func _get_tackle_line_attachment() -> Vector2:
+	if artificial_bait_visual.visible:
+		return artificial_bait_visual.global_position
+	return hook_sprite.global_position
+
+func _sync_hooked_tackle() -> void:
+	if not is_instance_valid(_hooked_fish):
+		return
+	if artificial_bait_visual.visible:
+		artificial_bait_visual.scale.x = -1.0 if _hooked_fish.sprite.flip_h else 1.0
+	fight_hook_anchor = _hooked_fish.get_mouth_anchor_global_position()
+	hook_position = hook_sprite.global_position + fight_hook_anchor - get_bait_contact_global_position()
+	hook_sprite.global_position = hook_position
 
 func _complete_wait_retrieval() -> void:
 	if current_phase != Phase.WAIT:
@@ -850,9 +876,7 @@ func _process_fight(delta: float) -> void:
 			_release_fish()
 			_enter_phase(Phase.NAVIGATE)
 			return
-	fight_hook_anchor = _hooked_fish.get_mouth_anchor_global_position()
-	hook_position = fight_hook_anchor
-	hook_sprite.global_position = hook_position
+	_sync_hooked_tackle()
 	if _is_hooked_fish_capture_ready():
 		_refresh_fight_meters()
 		_enter_phase(Phase.CATCH)
@@ -908,9 +932,7 @@ func _update_hooked_fish_fight_motion(
 	var actual_velocity: Vector2 = step.actual_velocity
 	if _hooked_fish.sprite and absf(actual_velocity.x) > 0.5:
 		_hooked_fish.set_facing_left(actual_velocity.x < 0.0)
-	fight_hook_anchor = _hooked_fish.get_mouth_anchor_global_position()
-	hook_position = fight_hook_anchor
-	hook_sprite.global_position = hook_position
+	_sync_hooked_tackle()
 	lure_velocity = actual_velocity
 
 func _get_fight_boundary_bias(fish_position: Vector2) -> Vector2:
@@ -968,9 +990,7 @@ func _update_fight_presentation(delta: float) -> void:
 	fight_state_visual_multiplier = FishingFightMotionModel.advance_visual_multiplier(
 		fight_state_visual_multiplier, int(fight_resistance_state), delta
 	)
-	fight_hook_anchor = _hooked_fish.get_mouth_anchor_global_position()
-	hook_position = fight_hook_anchor
-	hook_sprite.global_position = hook_position
+	_sync_hooked_tackle()
 
 func _reset_fight_presentation() -> void:
 	fight_presentation_active = false
@@ -1570,7 +1590,7 @@ func _update_cast_fishing_line() -> void:
 		return
 	cast_line_ticks += 1
 	var start := rod_tip.global_position
-	var end := hook_sprite.global_position
+	var end := _get_tackle_line_attachment()
 	var direct_length := start.distance_to(end)
 	if cast_line_ticks <= CAST_LINE_HIDE_TICKS or direct_length < CAST_LINE_SAFE_DISTANCE:
 		fishing_line.visible = false
@@ -1589,7 +1609,7 @@ func _update_fishing_line(delta: float = 0.0) -> void:
 	var points := fishing_line_simulation.generate_points(
 		delta,
 		rod_tip.global_position,
-		hook_sprite.global_position,
+		_get_tackle_line_attachment(),
 		phase_name,
 		lure_velocity,
 		tension_ratio,

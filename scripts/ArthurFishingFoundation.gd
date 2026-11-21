@@ -13,6 +13,9 @@ const UNDERWATER_GAMEPLAY_TOP: float = 900.0
 const FOREGROUND_OCCLUSION_BOTTOM_Y: float = 1080.0
 const REQUIRED_TERMINAL_SCREEN_CLEARANCE: float = 24.0
 const SETTLED_LURE_DEPTH: float = 1120.0
+const WATER_ENTRY_DURATION: float = 0.42
+const LATERAL_ENTRY_RETENTION: float = 0.05
+const FLEXIBLE_LINE := preload("res://scripts/FlexibleFishingLineSimulation.gd")
 const TERMINAL_VIEWPORT_PADDING: float = 8.0
 const MIN_HORIZONTAL_CAST_GAP: float = 28.0
 const TERMINAL_HORIZONTAL_INSET: float = (
@@ -28,6 +31,7 @@ const MIN_SETTLED_CAST_DISTANCE: float = (
 @export var world_min_x: float = 120.0
 @export var world_max_x: float = 1800.0
 @export var enable_phase5b_equipment: bool = false
+@export var use_flexible_line: bool = false
 @export var animate_hook_on_success: bool = false
 @export var animate_empty_retrieval: bool = false
 @export var retrieval_tutorial_label_path: NodePath
@@ -75,6 +79,9 @@ var cast_facing_sign: float = 1.0
 var active_cast_terminal_session_id: int = -1
 var _cast_pending: bool = false
 var _cast_windup_remaining: float = 0.0
+var _water_entry_elapsed: float = WATER_ENTRY_DURATION
+var _water_entry_start: Vector2
+var _water_entry_end: Vector2
 var _hook_presentation_remaining: float = 0.0
 var _control_tips_seen: Dictionary = {}
 var _control_tip_tween: Tween
@@ -84,6 +91,8 @@ var _retrieve_audio: FishingRetrieveAudio
 var _loss_audio: FishingLossAudio
 
 func _ready() -> void:
+	if use_flexible_line:
+		line_simulation = FLEXIBLE_LINE.new()
 	_loss_audio = FishingLossAudio.new()
 	_loss_audio.name = "FishingLossAudio"
 	add_child(_loss_audio)
@@ -217,6 +226,8 @@ func _enter_phase(phase: Phase) -> void:
 						lure_position, 0.0, false, 0.0
 					)
 				equipment_rig.apply_rod_state(ArthurAct2Visual.State.WAIT)
+			if use_flexible_line:
+				_update_line(0.0, &"WAIT")
 			_show_wait_controls()
 		Phase.HOOK:
 			fishing_line.visible = true
@@ -303,6 +314,7 @@ func _start_cast() -> void:
 	_enter_phase(Phase.CAST)
 
 func _launch_cast() -> void:
+	_water_entry_elapsed = WATER_ENTRY_DURATION
 	if equipment_rig != null:
 		equipment_rig.configure_rod_level(game_state.rod_level)
 		equipment_rig.apply_rod_state(ArthurAct2Visual.State.CAST, aim_angle)
@@ -354,6 +366,8 @@ func _process_cast(delta: float) -> void:
 		_cast_audio.play_water_entry()
 		lure_position = result.position
 		lure_velocity = result.velocity
+		if use_flexible_line:
+			_start_water_entry(result.previous_position, result.air_position, result.air_velocity.x)
 		lure_anchor.global_position = lure_position
 		if equipment_rig != null:
 			equipment_rig.update_terminal(
@@ -362,6 +376,24 @@ func _process_cast(delta: float) -> void:
 			)
 		_update_line(0.0, &"WAIT")
 		_enter_phase(Phase.WAIT)
+
+func _start_water_entry(previous_position: Vector2, air_position: Vector2, air_velocity_x: float) -> void:
+	_water_entry_end = lure_position
+	var crossing := inverse_lerp(previous_position.y, air_position.y, water_surface_y)
+	_water_entry_start = previous_position.lerp(air_position, clampf(crossing, 0.0, 1.0))
+	_water_entry_start.y = water_surface_y
+	_water_entry_elapsed = 0.0
+	lure_position = _water_entry_start
+	lure_velocity.x = air_velocity_x * LATERAL_ENTRY_RETENTION
+
+func _advance_water_entry(delta: float, depth_input: float) -> void:
+	_water_entry_elapsed = minf(_water_entry_elapsed + delta * (1.0 + depth_input), WATER_ENTRY_DURATION)
+	var progress := _water_entry_elapsed / WATER_ENTRY_DURATION
+	lure_position.x = lerpf(_water_entry_start.x, _water_entry_end.x, smoothstep(0.0, 1.0, progress))
+	lure_position.y = lerpf(_water_entry_start.y, _water_entry_end.y, 1.0 - pow(1.0 - progress, 1.35))
+	lure_anchor.global_position = lure_position
+	_update_terminal_presentation(delta, false, -cast_facing_sign)
+	_update_line(delta, &"WAIT")
 
 func _process_wait(delta: float) -> void:
 	_process_wait_with_reel(delta, Input.is_action_pressed(&"recolher"),
@@ -415,6 +447,11 @@ func _process_wait_with_reel(
 	reel_held: bool,
 	depth_input: float = 0.0
 ) -> void:
+	if _water_entry_elapsed < WATER_ENTRY_DURATION:
+		if not reel_held:
+			_advance_water_entry(delta, depth_input)
+			return
+		_water_entry_elapsed = WATER_ENTRY_DURATION
 	# Commit an existing bite before an immediate retrieval can move the bait.
 	if encounter_controller != null and is_instance_valid(encounter_controller.selected_fish) and encounter_controller.selected_fish.is_biting():
 		if _process_wait_bite(0.0):
@@ -436,7 +473,7 @@ func _process_wait_with_reel(
 		game_state.current_bait, cast_origin_position.x, _get_effective_rod_tip().global_position,
 		Rect2(Vector2(valid_rect.position.x, water_surface_y),
 			Vector2(valid_rect.size.x, valid_rect.end.y - water_surface_y)),
-		retrieval_moving, retrieval_started, 0.0, true
+		retrieval_moving, retrieval_started, 0.0, true, not use_flexible_line
 	)
 	lure_position = step.position
 	lure_velocity = step.velocity
@@ -633,12 +670,15 @@ func get_valid_terminal_endpoint_rect() -> Rect2:
 		get_occlusion_safe_endpoint_top(),
 		maxf(UNDERWATER_GAMEPLAY_TOP, viewport_rect.position.y)
 	)
+	var terminal_below_endpoint := ArthurAct2EquipmentRig.MAX_TERMINAL_BELOW_ENDPOINT
+	if EquipmentRegistry.is_artificial_bait(game_state.current_bait):
+		terminal_below_endpoint = (
+			ArthurAct2EquipmentRig.MAX_PLUG_TERMINAL_BELOW_ENDPOINT
+			+ ArthurAct2EquipmentRig.PLUG_PAUSED_BOB
+		)
 	var bottom := minf(
-		_get_lure_environment_bottom_y()
-		- ArthurAct2EquipmentRig.MAX_TERMINAL_BELOW_ENDPOINT,
-		viewport_rect.end.y
-		- ArthurAct2EquipmentRig.MAX_TERMINAL_BELOW_ENDPOINT
-		- vertical_world_clearance
+		_get_lure_environment_bottom_y() - terminal_below_endpoint,
+		viewport_rect.end.y - terminal_below_endpoint - vertical_world_clearance
 	)
 	assert(right > left and bottom > top, "No valid underwater terminal rectangle")
 	return Rect2(Vector2(left, top), Vector2(right - left, bottom - top))

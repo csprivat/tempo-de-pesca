@@ -18,17 +18,13 @@ var swim_min_x: float = 200.0
 var swim_max_x: float = 1720.0
 var swim_min_y: float = 620.0
 var swim_max_y: float = 900.0
-var species_base_visual_scale: float = 0.0220
 var size_class: SizeClass = SizeClass.MEDIUM
-var size_multiplier: float = 1.0
-var visual_scale: float = 0.0220
 var individual_weight: float
 var individual_length_cm: float
 var normalized_size_ratio: float = 0.0
 var sprite_base_scale: Vector2 = Vector2.ONE
 var swim_max_frame_width: float = 0.0
 var _swim_body_width_source: float = 0.0
-var _centimeters_per_world_pixel: float = DIQUE_CENTIMETERS_PER_WORLD_PIXEL
 static var _swim_body_widths: Dictionary = {}
 var swim_frame_count: int = 0
 var presentation_initialized: bool = false
@@ -53,6 +49,7 @@ var dismissal_fleeing: bool = false
 var interest_target: Node2D = null
 var interest_contact_position: Vector2 = Vector2.ZERO
 var interest_has_contact: bool = false
+var interest_contact_tolerance: float = 16.25
 var jump_elapsed: float = -1.0
 var jump_cooldown: float = 0.0
 var jump_last_resistance: int = -1
@@ -66,14 +63,12 @@ var _mouth_anchor_fallback_reported: bool = false
 
 const FISH_ENTRANCE_EDGE_PADDING: float = 16.0
 const SWIM_ANIMATION: StringName = &"swim"
-## Dique wait pose: Arthur's visible head is about 37 world px, calibrated to 18.5 cm.
-const DIQUE_CENTIMETERS_PER_WORLD_PIXEL: float = 18.5 / 37.0
+## Fish use the Dique calibration of 18.5 cm per 37 world px across all maps.
+const CENTIMETERS_PER_WORLD_PIXEL: float = 0.5
 const EXHAUSTED_SWIM_SPEED: float = 0.55
 const SIZE_SMALL_THRESHOLD: float = 0.30
 const SIZE_LARGE_THRESHOLD: float = 0.70
 const SIZE_TROPHY_THRESHOLD: float = 0.92
-const SIZE_SMALL_MULTIPLIER: float = 0.82
-const SIZE_TROPHY_MULTIPLIER: float = 1.38
 const SIZE_RATIO_UPPER_BOUND_MARGIN: float = 0.000001
 const SIZE_CLASS_PROBABILITY_TOTAL: int = 100
 const SIZE_CLASS_DISTRIBUTION: Dictionary = {
@@ -183,15 +178,7 @@ func set_species(data: Dictionary) -> bool:
 	size_class = _select_size_class()
 	normalized_size_ratio = _generate_size_ratio(size_class)
 	speed = 40.0 + (10.0 * float(data.get("fight_strength", 1)))
-	species_base_visual_scale = 0.0220
-	match data.get("rarity", "common"):
-		"uncommon": species_base_visual_scale = 0.0314
-		"rare": species_base_visual_scale = 0.0440
-		"legendary": species_base_visual_scale = 0.0597
-	species_base_visual_scale *= float(data.get("presentation_scale_correction", 1.0))
-	size_multiplier = lerpf(SIZE_SMALL_MULTIPLIER, SIZE_TROPHY_MULTIPLIER, normalized_size_ratio)
-	visual_scale = species_base_visual_scale * size_multiplier
-	_apply_final_visual_scale()
+	_apply_specimen_size()
 	presentation_initialized = true
 	return true
 
@@ -202,9 +189,7 @@ func force_size_class(configured_size_class: SizeClass) -> bool:
 		return false
 	size_class = configured_size_class
 	normalized_size_ratio = _generate_size_ratio(size_class)
-	size_multiplier = lerpf(SIZE_SMALL_MULTIPLIER, SIZE_TROPHY_MULTIPLIER, normalized_size_ratio)
-	visual_scale = species_base_visual_scale * size_multiplier
-	_apply_final_visual_scale()
+	_apply_specimen_size()
 	return true
 
 func _fail_species_initialization(species_id: String, visual_path: String, reason: String) -> bool:
@@ -258,11 +243,12 @@ func _get_swim_body_width(frames: SpriteFrames) -> float:
 		_swim_body_widths[path] = width
 	return width
 
-func _apply_final_visual_scale() -> void:
-	if sprite:
-		sprite.scale = sprite_base_scale * visual_scale
-		individual_length_cm = _swim_body_width_source * absf(sprite.scale.x) * _centimeters_per_world_pixel
-		individual_weight = weight_from_length(species_data, individual_length_cm)
+func _apply_specimen_size() -> void:
+	var length_range: Array = species_data.length_range_cm
+	individual_length_cm = lerpf(float(length_range[0]), float(length_range[1]), normalized_size_ratio)
+	var source_length_cm := _swim_body_width_source * absf(sprite_base_scale.x) * CENTIMETERS_PER_WORLD_PIXEL
+	sprite.scale = sprite_base_scale * (individual_length_cm / source_length_cm)
+	individual_weight = weight_from_length(species_data, individual_length_cm)
 
 ## FishBase coefficients use total length in cm and return mass in grams.
 static func weight_from_length(species: Dictionary, length_cm: float) -> float:
@@ -483,29 +469,25 @@ func _interested_behavior(delta: float) -> void:
 	if not hook:
 		state = State.SWIM
 		return
-	# Shore encounters pass a body destination; ordinary fishing passes the
-	# bait itself. Neither destination should reverse the fish's facing.
+	# Shore encounters pass a body destination. Dique derives it from the
+	# mouth offset and the contact on the bait.
+	var contact := interest_contact_position if interest_has_contact else hook.global_position
+	var mouth := get_mouth_anchor_global_position()
+	if mouth.distance_to(contact) <= interest_contact_tolerance:
+		state = State.BITING
+		bite_timer = 0.0
+		return
 	var body_target := hook.global_position
 	if interest_target == null:
-		var mouth_offset := get_mouth_anchor_global_position() - global_position
-		body_target -= mouth_offset
+		body_target = contact - (mouth - global_position)
 	var to_target := body_target - global_position
 	var facing_direction := -1.0 if sprite.flip_h else 1.0
 	if to_target.x * facing_direction < -0.5:
-		var contact := interest_contact_position if interest_has_contact else hook.global_position
-		if get_mouth_anchor_global_position().distance_to(contact) <= 16.25:
-			state = State.BITING
-			bite_timer = 0.0
-		else:
-			# Rejoin the swim and seek a new approach instead of backing up.
-			state = State.SWIM
-			_pick_new_target()
+		# Rejoin the swim and seek a new approach instead of backing up.
+		state = State.SWIM
+		_pick_new_target()
 		return
-	if to_target.length() < 15.0:
-		state = State.BITING
-		bite_timer = 0.0
-	else:
-		global_position += to_target.normalized() * minf(to_target.length(), speed * 0.7 * delta)
+	global_position += to_target.normalized() * minf(to_target.length(), speed * 0.7 * delta)
 
 func _biting_behavior(delta: float) -> void:
 	bite_timer += delta
@@ -531,14 +513,16 @@ func become_interested(target: Node2D = null) -> void:
 	if state == State.SWIM:
 		interest_target = target
 		interest_has_contact = false
+		interest_contact_tolerance = 16.25
 		if target == null:
 			var bait := get_tree().current_scene.get_node_or_null("Hook") as Node2D
 			if bait:
 				set_facing_left(bait.global_position.x < global_position.x)
 		state = State.INTERESTED
 
-func set_interest_contact(position: Vector2) -> void:
+func set_interest_contact(position: Vector2, tolerance: float = 16.25) -> void:
 	interest_contact_position = position
+	interest_contact_tolerance = tolerance
 	interest_has_contact = true
 
 func get_hooked() -> void:
@@ -618,13 +602,6 @@ func release_from_hook() -> void:
 	_pick_new_target()
 	_sync_animation()
 	sprite.speed_scale = randf_range(0.85, 1.15)
-
-func configure_visual_length(world_length: float, centimeters_per_world_pixel: float) -> void:
-	if not presentation_initialized or swim_max_frame_width <= 0.0:
-		return
-	_centimeters_per_world_pixel = centimeters_per_world_pixel
-	visual_scale = maxf(world_length, 1.0) / swim_max_frame_width
-	_apply_final_visual_scale()
 
 func is_swimming() -> bool:
 	return state == State.SWIM

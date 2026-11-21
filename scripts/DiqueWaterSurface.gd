@@ -5,6 +5,7 @@ extends Node
 ## Uses a pausable clock rather than shader TIME; never changes scene geometry.
 @export var enabled := true
 @export_range(0.0, 4.0) var amplitude_pixels := 1.6
+@export var reflection_material: ShaderMaterial
 const RIPPLE_SHADER := preload("res://shaders/dique_surface_ripple.gdshader")
 const TILE_NAMES := ["WaterBaseLeft", "WaterBaseCenter", "WaterBaseRight"]
 
@@ -31,3 +32,7 @@ func _sync_materials() -> void:
 		material.set_shader_parameter("water_clock", water_clock)
 		material.set_shader_parameter("amplitude_pixels", amplitude_pixels)
 		material.set_shader_parameter("ripple_strength", 1.0 if enabled else 0.0)
+	if reflection_material != null:
+		reflection_material.set_shader_parameter("water_clock", water_clock)
+		# The reflection sprites use smaller textures and a more readable distortion.
+		reflection_material.set_shader_parameter("reflection_amplitude", amplitude_pixels * 5.0 if enabled else 0.0)

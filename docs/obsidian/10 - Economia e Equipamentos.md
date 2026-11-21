@@ -12,6 +12,8 @@ Cada captura adiciona um espécime ao inventário. A loja só credita moedas na 
 
 A venda consome o espécime e conserva as descobertas e os recordes.
 
+As novas capturas usam as faixas de comprimento por espécie. Essa padronização reduz o peso e o valor de exemplares que antes cresciam por configuração de mapa. Pelas medidas máximas do cadastro, um Tucunaré de 55,8 cm vale 49 moedas e uma Traíra de 62 cm vale 45. O inventário e os recordes preservam os pesos já gravados.
+
 ## Aquisições permanentes
 
 | Item | Preço | Efeito |
@@ -22,12 +24,14 @@ A venda consome o espécime e conserva as descobertas e os recordes.
 | Camarão | 90 | Após liberar Itacimirim. Atrai Carapicu nesse mapa |
 | Sardinha | 120 | Após liberar Itacimirim. Atrai Corre-costa nesse mapa |
 | Plug costeiro | 350 | Após liberar Itacimirim. Afunda devagar nas pausas e atrai Pampo-galhudo |
-| Isca de fundo | 450 | Após liberar Pituaçu. Afunda rápido, sobe devagar ao recolher e atrai Traíra |
+| Isca de fundo | 450 | Após liberar Pituaçu. Desce rápido no início, desacelera em descida livre e atrai Traíra |
 | Maré Mansa | Presente de Fábio | Vara narrativa; resistência 40 |
 | Brisa | 600 | Resistência 65 |
 | Correnteza | 1800 | Resistência 100 |
 
 Comprar uma isca equipa o item. O desbloqueio é permanente e reequipar é gratuito. Camarão e Sardinha usam o símbolo de anzol no catálogo e no HUD.
+
+Em descida livre, a Isca de fundo desacelera e continua até o fundo pescável. O comando de afundar chega ao mesmo limite mais rápido. O limite considera o tamanho e a oscilação do plug para mantê-lo dentro da água. A isca continua subindo devagar ao recolher.
 
 Varas compradas são equipadas; trocar para uma já adquirida é gratuito. Receber Maré Mansa preserva uma vara superior já equipada. A identidade da vara determina o nível efetivo, com compatibilidade para saves legados. As varas identificadas compartilham potência de carga 30 e carga completa em 0,5 s; a progressão principal é tolerância à tensão. Não há compra obrigatória para vencer os troféus.
 

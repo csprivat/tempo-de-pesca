@@ -2,6 +2,7 @@
   "species": [
     {
       "id": "traira",
+      "length_range_cm": [33, 62],
       "name_pt": "Traíra",
       "name_en": "Trahira",
       "rarity": "rare",
@@ -22,12 +23,11 @@
         197.5,
         0.0
       ],
-      "sprite": "res://assets/acts/act_3/fish/traira/traira_swim.tres",
-      "presentation_reference_width": 1536,
-      "presentation_scale_correction": 3.8496240601503757
+      "sprite": "res://assets/acts/act_3/fish/traira/traira_swim.tres"
     },
     {
       "id": "tainha",
+      "length_range_cm": [22, 42],
       "name_pt": "Tainha",
       "name_en": "Mullet",
       "rarity": "common",
@@ -48,12 +48,11 @@
         197.5,
         0.0
       ],
-      "sprite": "res://assets/acts/act_3/fish/tainha/tainha_swim.tres",
-      "presentation_reference_width": 1536,
-      "presentation_scale_correction": 3.8496240601503757
+      "sprite": "res://assets/acts/act_3/fish/tainha/tainha_swim.tres"
     },
     {
       "id": "carapicu",
+      "length_range_cm": [16, 29],
       "name_pt": "Carapicu",
       "name_en": "Carapicu",
       "scientific_name": "Eucinostomus melanopterus",
@@ -74,12 +73,11 @@
         182.5,
         0.0
       ],
-      "sprite": "res://assets/acts/act_2/fish/carapicu/carapicu_swim.tres",
-      "presentation_reference_width": 1693,
-      "presentation_scale_correction": 4.588075880758808
+      "sprite": "res://assets/acts/act_2/fish/carapicu/carapicu_swim.tres"
     },
     {
       "id": "corre_costa",
+      "length_range_cm": [22, 42],
       "name_pt": "Corre-costa",
       "name_en": "Gulf Kingfish",
       "scientific_name": "Menticirrhus littoralis",
@@ -100,12 +98,11 @@
         169.5,
         0.0
       ],
-      "sprite": "res://assets/acts/act_2/fish/corre_costa/corre_costa_swim.tres",
-      "presentation_reference_width": 1693,
-      "presentation_scale_correction": 4.9358600583090375
+      "sprite": "res://assets/acts/act_2/fish/corre_costa/corre_costa_swim.tres"
     },
     {
       "id": "pampo_galhudo",
+      "length_range_cm": [26, 47],
       "name_pt": "Pampo-galhudo",
       "name_en": "Great Pompano",
       "scientific_name": "Trachinotus goodei",
@@ -127,12 +124,11 @@
         136.5,
         0.0
       ],
-      "sprite": "res://assets/acts/act_2/fish/pampo_galhudo/pampo_galhudo_swim.tres",
-      "presentation_reference_width": 1693,
-      "presentation_scale_correction": 6.111913357400722
+      "sprite": "res://assets/acts/act_2/fish/pampo_galhudo/pampo_galhudo_swim.tres"
     },
     {
       "id": "bagre_bandeira",
+      "length_range_cm": [27, 46],
       "name_pt": "Bagre-bandeira",
       "name_en": "Coco Sea Catfish",
       "scientific_name": "Bagre bagre",
@@ -153,12 +149,11 @@
         193.5,
         0.0
       ],
-      "sprite": "res://assets/acts/act_2/fish/bagre_bandeira/bagre_bandeira_swim.tres",
-      "presentation_reference_width": 1693,
-      "presentation_scale_correction": 4.329923273657289
+      "sprite": "res://assets/acts/act_2/fish/bagre_bandeira/bagre_bandeira_swim.tres"
     },
     {
       "id": "tilapia",
+      "length_range_cm": [12.2, 20.5],
       "name_pt": "Tilápia",
       "name_en": "Tilapia",
       "rarity": "common",
@@ -176,8 +171,6 @@
       "description_pt": "Peixe comum no Dique. Morde rápido e oferece pouca resistência.",
       "description_en": "Common in the Dique. Bites fast, offers little resistance.",
       "sprite": "res://assets/acts/act_1/fish/tilapia/tilapia_swim.tres",
-      "presentation_reference_width": 1369,
-      "presentation_scale_correction": 3.660427807486631,
       "mouth_anchor_source_offset": [
         185.0,
         0.0
@@ -185,6 +178,7 @@
     },
     {
       "id": "carpa",
+      "length_range_cm": [17, 28.5],
       "name_pt": "Carpa",
       "name_en": "Carp",
       "rarity": "uncommon",
@@ -202,8 +196,6 @@
       "description_pt": "Peixe de fundo. Morde devagar mas com força.",
       "description_en": "Bottom feeder. Bites slow but strong.",
       "sprite": "res://assets/acts/act_1/fish/carpa/carpa_swim.tres",
-      "presentation_reference_width": 1369,
-      "presentation_scale_correction": 3.7302452316076296,
       "mouth_anchor_source_offset": [
         181.5,
         0.0
@@ -211,6 +203,7 @@
     },
     {
       "id": "tambaqui",
+      "length_range_cm": [23.2, 39],
       "name_pt": "Tambaqui",
       "name_en": "Tambaqui",
       "rarity": "rare",
@@ -228,8 +221,6 @@
       "description_pt": "Peixe forte e resistente, atraído por massa.",
       "description_en": "A strong and resilient fish attracted to dough bait.",
       "sprite": "res://assets/acts/act_1/fish/tambaqui/tambaqui_swim.tres",
-      "presentation_reference_width": 1369,
-      "presentation_scale_correction": 3.660427807486631,
       "mouth_anchor_source_offset": [
         185.0,
         0.0
@@ -237,6 +228,7 @@
     },
     {
       "id": "tucunare",
+      "length_range_cm": [33.1, 55.8],
       "name_pt": "Tucunaré",
       "name_en": "Peacock Bass",
       "rarity": "legendary",
@@ -253,8 +245,6 @@
       "description_pt": "O lendário do Dique. Só aparece com isca artificial. Luta intensa.",
       "description_en": "The Dique's legend. Only appears with artificial bait. Intense fight.",
       "sprite": "res://assets/acts/act_1/fish/tucunare/tucunare_swim.tres",
-      "presentation_reference_width": 1369,
-      "presentation_scale_correction": 3.7,
       "mouth_anchor_source_offset": [
         183.0,
         0.0

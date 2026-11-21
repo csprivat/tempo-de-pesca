@@ -10,11 +10,12 @@ static func apply(
 	lines: Array[CanvasItem],
 	tackle: Array[CanvasItem],
 	ornamental_shoals: Array[Node],
-	fish_container: Node
+	fish_container: Node,
+	fish_strength: float = 0.30
 ) -> void:
 	var line_grade := _make_material(surface_y, water_tint, 0.85, 0.38)
 	var tackle_grade := _make_material(surface_y, water_tint, 0.57, 0.10)
-	var fish_grade := _make_material(surface_y, water_tint, 0.62, 0.0)
+	var fish_grade := _make_material(surface_y, water_tint, fish_strength, 0.0)
 	for item: CanvasItem in lines:
 		item.material = line_grade
 	for item: CanvasItem in tackle:

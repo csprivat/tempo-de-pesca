@@ -7,12 +7,14 @@ enum TerminalState { HIDDEN, SETTLED, HOOKED_TO_FISH }
 ## remain authoritative in ArthurFishingFoundation.
 
 const ROD_SCALE: float = 0.2
-const TERMINAL_SCALE: float = 0.2
+const TERMINAL_SCALE: float = 0.16
+const WORM_SCALE: float = 0.011
+const DOUGH_SCALE: float = 0.014
 const ROD_GRIP_PIVOT := Vector2(160.0, 256.0)
 const ROD_TIP_PIVOT := Vector2(944.0, 256.0)
 const ROD_REEL_AXIS_PIVOT := Vector2(256.0, 336.0)
 const ROD_TIP_OFFSET := (ROD_TIP_PIVOT - ROD_GRIP_PIVOT) * ROD_SCALE
-const MARE_MANSA_SCALE: float = 0.11
+const MARE_MANSA_SCALE: float = 0.10889
 # The approved Maré Mansa image has a different 1774x887 canvas and authored
 # axis than the 1024x512 Phase 5B rods. These pivots sit on its rear cork grip
 # and the final opaque tip respectively; keeping them resource-specific makes
@@ -20,19 +22,20 @@ const MARE_MANSA_SCALE: float = 0.11
 const MARE_MANSA_GRIP_PIVOT := Vector2(256.0, 400.0)
 const MARE_MANSA_TIP_PIVOT := Vector2(1696.0, 405.0)
 const HOOK_MOUTH_CONTACT_PIVOT := Vector2(78.0, 65.0)
-# The pre-R3 production line ended at TerminalRig.global_position.  The hook
-# was positioned from this historical texture pivot, so this marker's local
-# position is derived from that transform and resolves to the same world point.
 const HOOK_CONNECTION_PIVOT := Vector2(64.0, 16.0)
-const HOOK_LINE_ATTACHMENT_PIVOT := Vector2(64.0, -104.0)
 const SINKER_LINE_PIVOT := Vector2(48.0, 16.0)
 const PLUG_TOW_PIVOT := Vector2(224.0, 64.0)
+const PLUG_BITE_OFFSET := (Vector2(156.0, 87.0) - PLUG_TOW_PIVOT) * TERMINAL_SCALE
 const NATURAL_RIG_SPACING: float = 24.0
-const MAX_TERMINAL_HORIZONTAL_EXTENT: float = 32.4
-const MAX_NATURAL_TERMINAL_ABOVE_ENDPOINT: float = 3.2
-const MAX_NATURAL_TERMINAL_BELOW_ENDPOINT: float = 43.2
-const MAX_PLUG_TERMINAL_ABOVE_ENDPOINT: float = 6.4
-const MAX_PLUG_TERMINAL_BELOW_ENDPOINT: float = 6.4
+# Keep the main line at the sinker as the hook sprite scale changes.
+const HOOK_LINE_ATTACHMENT_PIVOT := HOOK_CONNECTION_PIVOT - Vector2(0.0, NATURAL_RIG_SPACING) / TERMINAL_SCALE
+# Visible extents from the source textures, measured from their attachment points.
+const MAX_TERMINAL_HORIZONTAL_EXTENT: float = 162.0 * TERMINAL_SCALE
+const MAX_NATURAL_TERMINAL_ABOVE_ENDPOINT: float = 16.0 * TERMINAL_SCALE
+# Rounded up to include the bait fitted to the hook.
+const MAX_NATURAL_TERMINAL_BELOW_ENDPOINT: float = 40.0
+const MAX_PLUG_TERMINAL_ABOVE_ENDPOINT: float = 32.0 * TERMINAL_SCALE
+const MAX_PLUG_TERMINAL_BELOW_ENDPOINT: float = 32.0 * TERMINAL_SCALE
 const MAX_TERMINAL_ABOVE_ENDPOINT: float = MAX_PLUG_TERMINAL_ABOVE_ENDPOINT
 const MAX_TERMINAL_BELOW_ENDPOINT: float = MAX_NATURAL_TERMINAL_BELOW_ENDPOINT
 const PLUG_MOVING_WOBBLE_RADIANS: float = deg_to_rad(4.0)
@@ -275,10 +278,10 @@ func configure_terminal(bait_id: String, terminal_global_position: Vector2) -> v
 	natural_bait_sprite.visible = bait_id in ["minhoca", "massa"]
 	if bait_id == "minhoca":
 		natural_bait_sprite.texture = WORM_TEXTURE
-		natural_bait_sprite.scale = Vector2.ONE * 0.018
+		natural_bait_sprite.scale = Vector2.ONE * WORM_SCALE
 	elif bait_id == "massa":
 		natural_bait_sprite.texture = DOUGH_TEXTURE
-		natural_bait_sprite.scale = Vector2.ONE * 0.02
+		natural_bait_sprite.scale = Vector2.ONE * DOUGH_SCALE
 	plug_visual.position = Vector2.ZERO
 	plug_visual.rotation = 0.0
 
@@ -328,12 +331,16 @@ func synchronize_hooked_terminal() -> void:
 	):
 		_report_invalid_hooked_endpoint_once()
 		return
+	if EquipmentRegistry.is_artificial_bait(active_bait_id):
+		plug_visual.scale.x = -1.0 if hooked_fish.sprite.flip_h else 1.0
 	var mouth_position := hooked_fish.get_mouth_anchor_global_position()
 	terminal_rig.global_position += (
-		mouth_position - hook_mouth_attachment.global_position
+		mouth_position - get_bait_contact_global_position()
 	)
 
 func get_bait_contact_global_position() -> Vector2:
+	if EquipmentRegistry.is_artificial_bait(active_bait_id):
+		return plug_visual.to_global(PLUG_BITE_OFFSET)
 	return hook_mouth_attachment.global_position
 
 func get_hook_mouth_attachment_global_position() -> Vector2:
@@ -346,10 +353,8 @@ func get_hook_line_attachment_global_position() -> Vector2:
 	return hook_line_attachment.global_position
 
 func get_line_terminal_attachment_global_position() -> Vector2:
-	if terminal_state == TerminalState.HOOKED_TO_FISH:
-		return hook_mouth_attachment.global_position
 	if EquipmentRegistry.is_artificial_bait(active_bait_id):
-		return terminal_rig.global_position
+		return plug_visual.global_position
 	return hook_line_attachment.global_position
 
 func leave_hooked_mode() -> void:

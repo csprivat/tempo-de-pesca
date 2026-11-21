@@ -129,3 +129,45 @@ O preset Windows Desktop gerou TempoDePesca.exe e TempoDePesca.pck x86_64 a part
 O ZIP de 752.828.490 bytes passou na leitura integral. A pasta jogável e o ZIP foram verificados por hash após a cópia para builds/windows no projeto local. SHA-256: f05fef3aa9dd7223db962ae16246a2efd9bc2d81dba27f60e9a2c8e494437b00. O objeto Git LFS contém o mesmo arquivo, com o ponteiro no caminho de distribuição existente.
 
 Na conferência da entrega em D:\Tempo de Pesca, o ZIP passou pela leitura integral sem indícios de credenciais. Os arquivos extraídos corresponderam aos da pasta jogável validada. Em perfil isolado, o pacote começou do início, retomou o progresso e abriu a loja nos três mapas. O teste dos mapas registrou quatro instâncias e dois recursos ainda em uso ao encerrar.
+
+## 20/11/2026 - Descida da Isca de fundo em Pituaçu
+
+Em Godot 4.7.1 headless, a Isca de fundo passou de duas para cinco capturas de Traíra em seis cenários de descida livre com a espécie isolada. Com a população do mapa ativa, a Isca de fundo e o plug de meia-água capturaram cinco de seis. Nas cinco capturas em comum, a Isca de fundo economizou de 1,2 a 1,5 segundo entre o arremesso e a captura. Em uma rodada com o Tucunaré posicionado próximo ao arremesso, a Isca de fundo repetiu cinco capturas de Traíra e o plug de meia-água não capturou nenhuma. A rodada com comando de afundar repetiu as quatro capturas em seis da Isca de fundo antes do ajuste.
+
+EconomyProbe, RodProgressionProbe, FightBalanceProbe e os três percursos de Act3Integration passaram na bateria RunEquipmentBalance. A comparação usou arremessos com posição inicial controlada e limite de 30 segundos de espera pela fisgada. Os resultados se referem ao código de trabalho e ainda precisam de avaliação em partida manual. O pacote Windows distribuído corresponde à revisão anterior.
+
+Depois da correção do alcance, RunEquipmentBalance passou novamente. Em Pituaçu, Act3Integration conferiu que ponta da linha e terminal chegaram a Y=1492,1, com 7,9 px de folga em relação ao limite do cenário. No arremesso de teste, a descida levou 20,18 s em queda livre e 2,97 s com o comando de afundar. A rodada controlada com a população ativa repetiu cinco capturas de Traíra em seis tentativas. A captura renderizada em OpenGL Compatibility a 1920 × 1080 mostrou a linha junto ao leito e registrou avisos de limpeza de recursos ao encerrar. Essas verificações se referem ao código local.
+
+## 20/11/2026 - Alcance da linha em Itacimirim
+
+Capturas com janela em OpenGL Compatibility a 1920 × 1080 confirmaram que o Plug costeiro passou de Y=1316,8 para Y=1492,1 com o comando de afundar. A imagem final mostrou o conjunto junto ao leito. A execução visual registrou avisos de limpeza de recursos ao encerrar.
+
+No Godot 4.7.1 headless, Act3Integration confirmou a ligação da linha com o terminal e a chegada ao leito em descida livre e com o comando de afundar. No arremesso simulado, a Minhoca chegou a Y=1490,6, em 26,47 s e 3,70 s, respectivamente. O Plug costeiro chegou a Y=1492,1, em 74,00 s e 6,03 s. A Isca de fundo de Pituaçu continuou chegando a Y=1492,1 nos dois modos. RunEquipmentBalance passou. A verificação se refere ao código local.
+
+## 20/11/2026 - Proporções do equipamento de pesca
+
+A medição dos pixels visíveis orientou a escala do anzol, da chumbada, da minhoca, da massa e dos plugs. Capturas em OpenGL Compatibility a 1280 × 720 mostraram minhoca no Dique, Plug costeiro em Itacimirim e massa em Pituaçu. RunEquipmentBalance e BaitHUDProbe passaram no Godot 4.7.1 headless. A integração confirmou o encaixe da linha, o alcance inferior em Itacimirim e Pituaçu e o comprimento comum das varas de margem.
+
+O Act2CameraProbe repetiu em modo headless a leitura de Y=1750 já registrada antes desta revisão. Com janela a 1280 × 720, passou com Y=1580 e registrou avisos de limpeza de recursos ao encerrar. A validação cobre o código local.
+
+## 20/11/2026 - Contato da mordida
+
+RunEquipmentBalance e BiteAudioProbe passaram no Godot 4.7.1 headless. A integração verificou a aproximação e a mordida no Dique com minhoca e plug e conferiu o contato na mordida e durante a luta em Itacimirim e Pituaçu. As verificações incluíram a separação entre a amarração da linha e o ponto de mordida, além da orientação do olhal do plug.
+
+Capturas controladas da fase de mordida em OpenGL Compatibility a 1920 × 1080 mostraram a tilápia na minhoca, o pampo no Plug costeiro e a traíra na Isca de fundo. A validação cobre o código local.
+
+## 20/11/2026 - Linha flexível integrada em Itacimirim
+
+Depois da aprovação do protótipo jogável, a cena normal de Itacimirim recebeu a mecânica. A importação headless e a bateria RunEquipmentBalance passaram no Godot 4.7.1, assim como CastAudioProbe e BiteAudioProbe. A integração conferiu a chegada à superfície, a ligação da linha na troca de pose e capturas nos mapas de margem. Um arremesso controlado na cena normal mediu erro de encaixe de 0 px nas pontas da linha e confirmou a chegada ao fundo e o início do recolhimento. Houve avisos de limpeza de recursos ao encerrar alguns processos. A validação se refere ao código de trabalho.
+
+## 20/11/2026 - Escala dos peixes
+
+RunEquipmentBalance e FishFightRandomProbe passaram em modo headless no Godot 4.7.1. Os testes conferiram a relação entre corpo visível, comprimento e peso nas dez espécies. O mesmo estágio de crescimento do Tucunaré gerou a mesma escala, comprimento e peso no Dique e em Pituaçu. A integração concluiu as capturas dos atos de margem, inclusive as capturas narrativas.
+
+A inspeção visual em OpenGL Compatibility a 1920 × 1080 posicionou exemplares gerados pelas cenas dentro do enquadramento, em suas faixas de profundidade. Foram examinadas as proporções em Itacimirim e Pituaçu. O Act3VisualProbe passou e registrou avisos de limpeza de recursos ao encerrar. A validação cobre o código de trabalho.
+
+## 20/11/2026 — Pacote Windows com a linha flexível
+
+A exportação Windows x86_64 pelo Godot 4.7.1 inclui a linha flexível e a empunhadura de Itacimirim, o ajuste da mordida e as faixas de comprimento por espécie. O executável abriu no Ato I em perfil isolado. O teste do pacote conferiu uma primeira partida com um save legado presente e retomou o progresso desta exportação em outro processo. Os três mapas carregaram e a loja abriu em cada um. Na abertura e no teste da primeira partida, o Godot registrou um recurso ainda em uso ao encerrar. No projeto, RunAct3 passou nos percursos principal, retomada e conclusão.
+
+A pasta jogável TempoDePesca-Windows-20261120-r2 e o ZIP de 752.832.090 bytes foram conferidos após a cópia para D:\Tempo de Pesca. SHA-256 do ZIP de distribuição: 977d3b10284ac0dc2db3044122f37ffacc618756ad0de5333248b620f1a1cb7b.

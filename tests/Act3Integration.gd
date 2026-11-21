@@ -192,16 +192,17 @@ func _test_smooth_ground_motion(controller: ArthurGroundController) -> void:
 	)
 	visual.play_state(ArthurAct2Visual.State.IDLE)
 
-func _test_multiframe_action_contract(controller: ArthurGroundController) -> void:
+func _test_multiframe_action_contract(controller: ArthurGroundController, wait_frame_count: int) -> void:
 	var visual := controller.arthur_visual
 	var original_frames := visual.sprite.sprite_frames
-	check(original_frames.get_frame_count(&"wait") == 25 and original_frames.get_animation_loop(&"wait"), "waiting uses the complete looping sheet")
+	check(original_frames.get_frame_count(&"wait") == wait_frame_count and original_frames.get_animation_loop(&"wait"), "waiting uses the authored pose sequence for the map")
 	var wait_rig := controller.get_node("FishingAdapter/EquipmentRig") as ArthurAct2EquipmentRig
 	visual.play_state(ArthurAct2Visual.State.WAIT)
 	wait_rig.apply_rod_state(ArthurAct2Visual.State.WAIT)
 	var first_grip := wait_rig.rod_grip.position
-	visual.sprite.frame = 8
-	check(wait_rig.rod_grip.position.distance_to(first_grip) > 0.5, "waiting rod follows animated hand frames")
+	if wait_frame_count > 1:
+		visual.sprite.frame = 8
+		check(wait_rig.rod_grip.position.distance_to(first_grip) > 0.5, "waiting rod follows animated hand frames")
 	visual.play_state(ArthurAct2Visual.State.IDLE)
 	var original_release_frame := visual.cast_release_frame
 	visual.cast_release_frame = -1
@@ -263,10 +264,20 @@ func _test_natural_bait_visual(controller: ArthurGroundController) -> void:
 		check(rig.terminal_rig.visible, "bait terminal is visible: " + bait_id)
 		if bait_id == "artificial":
 			check(rig.plug_visual.visible and not rig.natural_bait_sprite.visible and not rig.hook.visible, "artificial bait uses plug")
+			check(rig.plug_sprite.scale.is_equal_approx(Vector2.ONE * rig.TERMINAL_SCALE), "plug uses the shared terminal scale")
+			rig.update_terminal(Vector2(1600, 1200), 0.0, false, 1.0)
+			var right_offset := rig.get_bait_contact_global_position() - rig.get_line_terminal_attachment_global_position()
+			rig.update_terminal(Vector2(1600, 1200), 0.0, false, -1.0)
+			var left_offset := rig.get_bait_contact_global_position() - rig.get_line_terminal_attachment_global_position()
+			check(right_offset.x < -8.0 and left_offset.is_equal_approx(Vector2(-right_offset.x, right_offset.y)), "the treble-hook contact mirrors independently of the tow eye")
 		else:
 			var expected := rig.WORM_TEXTURE if bait_id == "minhoca" else rig.DOUGH_TEXTURE
+			var expected_scale := rig.WORM_SCALE if bait_id == "minhoca" else rig.DOUGH_SCALE
 			check(rig.natural_bait_sprite.visible and rig.hook.visible and rig.natural_bait_sprite.texture == expected, "natural bait shown on hook: " + bait_id)
+			check(rig.natural_bait_sprite.scale.is_equal_approx(Vector2.ONE * expected_scale), "natural bait uses the shared scale: " + bait_id)
 			check(rig.natural_bait_sprite.global_position.distance_to(rig.hook_mouth_attachment.global_position) < 0.1, "natural bait follows hook contact")
+			check(rig.hook.scale.is_equal_approx(Vector2.ONE * rig.TERMINAL_SCALE), "hook uses the shared terminal scale")
+			check(rig.get_line_terminal_attachment_global_position().is_equal_approx(rig.get_terminal_line_point()), "line attachment stays at the sinker")
 	rig.clear_terminal()
 
 func _run() -> void:
@@ -313,7 +324,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	_test_population_entrance(scene.encounter)
 	_test_smooth_ground_motion(scene.player)
-	_test_multiframe_action_contract(scene.player)
+	_test_multiframe_action_contract(scene.player, 25)
 	_test_natural_bait_visual(scene.player)
 	var arthur_frames: SpriteFrames = scene.player.arthur_visual.sprite.sprite_frames
 	check(arthur_frames.get_frame_count(&"walk") == 25, "ACT III Arthur imported walk set")
@@ -469,11 +480,11 @@ func _run() -> void:
 	)
 	var tainha_lengths: Array[float] = []
 	for fish: FishAI in tainhas:
-		tainha_lengths.append(float(fish.get_meta("visual_length", 0.0)))
+		tainha_lengths.append(fish.individual_length_cm)
 	tainha_lengths.sort()
 	check(
 		tainha_lengths.size() == 3
-		and tainha_lengths[2] - tainha_lengths[0] >= 20.0,
+		and tainha_lengths[2] - tainha_lengths[0] >= 8.0,
 		"same-species tainha population has readable size variation"
 	)
 	var tainha_home_min_x := INF
@@ -487,6 +498,12 @@ func _run() -> void:
 		"tainha slots are distributed across the enlarged fishing area"
 	)
 	var trophy := trairas[0] as FishAI
+	check(trophy.individual_length_cm <= 62.0 and trophy.size_class == FishAI.SizeClass.TROPHY, "Pituaçu keeps a trophy within the species range")
+	var lagoon_tucunare := tucunares[0] as FishAI
+	var tucunare_ratio := lagoon_tucunare.normalized_size_ratio
+	var tucunare_length := lagoon_tucunare.individual_length_cm
+	var tucunare_weight := lagoon_tucunare.individual_weight
+	var tucunare_sprite_scale := lagoon_tucunare.sprite.scale
 	var regular_max_y := -INF
 	for fish: FishAI in tainhas + tucunares:
 		regular_max_y = maxf(regular_max_y, fish.global_position.y)
@@ -503,6 +520,7 @@ func _run() -> void:
 	)
 	_test_npc(scene.father)
 	_test_pituacu_water_boundary(scene)
+	_test_shore_lure_descent(scene.fishing, scene.encounter, EquipmentRegistry.BAIT_BOTTOM_LURE_ID)
 	await _catch_species(scene, "tainha", false)
 	check("act_3" not in game.completed_act_ids, "regular catch cannot complete act")
 	await _catch_species(scene, "tucunare", true)
@@ -549,8 +567,12 @@ func _run() -> void:
 		"ACT I natural terminal and bait images are assigned"
 	)
 	check(
-		universal_hook.scale.is_equal_approx(Vector2(0.16, 0.16)),
-		"ACT I hook is reduced by 20 percent"
+		universal_hook.scale.is_equal_approx(Vector2.ONE * ArthurAct2EquipmentRig.TERMINAL_SCALE)
+		and sinker.scale.is_equal_approx(universal_hook.scale)
+		and plug.scale.is_equal_approx(universal_hook.scale)
+		and worm_bait.scale.is_equal_approx(Vector2.ONE * ArthurAct2EquipmentRig.WORM_SCALE)
+		and dough_bait.scale.is_equal_approx(Vector2.ONE * ArthurAct2EquipmentRig.DOUGH_SCALE),
+		"ACT I uses the same tackle proportions as shore fishing"
 	)
 	dique._configure_terminal_visual("massa")
 	check(
@@ -563,9 +585,57 @@ func _run() -> void:
 		artificial_visual.visible and not natural_visual.visible and plug.texture != null,
 		"ACT I artificial bait image is assigned"
 	)
+	_test_dique_bite_contact(dique)
+	var dique_tucunare := (load("res://scenes/Fish.tscn") as PackedScene).instantiate() as FishAI
+	check(dique_tucunare.set_species(FishData.get_species("tucunare")), "Dique tucunaré uses the shared species data")
+	dique_tucunare.normalized_size_ratio = tucunare_ratio
+	dique_tucunare._apply_specimen_size()
+	check(is_equal_approx(dique_tucunare.individual_length_cm, tucunare_length)
+		and is_equal_approx(dique_tucunare.individual_weight, tucunare_weight)
+		and dique_tucunare.sprite.scale.is_equal_approx(tucunare_sprite_scale),
+		"same tucunaré specimen has the same length, weight, and sprite scale in both maps")
+	dique_tucunare.free()
 	dique.queue_free()
 	await get_tree().process_frame
 	_finish()
+
+func _test_dique_bite_contact(dique: Node) -> void:
+	_stop_tree_processing(dique)
+	for bait_id: String in ["minhoca", "artificial"]:
+		var species_id := "tilapia" if bait_id == "minhoca" else "tucunare"
+		var fish := (load("res://scenes/Fish.tscn") as PackedScene).instantiate() as FishAI
+		check(fish.set_species(FishData.get_species(species_id)), "Dique bite fixture has calibrated mouth")
+		fish.force_size_class(FishAI.SizeClass.SMALL)
+		dique.fish_container.add_child(fish)
+		fish.set_physics_process(false)
+		game.unlock_bait(bait_id)
+		game.select_bait(bait_id)
+		dique._enter_phase(dique.Phase.WAIT)
+		dique._configure_terminal_visual(bait_id)
+		dique.hook_position = Vector2(1020.0, 665.0)
+		dique.hook_sprite.global_position = dique.hook_position
+		dique.cast_origin_x = dique.hook_position.x
+		dique.lure_velocity = Vector2.ZERO
+		var candidates: Array[FishAI] = [fish]
+		dique.fish_in_scene = candidates
+		var contact: Vector2 = dique.get_bait_contact_global_position()
+		fish.set_facing_left(true)
+		var mouth_offset := fish.get_mouth_anchor_global_position() - fish.global_position
+		fish.global_position = contact - mouth_offset + Vector2(28.0, 0.0)
+		for tick in range(240):
+			if dique.current_phase != dique.Phase.WAIT:
+				break
+			dique._process_wait(DT)
+			fish._physics_process(DT)
+		check(dique.current_phase == dique.Phase.HOOK, "Dique fish reaches and bites the bait: " + bait_id)
+		_check_bite_contact(fish, dique.get_bait_contact_global_position(), dique._get_tackle_line_attachment(), "Dique " + bait_id)
+		if bait_id == "artificial":
+			check(dique._get_tackle_line_attachment().x < dique.get_bait_contact_global_position().x, "Dique plug tow eye stays outside the left-facing mouth")
+		dique._release_fish()
+
+func _check_bite_contact(fish: FishAI, contact: Vector2, line_attachment: Vector2, label: String) -> void:
+	check(contact.distance_to(fish.get_mouth_anchor_global_position()) < 0.1, label + " mouth meets the bait")
+	check(line_attachment.distance_to(contact) > 8.0, label + " line attachment stays separate from the bite")
 
 func _test_pituacu_water_boundary(scene: PituacuEnvironment) -> void:
 	var fishing := scene.fishing
@@ -602,6 +672,54 @@ func _test_pituacu_water_boundary(scene: PituacuEnvironment) -> void:
 			break
 		fishing._process_wait_with_reel(DT, true)
 	check(fishing.current_phase == ArthurFishingFoundation.Phase.NAVIGATE and not fishing.terminal_out_of_water, "completed retrieval returns to navigation")
+
+func _test_shore_lure_descent(fishing: ArthurFishingFoundation, encounter: ShoreFishingEncounter, bait_id: String) -> void:
+	var previous_bait: String = game.current_bait
+	game.unlock_bait(bait_id)
+	check(game.select_bait(bait_id), "bait equipped for the depth check: " + bait_id)
+	var floor_y := fishing._get_lure_environment_bottom_y()
+	check(is_equal_approx(floor_y, 1500.0), "shore fishing domain reaches the authored bed")
+	var retry_times: Dictionary = {}
+	for fish: FishAI in encounter.get_active_fish():
+		retry_times[fish] = int(fish.get_meta("bite_retry_after_msec", 0))
+		fish.set_meta("bite_retry_after_msec", 2147483647)
+	for hold_sink: bool in [false, true]:
+		fishing.cancel_fishing()
+		fishing.controller.set_facing_left(false)
+		fishing.request_aim()
+		fishing.cast_power = game.get_rod_power() * 0.30
+		fishing._start_cast()
+		for tick in range(600):
+			if fishing.current_phase != ArthurFishingFoundation.Phase.CAST:
+				break
+			fishing._process_cast(DT)
+		var limit_y := fishing.get_valid_terminal_endpoint_rect().end.y
+		var elapsed_ticks := 0
+		if hold_sink:
+			Input.action_press("afundar_isca")
+		while (
+			fishing.current_phase == ArthurFishingFoundation.Phase.WAIT
+			and elapsed_ticks < 9000
+			and fishing.lure_position.y < limit_y - 0.01
+		):
+			fishing._process_wait(DT)
+			elapsed_ticks += 1
+		Input.action_release("afundar_isca")
+		var terminal_y := fishing.equipment_rig.get_terminal_line_point().y
+		var tackle_y := terminal_y if EquipmentRegistry.is_artificial_bait(bait_id) else fishing.equipment_rig.get_bait_contact_global_position().y
+		var floor_clearance := floor_y - tackle_y
+		check(is_equal_approx(terminal_y, limit_y) and floor_clearance >= 0.0 and floor_clearance <= 12.0, "%s reaches the bed, manual sink=%s" % [bait_id, hold_sink])
+		var line := fishing.fishing_line
+		if check(line.get_point_count() > 0, "fishing line is drawn at the bed"):
+			var line_tip := line.to_global(line.get_point_position(line.get_point_count() - 1))
+			check(line_tip.is_equal_approx(fishing.get_line_terminal_attachment_global_position()), "fishing line follows the terminal to the bed")
+		fishing._process_wait(DT)
+		check(is_equal_approx(fishing.lure_position.y, limit_y), "terminal rests at the legal depth")
+		print("SHORE_LURE_DEPTH bait=%s manual=%s depth=%.1f clearance=%.1f seconds=%.2f" % [bait_id, hold_sink, tackle_y, floor_clearance, elapsed_ticks * DT])
+	fishing.cancel_fishing()
+	game.select_bait(previous_bait)
+	for fish: FishAI in retry_times:
+		fish.set_meta("bite_retry_after_msec", retry_times[fish])
 
 func _stop_tree_processing(node: Node) -> void:
 	node.set_physics_process(false)
@@ -648,12 +766,22 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 		fishing._process_cast(DT)
 	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, species_id + " cast reaches water"):
 		return
+	if fishing.use_flexible_line:
+		check(is_equal_approx(fishing.lure_position.y, fishing.water_surface_y), "line enters the water at the surface")
+		var line := fishing.fishing_line
+		var waiting_grip := fishing.equipment_rig.rod_grip.position
+		check(line.to_global(line.points[0]).distance_to(fishing.equipment_rig.get_rod_tip().global_position) < 0.1, "line stays attached when the rod changes to WAIT")
+		for tick in range(26):
+			fishing._process_wait_with_reel(DT, false)
+		check(fishing.lure_position.y > fishing.water_surface_y and fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, "line settles underwater in the waiting phase")
+		check(fishing.visual.sprite.animation == &"wait" and fishing.visual.sprite.frame == 0, "Arthur enters the waiting pose as the bait sinks")
+		check(fishing.equipment_rig.rod_grip.position.is_equal_approx(waiting_grip), "the rod grip stays steady as the bait sinks")
 	check(fishing.equipment_rig.terminal_session_id == terminal_session_before + 1, "one launch per cast")
 	if bait_id in EquipmentRegistry.REGIONAL_BAIT_IDS:
 		check(fishing.equipment_rig.is_plug_active() and fishing.equipment_rig.active_bait_id == bait_id, species_id + " renders the regional lure on the terminal")
 	if fishing.visual.cast_release_frame >= 0:
 		check(fishing.cast_origin_position.is_equal_approx(projected_cast_origin), "preview origin matches authored cast release")
-		for frame_index: int in [0, 12, 24]:
+		for frame_index: int in range(0, fishing.visual.sprite.sprite_frames.get_frame_count(&"wait"), 12):
 			fishing.visual.sprite.set_frame_and_progress(frame_index, 0.0)
 			var grip := fishing.equipment_rig.get_grip_position_for_state(ArthurAct2Visual.State.WAIT, frame_index)
 			if left:
@@ -702,11 +830,17 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 		encounter._physics_process(DT)
 	if immediate_reel_test:
 		if not check(reel_during_bite and fishing.current_phase == ArthurFishingFoundation.Phase.FIGHT, species_id + " immediate reel commits bite and hooks fish"):
+			print(encounter.last_bite_diagnostic)
 			return
 	else:
 		if not check(fishing.current_phase == ArthurFishingFoundation.Phase.HOOK, species_id + " natural approach and bite"):
 			print(encounter.last_bite_diagnostic)
 			return
+	_check_bite_contact(fish, fishing.equipment_rig.get_bait_contact_global_position(), fishing.get_line_terminal_attachment_global_position(), species_id)
+	if EquipmentRegistry.is_artificial_bait(bait_id):
+		var mouth_x := fishing.equipment_rig.get_bait_contact_global_position().x
+		var tow_offset := fishing.get_line_terminal_attachment_global_position().x - mouth_x
+		check(tow_offset * (-1.0 if fish.sprite.flip_h else 1.0) > 8.0, species_id + " plug tow eye stays outside the mouth")
 	if not immediate_reel_test:
 		if fishing.animate_hook_on_success:
 			check(fishing.visual.get_current_state() == ArthurAct2Visual.State.WAIT, "bite waits for player before hook animation")
@@ -731,6 +865,8 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 		else:
 			Input.action_release("recolher")
 		fishing._process_fight(DT)
+		if i == 40 and fishing.current_phase == ArthurFishingFoundation.Phase.FIGHT:
+			_check_bite_contact(fish, fishing.equipment_rig.get_bait_contact_global_position(), fishing.get_line_terminal_attachment_global_position(), species_id + " fight")
 	Input.action_release("recolher")
 	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.LANDING_VISUAL, species_id + " shared fight and capture eligibility"):
 		return
@@ -835,6 +971,38 @@ func _test_population_entrance(encounter: ShoreFishingEncounter) -> void:
 		var safe := fish.entrance_safe_root_bounds
 		check(fish.entrance_fully_visible_center_x >= safe.x and fish.entrance_fully_visible_center_x <= safe.y, "entrance transition occurs within legal swimming bounds")
 
+func _test_itacimirim_cast_grip(fishing: ArthurFishingFoundation) -> void:
+	var visual := fishing.visual
+	var sprite := visual.sprite
+	var rig := fishing.equipment_rig
+	var frame_count := sprite.sprite_frames.get_frame_count(&"cast")
+	check(rig.cast_grips_by_frame.size() == frame_count, "every cast frame has a hand anchor")
+	check(rig.cast_angle_offsets_by_frame.size() == frame_count, "every cast frame has an authored rod angle")
+	var first_frame := sprite.sprite_frames.get_frame_texture(&"cast", 0) as AtlasTexture
+	var artwork := first_frame.atlas.get_image()
+	for left: bool in [false, true]:
+		fishing.controller.set_facing_left(left)
+		visual.play_state(ArthurAct2Visual.State.CAST)
+		rig.apply_rod_state(ArthurAct2Visual.State.CAST, fishing.aim_angle)
+		for frame_index in range(frame_count):
+			sprite.set_frame_and_progress(frame_index, 0.0)
+			var frame := sprite.sprite_frames.get_frame_texture(&"cast", frame_index) as AtlasTexture
+			var grip_in_sprite := sprite.to_local(rig.rod_grip.global_position)
+			if left:
+				grip_in_sprite.x = -grip_in_sprite.x
+			var pixel := Vector2i((frame.region.get_center() + grip_in_sprite - sprite.offset).round())
+			check(
+				Rect2i(frame.region).has_point(pixel) and artwork.get_pixelv(pixel).a > 0.9,
+				"cast grip overlaps the character art at frame %d, left=%s" % [frame_index, left]
+			)
+			check(
+				rig.get_rod_tip().global_position.is_equal_approx(rig.get_projected_cast_tip_global_position(frame_index, fishing.aim_angle)),
+				"cast rod tip follows the frame pose at frame %d, left=%s" % [frame_index, left]
+			)
+	fishing.controller.set_facing_left(false)
+	visual.play_state(ArthurAct2Visual.State.IDLE)
+	rig.apply_rod_state(ArthurAct2Visual.State.IDLE)
+
 func _test_act2() -> void:
 	game.reset_new_game()
 	game.complete_act("act_1")
@@ -845,7 +1013,8 @@ func _test_act2() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var act2_visual := scene.get_node("Arthur/ArthurVisual") as ArthurAct2Visual
-	_test_multiframe_action_contract(scene.get_node("Arthur") as ArthurGroundController)
+	_test_multiframe_action_contract(scene.get_node("Arthur") as ArthurGroundController, 1)
+	_test_itacimirim_cast_grip(scene.fishing)
 	_test_natural_bait_visual(scene.get_node("Arthur") as ArthurGroundController)
 	_test_population_entrance(scene.encounter)
 	check(not scene.underwater.visible, "ACT II hides underwater and fish before casting")
@@ -868,6 +1037,8 @@ func _test_act2() -> void:
 		"ACT II keeps approved Arthur visual"
 	)
 	_stop_tree_processing(scene)
+	_test_shore_lure_descent(scene.fishing, scene.encounter, "minhoca")
+	_test_shore_lure_descent(scene.fishing, scene.encounter, EquipmentRegistry.BAIT_COASTAL_PLUG_ID)
 	for species_id: String in ["carapicu", "corre_costa", "pampo_galhudo", "bagre_bandeira"]:
 		for swimmer: FishAI in scene.encounter.get_active_fish(species_id):
 			if swimmer.state == FishAI.State.ENTERING:

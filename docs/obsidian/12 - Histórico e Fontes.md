@@ -126,3 +126,39 @@ O catálogo unificado reúne compra e equipagem. Gerson ganhou animação de rep
 ## 20/11/2026 — Entrega Windows
 
 O pacote da revisão 26c662f reúne as melhorias de pesca, loja e diálogos. A pasta jogável de 20/11 e o ZIP foram entregues em D:\Tempo de Pesca. O mesmo ZIP substitui o pacote de distribuição via Git LFS. Ver [[11 - Validação e Entrega Windows]].
+
+## 20/11/2026 - Descida da Isca de fundo
+
+A Isca de fundo ganhou desaceleração progressiva em descida livre para dar à Traíra mais tempo de alcançar a isca em Pituaçu. O comando de afundar permite chegar mais fundo. O preço permanece em 450 moedas no código de trabalho. Ver [[10 - Economia e Equipamentos]] e [[11 - Validação e Entrega Windows]].
+
+Na revisão seguinte, a Isca de fundo passou a alcançar o mesmo limite inferior em descida livre e com o comando de afundar. A descida livre conserva uma velocidade mínima. O limite usa a folga do plug, incluindo sua oscilação, para aproximar a isca do fundo pescável de Pituaçu.
+
+Em Itacimirim, o domínio da isca foi ampliado de Y=1360 a Y=1500 para alinhar a descida ao leito visível. A margem inferior considera o tamanho do conjunto natural ou do plug equipado. Ver [[11 - Validação e Entrega Windows]].
+
+## 20/11/2026 - Proporções do equipamento de pesca
+
+O anzol do Dique serviu de referência para padronizar os apetrechos nos três atos. Minhoca, massa, chumbada e plugs ganharam proporções comuns entre os mapas, com ajuste no encaixe da isca e nas folgas junto ao fundo. A Maré Mansa foi ajustada ao comprimento útil das demais varas de margem. Ver [[04 - Direção de Arte]].
+
+## 20/11/2026 - Ponto de mordida
+
+A boca do peixe passou a procurar e a prender o ponto da isca no anzol natural ou a garateia inferior do plug. A amarração da linha se mantém no ponto próprio do equipamento durante a espera, a mordida e a luta. Ver [[03 - Mecânica de Pesca]].
+
+## 20/11/2026 - Física da linha em Itacimirim
+
+O teste jogável da linha foi aprovado e integrado à cena normal de Itacimirim. A linha ganhou curvatura durante o voo e folga na entrada na água. A isca cruza a superfície antes de assentar e a descida livre deixa de puxá-la em direção à vara. Ver [[03 - Mecânica de Pesca]].
+
+## 20/11/2026 - Comprimento dos peixes por espécie
+
+Os três atos passaram a usar as faixas de comprimento cadastradas por espécie e uma conversão visual comum. O Tucunaré não ganha tamanho ao mudar de mapa. A Traíra narrativa continua na categoria troféu, dentro da nova faixa da espécie. O ajuste também recuperou a aproximação da mordida com o novo tamanho do corpo. Ver [[03 - Mecânica de Pesca]] e [[10 - Economia e Equipamentos]].
+
+## 20/11/2026 - Pose de espera de Arthur em Itacimirim
+
+A pose de espera voltou a usar o primeiro quadro da arte, com a vara firme na mão. O teste dos sprites reproduziu a falha antes da correção e passou depois. O teste de integração verificou a espera após o arremesso, o recolhimento e a fisgada. Ver [[03 - Mecânica de Pesca]].
+
+## 20/11/2026 - Empunhadura durante o arremesso em Itacimirim
+
+O teste de regressão encontrou nove quadros em que o ponto da empunhadura caía fora da silhueta após a soltura da linha. Os pontos foram recalibrados na arte existente. A integração verificou os 25 quadros nos dois sentidos e a ponta da vara na origem do arremesso. A conferência em janela usou a vara padrão e a Maré Mansa. Ver [[04 - Direção de Arte]].
+
+## 20/11/2026 — Segunda entrega Windows do dia
+
+A física da linha, a empunhadura de Arthur e a escala por espécie chegaram à exportação Windows. A pasta jogável desta entrega tem o sufixo r2. O ZIP atualizado ocupa o endereço de distribuição habitual. Ver [[11 - Validação e Entrega Windows]].

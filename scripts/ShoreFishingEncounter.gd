@@ -41,14 +41,10 @@ const LANDING_VISUAL_MAX_HORIZONTAL_TRAVEL: float = 36.0
 @export var story_species_id: String = "bagre_bandeira"
 @export var story_prerequisite_species: Array[String] = ["carapicu", "corre_costa", "pampo_galhudo"]
 @export var story_metadata_key: String = "act_2_story_trophy"
-# Optional map presentation for existing species; never mutates the registry.
-@export var presentation_overrides: Dictionary = {}
 @export var playable_water_bottom_y: float = PLAYABLE_WATER_BOTTOM_Y
 @export var population_water_bottom_y: float = POPULATION_WATER_BOTTOM_Y
 @export var population_horizontal_bounds := Vector2(1000.0, 2840.0)
 @export var expand_population_domain: bool = false
-## Itacimirim: Arthur's 255.94 px standing pose corresponds to 118 cm.
-@export var centimeters_per_world_pixel: float = 118.0 / 255.94
 var capture_progression: Callable = Callable()
 
 @export var fishing_path: NodePath
@@ -263,7 +259,6 @@ func _spawn_fish(species_id: String, slot: int, from_left: bool) -> void:
 		)
 	var fish_data: Node = get_node("/root/FishData")
 	var species: Dictionary = fish_data.get_species(species_id).duplicate(true)
-	species.merge(presentation_overrides.get(species_id, {}), true)
 	if config.has("additional_baits"):
 		species.bait_preference = species.bait_preference + config.additional_baits
 	# Local encounter difficulty never depends on the player's equipment and
@@ -301,16 +296,10 @@ func _spawn_fish(species_id: String, slot: int, from_left: bool) -> void:
 			assert(configured_size_class >= 0, "Unknown configured fish size class")
 			var size_configured := fish.force_size_class(configured_size_class)
 			assert(size_configured, "Configured fish size class could not be applied")
-	var visual_range := _array_to_vector2(config["visual_length_range"])
 	var speed_range := _array_to_vector2(config["swim_speed_range"])
-	var visual_length := lerpf(
-		visual_range.x, visual_range.y, fish.normalized_size_ratio
-	)
 	fish.set_meta("population_species_id", species_id)
 	fish.set_meta("population_slot", slot)
-	fish.set_meta("visual_length", visual_length)
 	fish.set_meta("entry_from_left", from_left)
-	fish.configure_visual_length(visual_length, centimeters_per_world_pixel)
 	fish.speed = randf_range(speed_range.x, speed_range.y)
 	var home_x_offsets: Array = config["home_x_offsets"]
 	var home_y_offsets: Array = config["home_y_offsets"]
@@ -751,6 +740,7 @@ func process_wait(_delta: float, bait_id: String) -> bool:
 			_cancel_unreachable_bite(selected_fish)
 			return false
 		selected_fish.become_interested(_bite_approach_target)
+		selected_fish.set_interest_contact(get_bite_hook_contact_global_position(), _get_bite_contact_tolerance(selected_fish))
 	return false
 
 func _is_shore_bite_candidate_allowed(fish: FishAI) -> bool:
@@ -780,7 +770,8 @@ func _update_selected_bite_approach() -> bool:
 	):
 		return false
 	var hook_position := get_bite_hook_contact_global_position()
-	selected_fish.set_interest_contact(hook_position)
+	var contact_tolerance := _get_bite_contact_tolerance(selected_fish)
+	selected_fish.set_interest_contact(hook_position, contact_tolerance)
 	var before := selected_fish.global_position
 	if selected_fish.state != FishAI.State.INTERESTED:
 		selected_fish.set_facing_left(hook_position.x < before.x)
@@ -803,17 +794,9 @@ func _update_selected_bite_approach() -> bool:
 			selected_fish, constrained_root.x
 		),
 	}
-	if reachable_distance > _get_bite_contact_tolerance(selected_fish):
+	if reachable_distance > contact_tolerance:
 		return false
-	var approach_direction := before.direction_to(constrained_root)
-	_bite_approach_target.global_position = (
-		constrained_root
-		+ Vector2(
-			signf(approach_direction.x)
-				* (BITE_CONTACT_DISTANCE - BITE_FRAME_TOLERANCE),
-			0.0
-		)
-	)
+	_bite_approach_target.global_position = constrained_root
 	return true
 
 func _cancel_unreachable_bite(fish: FishAI) -> void:
