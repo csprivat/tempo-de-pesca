@@ -337,6 +337,18 @@ func _build_options() -> void:
 		slider.custom_minimum_size.y = 40
 		slider.value_changed.connect(_set_audio_level.bind(bus))
 		content.add_child(slider)
+	var vibration_label := Label.new()
+	vibration_label.text = tr("ui_vibration")
+	vibration_label.set_meta("translation_key", "ui_vibration")
+	content.add_child(vibration_label)
+	var vibration_slider := HSlider.new()
+	vibration_slider.name = "VibrationIntensity"
+	vibration_slider.max_value = 1.0
+	vibration_slider.step = 0.05
+	vibration_slider.value = FishingHaptics.intensity
+	vibration_slider.custom_minimum_size.y = 40
+	vibration_slider.value_changed.connect(_set_vibration_intensity)
+	content.add_child(vibration_slider)
 	var label := Label.new()
 	label.text = tr("ui_language")
 	label.set_meta("translation_key", "ui_language")
@@ -398,6 +410,11 @@ func _select_language(index: int) -> void:
 func _set_audio_level(value: float, bus: String) -> void:
 	var error := AudioManager.set_preferred_level(bus, value)
 	_options_status.text = tr("ui_audio_preferences_failed") if error != OK else ""
+	_options_status.visible = error != OK
+
+func _set_vibration_intensity(value: float) -> void:
+	var error := FishingHaptics.set_intensity(value)
+	_options_status.text = tr("ui_preferences_failed") if error != OK else ""
 	_options_status.visible = error != OK
 
 func _refresh_translations() -> void:

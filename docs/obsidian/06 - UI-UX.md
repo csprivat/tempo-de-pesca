@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-20
+atualizado: 2026-11-24
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -53,6 +53,8 @@ Varas e iscas já equipadas ficam indisponíveis para nova seleção. Compras se
 A tela inicial apresenta a logo e os ícones existentes sobre a animação de água. Um gradiente escuro sustenta a leitura da lista de comandos em branco quente. O foco usa uma faixa lateral em terracota. A abertura não exibe nomes ou uma lista de locais. O botão Mapas mantém seu papel de navegação quando há progresso salvo. Opções acompanha a paleta do menu.
 
 As novas transições usam Tween nativo do Godot. O indicador leva 120 ms para acompanhar o foco. Opções, Como Jogar, loja e confirmações usam entradas breves. A loja revela somente a aba ativa e atualiza o saldo com o valor real da transação. O cartão de captura faz uma entrada de 340 ms e tem saída breve quando seu tempo termina. Cancelar um painel devolve o controle imediatamente. Uma nova ação cancela a animação anterior do mesmo elemento.
+
+Opções inclui o ajuste de vibração do controle, com intensidade inicial de 70% e opção de desligar em zero. A preferência é salva junto às demais opções e se aplica aos sinais de mordida e ruptura nos três atos.
 
 A opção Reduzir animações da interface desativa as novas transições e é salva em preferences.cfg. A animação ambiental de água e os efeitos de captura já existentes são independentes dessa opção.
 

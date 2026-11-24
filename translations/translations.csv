@@ -104,6 +104,7 @@ ui_maps,Mapas,Maps
 ui_menu,Menu,Menu
 ui_music,Música,Music
 ui_effects,Efeitos sonoros,Sound effects
+ui_vibration,Vibração do controle,Controller vibration
 ui_your_setup,Seu conjunto,Your setup
 ui_keep_setup,Manter este conjunto,Keep this setup
 ui_undiscovered_rod,Vara não descoberta,Undiscovered rod

@@ -29,6 +29,9 @@ func _run() -> void:
 		var is_boat := map_id == "dique_do_tororo"
 		var fishing = scene if is_boat else scene.fishing
 		fishing.set_physics_process(false)
+		if map_id == "pituacu":
+			# Exercise a shoreline deeper than the nominal cast contact plane.
+			fishing.lure_water_domain.position.y += 65.0
 		var audio: FishingCastAudio = fishing._cast_audio
 		check(not audio._launch.playing and not audio._entry.playing, map_id + " initial silence")
 		fishing._enter_phase(fishing.Phase.AIM)
@@ -60,6 +63,15 @@ func _run() -> void:
 			steps += 1
 		check(fishing.current_phase == fishing.Phase.WAIT, map_id + " shared cast reaches wait")
 		check(audio._launch.stream == (FishingCastAudio.CAST_SWISH if is_boat else FishingCastAudio.CAST_REEL), map_id + " equipment uses correct launch sound")
+		if not is_boat:
+			if map_id == "pituacu":
+				check(not fishing._water_entry_splash_played and not audio._entry.playing, "Pituaçu stays silent above the fishable boundary")
+			for tick in range(240):
+				check(audio._entry.playing == fishing._water_entry_splash_played, map_id + " water sound and visual start together")
+				if fishing._water_entry_splash_played or fishing.current_phase != fishing.Phase.WAIT:
+					break
+				fishing._process_wait_with_reel(1.0 / 60.0, false)
+			check(fishing._water_entry_splash_played, map_id + " lure crosses the fishable boundary")
 		check(audio._entry.playing and audio._entry.stream == FishingCastAudio.WATER_ENTRY, map_id + " splash starts at actual contact")
 		get_tree().paused = true
 		check(not audio._entry.can_process(), map_id + " splash pauses with gameplay")

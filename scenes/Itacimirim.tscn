@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/ItacimirimOceanSurface.gd" id="ocean_surface_motion"]
@@ -38,6 +38,7 @@
 [ext_resource type="Shader" path="res://shaders/itacimirim_coast_rocks.gdshader" id="coast_rocks"]
 [ext_resource type="Shader" path="res://shaders/itacimirim_character_night.gdshader" id="character_night"]
 [ext_resource type="Shader" path="res://shaders/itacimirim_underwater_light.gdshader" id="underwater_light"]
+[ext_resource type="PackedScene" path="res://scenes/FishingWaterEntrySplash.tscn" id="water_entry_splash"]
 
 [sub_resource type="FastNoiseLite" id="UnderwaterLightNoise"]
 noise_type = 1
@@ -67,8 +68,6 @@ shader = ExtResource("character_night")
 
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(40, 64)
-
-
 
 
 
@@ -335,6 +334,8 @@ default_color = Color(0.94, 0.94, 0.94, 0.8)
 antialiased = true
 end_cap_mode = 2
 
+[node name="WaterEntrySplash" parent="Arthur/FishingAdapter" instance=ExtResource("water_entry_splash")]
+
 [node name="EquipmentRig" type="Node2D" parent="Arthur/FishingAdapter"]
 script = ExtResource("19_equipment")
 rod_grip_path = NodePath("../../RodAttachment/RodGrip")
@@ -384,6 +385,7 @@ navigation_bottom_y = 1020.0
 interacted_navigation_bottom_y = 1160.0
 fishing_offset = Vector2(0, 90)
 fishing_zoom = Vector2(1, 1)
+smooth_navigation_transition = true
 
 [node name="Camera2D" type="Camera2D" parent="Arthur/CameraRig"]
 position = Vector2(0, -414)

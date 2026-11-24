@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-24
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -17,6 +17,12 @@ As populações mantêm suas espécies, quantidades, faixas de profundidade e ca
 Nos três atos, a boca procura o ponto da isca no anzol do conjunto natural ou a garateia inferior do plug. A garateia acompanha o espelhamento e a animação do plug. Durante a mordida e a luta, esse ponto acompanha a boca do peixe. A linha permanece ligada à chumbada no conjunto natural e ao olhal dianteiro do plug no artificial.
 
 Em Itacimirim, a linha tem curvatura flexível durante o voo e ganha folga na entrada na água. A isca cruza a superfície antes de atingir o ponto submerso, em até 0,42 s. O comando de afundar acelera essa passagem e o recolhimento pode interrompê-la. Na descida livre, a velocidade lateral se dissipa após a entrada na água. A linha acompanha a ponta da vara na troca para a pose de espera.
+
+Um respingo breve marca a entrada da isca na água nos três atos. No Dique, usa o ponto de contato com a superfície. Em Itacimirim, segue o contorno da área pescável abaixo da praia. Em Pituaçu, coincide com a borda da lagoa. As gotas se dispersam em direção à água.
+
+O som da entrada da isca é disparado junto com o respingo, no cruzamento da borda pescável.
+
+Nos três atos, o controle usado para jogar recebe um pulso leve de 90 ms na mordida e um mais forte de 230 ms na ruptura da linha. A vibração acompanha os sinais de pesca. O jogador pode ajustar a intensidade nas Opções ou desativá-la ao reduzir o controle a zero.
 
 Em Itacimirim, Arthur mantém a mão firme na vara durante a espera. Ele volta a essa pose ao soltar o comando de recolher e inicia a animação de fisgada quando o jogador confirma a mordida.
 

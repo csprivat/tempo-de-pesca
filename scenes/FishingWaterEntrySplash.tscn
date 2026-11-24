@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="Gradient" id="WaterEntryDropGradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.95, 0.98, 1, 1, 0.77, 0.9, 1, 0.8, 0.64, 0.83, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="WaterEntryDropTexture"]
+gradient = SubResource("WaterEntryDropGradient")
+width = 10
+height = 10
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="WaterEntrySplash" type="CPUParticles2D"]
+top_level = true
+z_index = 2
+emitting = false
+amount = 9
+lifetime = 0.32
+one_shot = true
+explosiveness = 0.95
+lifetime_randomness = 0.3
+texture = SubResource("WaterEntryDropTexture")
+direction = Vector2(0, 1)
+spread = 85.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 45.0
+initial_velocity_max = 100.0
+scale_amount_min = 0.45
+scale_amount_max = 0.9

@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-18
+atualizado: 2026-11-24
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -19,6 +19,10 @@ O processo atual inclui geração de imagens OpenAI e animações produzidas com
 - Pituaçu: composição própria de parque, corredor de caminhada, lagoa, vegetação, rochas, partículas, pedalinhos e cardumes. Arthur aos 12 na configuração local e Cristian com apresentação autônoma de pescaria/enrosco.
 
 As artes e personagens de Pituaçu foram produzidos e integrados; o estado antigo de “blockout com sprites adiados” foi superado. Traíra e tainha usam nomes populares/arquétipos visuais, sem atribuição taxonômica específica. Tucunaré reutiliza a arte aprovada do ato I.
+
+Em Itacimirim, a Camera2D move o enquadramento da praia para a visão parcial ao mirar e para a visão submersa ao arremessar. Posição, zoom e limite inferior mudam juntos. A passagem do arremesso para a espera mantém o enquadramento de pesca, e o retorno à praia recupera a visão parcial gradualmente.
+
+Pituaçu usa a mesma transição gradual com o enquadramento da lagoa. No Dique, a câmera suaviza a aproximação iniciada na mira e mantém o movimento em curso durante o arremesso e a entrada da isca. O retorno à navegação recupera a vista do barco.
 
 ## Interface, abertura e memórias
 

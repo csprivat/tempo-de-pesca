@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-20
+atualizado: 2026-11-24
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -159,6 +159,32 @@ A pose de espera voltou a usar o primeiro quadro da arte, com a vara firme na m�
 
 O teste de regressão encontrou nove quadros em que o ponto da empunhadura caía fora da silhueta após a soltura da linha. Os pontos foram recalibrados na arte existente. A integração verificou os 25 quadros nos dois sentidos e a ponta da vara na origem do arremesso. A conferência em janela usou a vara padrão e a Maré Mansa. Ver [[04 - Direção de Arte]].
 
+## 23/11/2026 - Respingo da isca em Itacimirim
+
+Um emissor CPUParticles2D marca a entrada da isca na água com nove gotas. Usa o ponto de cruzamento com a superfície calculado pelo arremesso. A integração verificou a origem e a posição fixa do emissor durante a descida. Capturas em OpenGL Compatibility a 1280 × 720 mostraram o efeito em arremessos para os dois lados. Ver [[03 - Mecânica de Pesca]].
+
+Na revisão seguinte, o respingo passou a usar o cruzamento da isca com a borda superior da área pescável, abaixo da praia. As gotas se dispersam em direção à água. A integração conferiu a posição na borda e capturas a 1280 × 720 mostraram o respingo na área pescável em arremessos para os dois lados.
+
+O efeito passou a ser compartilhado pelos três atos. No Dique, a emissão usa o contato do arremesso com a superfície. Em Pituaçu, usa o cruzamento com a borda da área pescável da lagoa. Act3Integration passou nos três mapas, com conferência visual dos dois novos pontos de emissão em OpenGL Compatibility a 1280 × 720.
+
+O som da entrada da isca passou a usar o mesmo cruzamento que dispara o respingo em Pituaçu e Itacimirim. CastAudioProbe reproduziu o disparo antecipado com uma borda de teste em Pituaçu e passou após a correção nos três mapas.
+
+## 23/11/2026 - Vibração do controle na pesca
+
+A mordida aciona um pulso de 90 ms e a ruptura da linha, um pulso mais forte de 230 ms. Opções permite ajustar ou desligar a vibração, com valor inicial de 70%. O teste em janela com um dispositivo XInput conectado confirmou o envio nos três atos, junto da indicação de mordida e do áudio. A verificação leu a intensidade e a duração no Godot. Cristian validou a vibração em jogo. UIFinalReview confirmou o ajuste e sua restauração em outro processo. Ver [[03 - Mecânica de Pesca]] e [[06 - UI-UX]].
+
+## 23/11/2026 - Transição da câmera em Itacimirim
+
+A câmera passou a interpolar posição, zoom e limite inferior entre praia, mira e pesca. As fases do arremesso à captura compartilham o enquadramento de pesca. Act2CameraProbe passou em 1280 × 720 e 1920 × 1080 no OpenGL Compatibility. As medições usaram o centro efetivo da Camera2D e deixaram de 83 a 88 px de jogo abaixo da isca junto ao leito. A minhoca e o Plug costeiro foram conferidos nas capturas. Act3Integration passou em modo headless. Ver [[04 - Direção de Arte]].
+
+## 24/11/2026 - Transições de câmera no Dique e em Pituaçu
+
+Após a aprovação de Itacimirim, Pituaçu recebeu a transição entre margem, mira e pesca com os limites próprios da lagoa. O Dique recebeu suavização do zoom e da posição do enquadramento do barco. A troca de fase durante uma aproximação mantém a transição em curso. Act2CameraProbe passou nos dois mapas em 1280 × 720 e 1920 × 1080. Junto ao limite de profundidade, a isca teve aproximadamente 81 px de jogo de folga abaixo no Dique e 104 px em Pituaçu, medidos a partir do centro efetivo da Camera2D. Act3Integration passou em modo headless.
+
 ## 20/11/2026 — Segunda entrega Windows do dia
 
 A física da linha, a empunhadura de Arthur e a escala por espécie chegaram à exportação Windows. A pasta jogável desta entrega tem o sufixo r2. O ZIP atualizado ocupa o endereço de distribuição habitual. Ver [[11 - Validação e Entrega Windows]].
+
+## 24/11/2026 — Entrega Windows
+
+A versão desta data reúne o respingo e o som de entrada da isca, a vibração ajustável na mordida e na ruptura da linha e as transições de câmera nos três atos. A pasta jogável é TempoDePesca-Windows-20261124. Ver [[11 - Validação e Entrega Windows]].

@@ -43,6 +43,7 @@ const MIN_SETTLED_CAST_DISTANCE: float = (
 @onready var aim_preview: TrajectoryPreview = $AimPreview
 @onready var lure_anchor: Marker2D = $LureAnchor
 @onready var fishing_line: Line2D = $FishingLine
+@onready var water_entry_splash := get_node_or_null("WaterEntrySplash") as CPUParticles2D
 @onready var equipment_rig: ArthurAct2EquipmentRig = (
 	get_node_or_null("EquipmentRig") as ArthurAct2EquipmentRig
 )
@@ -82,6 +83,7 @@ var _cast_windup_remaining: float = 0.0
 var _water_entry_elapsed: float = WATER_ENTRY_DURATION
 var _water_entry_start: Vector2
 var _water_entry_end: Vector2
+var _water_entry_splash_played := false
 var _hook_presentation_remaining: float = 0.0
 var _control_tips_seen: Dictionary = {}
 var _control_tip_tween: Tween
@@ -240,6 +242,7 @@ func _enter_phase(phase: Phase) -> void:
 				equipment_rig.apply_rod_state(bite_visual_state)
 			encounter_controller.begin_hook()
 			_bite_audio.begin_bite(encounter_controller.get_hooked_fish())
+			FishingHaptics.play_bite()
 			if equipment_rig != null:
 				equipment_rig.enter_hooked_mode(
 					encounter_controller.get_hooked_fish()
@@ -315,6 +318,7 @@ func _start_cast() -> void:
 
 func _launch_cast() -> void:
 	_water_entry_elapsed = WATER_ENTRY_DURATION
+	_water_entry_splash_played = false
 	if equipment_rig != null:
 		equipment_rig.configure_rod_level(game_state.rod_level)
 		equipment_rig.apply_rod_state(ArthurAct2Visual.State.CAST, aim_angle)
@@ -363,11 +367,16 @@ func _process_cast(delta: float) -> void:
 		)
 	_update_line(delta, &"CAST")
 	if result.contact:
-		_cast_audio.play_water_entry()
+		if water_entry_splash == null:
+			_cast_audio.play_water_entry()
 		lure_position = result.position
 		lure_velocity = result.velocity
 		if use_flexible_line:
 			_start_water_entry(result.previous_position, result.air_position, result.air_velocity.x)
+		else:
+			_try_water_entry_splash(result.previous_position, result.air_position)
+			# The settled position can enter the fishable area after the airborne sample.
+			_try_water_entry_splash(result.air_position, lure_position)
 		lure_anchor.global_position = lure_position
 		if equipment_rig != null:
 			equipment_rig.update_terminal(
@@ -387,13 +396,34 @@ func _start_water_entry(previous_position: Vector2, air_position: Vector2, air_v
 	lure_velocity.x = air_velocity_x * LATERAL_ENTRY_RETENTION
 
 func _advance_water_entry(delta: float, depth_input: float) -> void:
+	var previous_position := lure_position
 	_water_entry_elapsed = minf(_water_entry_elapsed + delta * (1.0 + depth_input), WATER_ENTRY_DURATION)
 	var progress := _water_entry_elapsed / WATER_ENTRY_DURATION
 	lure_position.x = lerpf(_water_entry_start.x, _water_entry_end.x, smoothstep(0.0, 1.0, progress))
 	lure_position.y = lerpf(_water_entry_start.y, _water_entry_end.y, 1.0 - pow(1.0 - progress, 1.35))
+	_try_water_entry_splash(previous_position, lure_position)
 	lure_anchor.global_position = lure_position
 	_update_terminal_presentation(delta, false, -cast_facing_sign)
 	_update_line(delta, &"WAIT")
+
+func _try_water_entry_splash(previous_position: Vector2, next_position: Vector2) -> void:
+	if water_entry_splash == null or lure_water_domain == null or _water_entry_splash_played:
+		return
+	var from := lure_water_domain.to_local(previous_position)
+	var to := lure_water_domain.to_local(next_position)
+	var boundary := lure_water_domain.polygon
+	if not Geometry2D.is_point_in_polygon(to, boundary):
+		return
+	for index in range(boundary.size()):
+		var crossing: Variant = Geometry2D.segment_intersects_segment(
+			from, to, boundary[index], boundary[(index + 1) % boundary.size()]
+		)
+		if crossing != null:
+			_water_entry_splash_played = true
+			water_entry_splash.global_position = lure_water_domain.to_global(crossing)
+			water_entry_splash.restart()
+			_cast_audio.play_water_entry()
+			return
 
 func _process_wait(delta: float) -> void:
 	_process_wait_with_reel(delta, Input.is_action_pressed(&"recolher"),
@@ -429,6 +459,8 @@ func _process_fight(delta: float) -> void:
 	elif result in [&"line_broken", &"escaped"]:
 		if had_fish:
 			_loss_audio.play_loss()
+		if result == &"line_broken":
+			FishingHaptics.play_line_break()
 		_enter_phase(Phase.NAVIGATE)
 
 func _process_landing_visual(delta: float) -> void:
@@ -475,7 +507,9 @@ func _process_wait_with_reel(
 			Vector2(valid_rect.size.x, valid_rect.end.y - water_surface_y)),
 		retrieval_moving, retrieval_started, 0.0, true, not use_flexible_line
 	)
+	var previous_position := lure_position
 	lure_position = step.position
+	_try_water_entry_splash(previous_position, lure_position)
 	lure_velocity = step.velocity
 	retrieval_moving = step.retrieval_active
 	retrieval_started = step.retrieval_started

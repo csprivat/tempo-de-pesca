@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=38 format=3]
 
 [ext_resource type="Script" path="res://scripts/PituacuEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/PituacuLagoonSurface.gd" id="lagoon_surface_motion"]
@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" path="res://assets/acts/act_3/landscape/pituacu/parallax/pituacu_underwater_bed_v1.png" id="pituacu_under_bed"]
 
 [ext_resource type="Shader" path="res://shaders/pituacu_water_edge.gdshader" id="water_edge"]
+[ext_resource type="PackedScene" path="res://scenes/FishingWaterEntrySplash.tscn" id="water_entry_splash"]
 
 [sub_resource type="ShaderMaterial" id="WaterEdgeMaterial"]
 shader = ExtResource("water_edge")
@@ -297,6 +298,8 @@ default_color = Color(0.94, 0.94, 0.94, 0.8)
 antialiased = true
 end_cap_mode = 2
 
+[node name="WaterEntrySplash" parent="Arthur/FishingAdapter" instance=ExtResource("water_entry_splash")]
+
 [node name="EquipmentRig" type="Node2D" parent="Arthur/FishingAdapter"]
 script = ExtResource("19_equipment")
 rod_grip_path = NodePath("../../RodAttachment/RodGrip")
@@ -349,6 +352,7 @@ fishing_offset = Vector2(-140, 80)
 navigation_zoom = Vector2(0.92, 0.92)
 fishing_zoom = Vector2(1.04, 1.04)
 transition_duration = 0.8
+smooth_navigation_transition = true
 
 [node name="Camera2D" type="Camera2D" parent="Arthur/CameraRig"]
 position = Vector2(-120, -365)

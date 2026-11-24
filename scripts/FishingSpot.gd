@@ -64,6 +64,7 @@ var fight_state_visual_multiplier: float = FIGHT_OPPORTUNITY_VISUAL_MULTIPLIER
 var fight_motion_velocity: Vector2 = Vector2.ZERO
 var _message_tween: Tween = null
 var _camera_tween: Tween = null
+var _camera_fishing_view := false
 var _instruction_tween: Tween = null
 var _instruction_generation: int = 0
 var _last_instruction_phase: Phase = Phase.CATCH
@@ -92,7 +93,7 @@ const WORLD_HEIGHT: float = 1080.0
 const BOAT_EDGE_MARGIN: float = 120.0
 const CAMERA_NAVIGATION_Y: float = 540.0
 const CAMERA_FISHING_Y: float = 720.0
-const CAMERA_TRANSITION_DURATION: float = 0.45
+const CAMERA_TRANSITION_DURATION: float = 0.65
 const CAMERA_NAVIGATION_ZOOM := Vector2(1.0, 1.0)
 const CAMERA_FISHING_ZOOM := Vector2(1.8, 1.8)
 const INSTRUCTION_DISPLAY_DURATION: float = 3.0
@@ -157,6 +158,7 @@ const ENCOUNTER_TRAVEL_MIN_LEG_DISTANCE: float = 260.0
 @onready var dough_bait_sprite: Sprite2D = $Hook/NaturalBaitVisual/DoughBait
 @onready var natural_bite_contact: Marker2D = $Hook/NaturalBaitVisual/UniversalHook/BiteContact
 @onready var fishing_line: Line2D = $FishingLine
+@onready var water_entry_splash: CPUParticles2D = $WaterEntrySplash
 @onready var fight_hud: FishingFightHUD = $UI/FishingFightHUD
 @onready var hook_prompt: Label = $UI/HookPrompt
 @onready var message_label: Label = $UI/MessageLabel
@@ -279,11 +281,15 @@ func _set_camera_framing(is_fishing: bool) -> void:
 	var target_local_y = target_global_y - boat.position.y
 	var target_zoom = CAMERA_FISHING_ZOOM if is_fishing else CAMERA_NAVIGATION_ZOOM
 	if _camera_tween and _camera_tween.is_valid():
+		if _camera_fishing_view == is_fishing:
+			return
 		_camera_tween.kill()
+	_camera_fishing_view = is_fishing
 	if is_equal_approx(camera.position.y, target_local_y) and camera.zoom.is_equal_approx(target_zoom):
 		return
 	_camera_tween = create_tween()
 	_camera_tween.set_parallel(true)
+	_camera_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_camera_tween.tween_property(camera, "position:y", target_local_y, CAMERA_TRANSITION_DURATION)
 	_camera_tween.tween_property(camera, "zoom", target_zoom, CAMERA_TRANSITION_DURATION)
 
@@ -397,6 +403,7 @@ func _setup_hook() -> void:
 	hook_prompt.text = tr("hook_now")
 	fishing_line.visible = true
 	_bite_audio.begin_bite(_hooked_fish)
+	FishingHaptics.play_bite()
 
 func _setup_fight() -> void:
 	fight_behavior = FishingFightRules.new_behavior()
@@ -632,6 +639,8 @@ func _process_cast(delta: float) -> void:
 	lure_velocity = result.velocity
 	if result.contact:
 		_cast_audio.play_water_entry()
+		water_entry_splash.global_position = hook_position
+		water_entry_splash.restart()
 		lure_airborne = false
 		underwater_elapsed = 0.0
 		hook_sprite.global_position = hook_position
@@ -838,11 +847,7 @@ func _process_fight(delta: float) -> void:
 	fish_is_exhausted = fish_is_exhausted or bool(fight_step["exhausted"])
 	_hooked_fish.set_fight_intensity(float(fight_behavior.get("intensity", 1.0)), fish_is_exhausted)
 	if bool(fight_step["line_broken"]):
-		_loss_audio.play_loss()
-		_refresh_fight_meters()
-		_show_message(tr("line_broke"), 2.0)
-		_release_fish()
-		_enter_phase(Phase.NAVIGATE)
+		_handle_line_break()
 		return
 	if _is_hooked_fish_capture_ready():
 		_refresh_fight_meters()
@@ -870,11 +875,7 @@ func _process_fight(delta: float) -> void:
 		line_tension = minf(line_strength, line_tension + fish_strength * ACT_1_JUMP_TENSION_FACTOR * delta)
 		line_tension = minf(line_tension, FishingFightRules.maximum_tension_after(tension_at_frame_start, delta, line_strength, fight_behavior))
 		if line_tension >= line_strength:
-			_loss_audio.play_loss()
-			_refresh_fight_meters()
-			_show_message(tr("line_broke"), 2.0)
-			_release_fish()
-			_enter_phase(Phase.NAVIGATE)
+			_handle_line_break()
 			return
 	_sync_hooked_tackle()
 	if _is_hooked_fish_capture_ready():
@@ -882,6 +883,14 @@ func _process_fight(delta: float) -> void:
 		_enter_phase(Phase.CATCH)
 		return
 	_refresh_fight_meters()
+
+func _handle_line_break() -> void:
+	_loss_audio.play_loss()
+	FishingHaptics.play_line_break()
+	_refresh_fight_meters()
+	_show_message(tr("line_broke"), 2.0)
+	_release_fish()
+	_enter_phase(Phase.NAVIGATE)
 
 func _is_hooked_fish_capture_ready() -> bool:
 	return FishingFightRules.is_capture_ready(

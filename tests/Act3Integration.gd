@@ -585,6 +585,7 @@ func _run() -> void:
 		artificial_visual.visible and not natural_visual.visible and plug.texture != null,
 		"ACT I artificial bait image is assigned"
 	)
+	_test_dique_water_entry(dique)
 	_test_dique_bite_contact(dique)
 	var dique_tucunare := (load("res://scenes/Fish.tscn") as PackedScene).instantiate() as FishAI
 	check(dique_tucunare.set_species(FishData.get_species("tucunare")), "Dique tucunaré uses the shared species data")
@@ -598,6 +599,23 @@ func _run() -> void:
 	dique.queue_free()
 	await get_tree().process_frame
 	_finish()
+
+func _test_dique_water_entry(dique: Node) -> void:
+	var splash := dique.get_node("WaterEntrySplash") as CPUParticles2D
+	game.select_bait("minhoca")
+	dique.cast_power = game.get_rod_power() * 0.55
+	dique._do_cast()
+	check(dique.current_phase == dique.Phase.CAST and not splash.emitting, "Dique waits for contact before emitting")
+	for tick in range(600):
+		if dique.current_phase != dique.Phase.CAST:
+			break
+		dique._process_cast(DT)
+	check(dique.current_phase == dique.Phase.WAIT and splash.emitting, "Dique emits once when the cast touches water")
+	check(
+		splash.global_position.is_equal_approx(dique.hook_position)
+			and is_equal_approx(splash.global_position.y, dique.WATER_SURFACE_Y),
+		"Dique splash matches the cast contact point on the fishing surface"
+	)
 
 func _test_dique_bite_contact(dique: Node) -> void:
 	_stop_tree_processing(dique)
@@ -650,12 +668,19 @@ func _test_pituacu_water_boundary(scene: PituacuEnvironment) -> void:
 	fishing.request_aim()
 	fishing.cast_power = game.get_rod_power() * 0.55
 	fishing._start_cast()
+	var splash := fishing.water_entry_splash
+	check(not splash.emitting, "Pituaçu leaves the emitter idle while the bait is airborne")
 	for i in range(600):
 		if fishing.current_phase != ArthurFishingFoundation.Phase.CAST:
 			break
 		fishing._process_cast(DT)
 	if not check(fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, "boundary test reaches water"):
 		return
+	check(splash.emitting and fishing._water_entry_splash_played, "Pituaçu emits as the cast crosses the lagoon edge")
+	check(is_equal_approx(splash.global_position.y, fishing.water_surface_y), "Pituaçu splash sits on the visible shoreline")
+	var domain := fishing.lure_water_domain
+	var entry := domain.to_local(splash.global_position)
+	check(Geometry2D.is_point_in_polygon(entry + Vector2.DOWN, domain.polygon), "Pituaçu splash is within the horizontal limits of fishable water")
 	fishing.lure_position = Vector2(fishing.lure_position.x, 1081.0)
 	fishing.lure_velocity = Vector2.ZERO
 	fishing._process_wait_with_reel(0.1, true)
@@ -768,11 +793,27 @@ func _catch_species(scene: Node, species_id: String, left: bool) -> void:
 		return
 	if fishing.use_flexible_line:
 		check(is_equal_approx(fishing.lure_position.y, fishing.water_surface_y), "line enters the water at the surface")
+		var splash := fishing.water_entry_splash
+		if check(splash != null, "Itacimirim has a water entry emitter"):
+			check(not fishing._water_entry_splash_played, "splash waits for the fishable boundary")
 		var line := fishing.fishing_line
 		var waiting_grip := fishing.equipment_rig.rod_grip.position
 		check(line.to_global(line.points[0]).distance_to(fishing.equipment_rig.get_rod_tip().global_position) < 0.1, "line stays attached when the rod changes to WAIT")
 		for tick in range(26):
 			fishing._process_wait_with_reel(DT, false)
+		if splash != null:
+			for tick in range(120):
+				if fishing._water_entry_splash_played or fishing.current_phase != ArthurFishingFoundation.Phase.WAIT:
+					break
+				fishing._process_wait_with_reel(DT, false)
+			if check(fishing._water_entry_splash_played and splash.emitting and splash.one_shot, "entering the fishable area starts a single burst"):
+				var entry_position := splash.global_position
+				var domain := fishing.lure_water_domain
+				var entry := domain.to_local(entry_position)
+				check(Geometry2D.is_point_in_polygon(entry + Vector2.DOWN, domain.polygon), "splash is next to fishable water")
+				check(not Geometry2D.is_point_in_polygon(entry + Vector2.UP, domain.polygon), "splash is aligned with the upper boundary")
+				fishing._process_wait_with_reel(DT, false)
+				check(splash.global_position.is_equal_approx(entry_position), "splash stays at the boundary as the lure sinks")
 		check(fishing.lure_position.y > fishing.water_surface_y and fishing.current_phase == ArthurFishingFoundation.Phase.WAIT, "line settles underwater in the waiting phase")
 		check(fishing.visual.sprite.animation == &"wait" and fishing.visual.sprite.frame == 0, "Arthur enters the waiting pose as the bait sinks")
 		check(fishing.equipment_rig.rod_grip.position.is_equal_approx(waiting_grip), "the rod grip stays steady as the bait sinks")

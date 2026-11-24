@@ -44,6 +44,7 @@ func _run() -> void:
 		check(TranslationServer.get_locale().begins_with("en"), "language restored in separate process")
 		check(is_equal_approx(AudioManager.get_preferred_level("Music"), 0.37), "music restored")
 		check(is_equal_approx(AudioManager.get_preferred_level("SFX"), 0.62), "effects restored")
+		check(is_equal_approx(FishingHaptics.intensity, 0.35), "controller vibration restored in a separate process")
 		check(GameState.money == 71, "preferences did not alter progress")
 		for bus: String in ["SFX", "Water", "Fish", "UI"]:
 			check(is_equal_approx(db_to_linear(AudioManager.get_bus_volume(bus)), 0.62), "effects bus restored: " + bus)
@@ -69,6 +70,12 @@ func _run() -> void:
 		check(main._options_panel.find_child("SFXVolume", true, false) != null, "effects control retained")
 		(main._options_panel.find_child("MusicVolume", true, false) as HSlider).value = 0.37
 		(main._options_panel.find_child("SFXVolume", true, false) as HSlider).value = 0.62
+		var vibration := main._options_panel.find_child("VibrationIntensity", true, false) as HSlider
+		check(is_equal_approx(vibration.value, FishingHaptics.DEFAULT_INTENSITY), "vibration slider starts at default intensity")
+		vibration.value = 0.0
+		check(is_zero_approx(FishingHaptics.intensity), "zero disables controller vibration")
+		vibration.value = 0.35
+		check(is_equal_approx(FishingHaptics.intensity, 0.35), "vibration slider applies the selected intensity")
 		await capture("01_options_pt.png")
 		language.select(1)
 		language.item_selected.emit(1)
