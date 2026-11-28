@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-24
+atualizado: 2026-11-28
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -188,3 +188,7 @@ A física da linha, a empunhadura de Arthur e a escala por espécie chegaram à 
 ## 24/11/2026 — Entrega Windows
 
 A versão desta data reúne o respingo e o som de entrada da isca, a vibração ajustável na mordida e na ruptura da linha e as transições de câmera nos três atos. A pasta jogável é TempoDePesca-Windows-20261124. Ver [[11 - Validação e Entrega Windows]].
+
+## 28/11/2026 — Ambientação subaquática e tela cheia
+
+Os três locais de pesca receberam bolhas com densidade própria. A abertura do jogo passou para tela cheia, e o teste de referência visual solicita uma janela com dimensões explícitas. Ver [[04 - Direção de Arte]], [[06 - UI-UX]] e [[11 - Validação e Entrega Windows]].

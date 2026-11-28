@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-24
+atualizado: 2026-11-28
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -71,3 +71,7 @@ O oceano do mapa tem ondulação suave de luminosidade em vista de topo. Um shad
 A ondulação do mapa ganhou mais contraste e cristas móveis com filetes curtos de espuma em tom claro próximo ao da água. A espuma acompanha as ondas e se atenua junto à costa.
 
 A partir da referência de água estilizada de GameIdea, a versão 2D passou a combinar ondas que se cruzam, variação irregular de direção e espuma em filamentos. O recorte do oceano e a opção de movimento reduzido continuam valendo.
+
+## Abertura no Windows
+
+O jogo inicia em tela cheia. A interface usa a resolução de referência de 1920 × 1080. O teste de referência visual abre em janela para reproduzir as dimensões escolhidas na captura.

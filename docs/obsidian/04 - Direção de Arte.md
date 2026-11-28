@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-24
+atualizado: 2026-11-28
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -58,3 +58,7 @@ Artes experimentais da margem de Pituaçu e materiais de impressão locais não 
 - Pituaçu: reflexos e ondulações acompanham os pedalinhos na lagoa, usando as texturas existentes e efeitos nativos do Godot.
 - Loja do Gerson: os materiais das imagens aproximam o brilho, o contraste e a saturação do retrato, cenário e itens. A apresentação do catálogo usa divisórias discretas e conserva espaço para mensagens sem deslocar os controles.
 - Mapa regional: a arte original recebe água em vista de topo com ondulações que se cruzam e espuma nas cristas. A máscara protege o litoral e a moldura. Ver [[06 - UI-UX]].
+
+## Bolhas subaquáticas
+
+Pequenas bolhas translúcidas sobem de pontos distribuídos pelo leito e desaparecem aos poucos. Os três atos compartilham a mesma textura radial gerada no Godot. O Dique usa até 12 partículas, Itacimirim usa 6, mais lentas e com um leve tom azulado, e Pituaçu usa 8.

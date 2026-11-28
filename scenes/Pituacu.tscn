@@ -1,7 +1,8 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scripts/PituacuEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/PituacuLagoonSurface.gd" id="lagoon_surface_motion"]
+[ext_resource type="PackedScene" path="res://scenes/UnderwaterBubbles.tscn" id="underwater_bubbles"]
 [ext_resource type="Script" path="res://scripts/PituacuSurfaceLife.gd" id="surface_life"]
 [ext_resource type="Script" path="res://scripts/PituacuTreeWind.gd" id="tree_wind"]
 [ext_resource type="Shader" path="res://shaders/pituacu_day_sky.gdshader" id="day_sky"]
@@ -159,6 +160,10 @@ script = ExtResource("vegetation")
 [node name="Rochas" type="Node2D" parent="Underwater/NearBed"]
 show_behind_parent = true
 script = ExtResource("rochas")
+
+[node name="UnderwaterBubbles" parent="Underwater" instance=ExtResource("underwater_bubbles")]
+amount = 8
+emission_points = PackedVector2Array(950, 1380, 1000, 1425, 1240, 1370, 1480, 1415, 1540, 1375, 1800, 1430, 1870, 1385, 2140, 1395, 2380, 1420, 2460, 1375, 2750, 1405, 3040, 1370, 3090, 1415)
 
 [node name="CardumesOrnamentais" type="Node2D" parent="Underwater"]
 

@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-24
+atualizado: 2026-11-28
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. A entrega de 24/11/2026 substitui o ZIP de 20/11 no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. A entrega de 28/11/2026 substitui o ZIP de 24/11 no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -177,3 +177,9 @@ A pasta jogável TempoDePesca-Windows-20261120-r2 e o ZIP de 752.832.090 bytes f
 No mesmo perfil isolado, a versão de 20/11 r2 criou uma partida e a retomou em outro processo. O pacote de 24/11 apresentou Novo Jogo, Ato I e saldo inicial, com Continuar e Mapas ocultos. O executável entregue em D:\Tempo de Pesca também iniciou com os valores iniciais nesse perfil. Em teste separado, a versão de 24/11 retomou seu próprio progresso. O teste do pacote carregou os três mapas e abriu a loja em cada um. Na abertura e no teste da primeira partida, o Godot indicou um recurso ainda em uso ao encerrar.
 
 No projeto, RunAct3 passou nos modos principal, retomada e conclusão. CastAudioProbe passou nos três atos e UIFinalReview passou na gravação e na leitura das preferências. Esta rodada foi automatizada, sem aferição física da vibração. A pasta jogável e as duas cópias do ZIP foram conferidas por hash. A leitura integral do ZIP de 752.837.485 bytes passou sem indícios de credenciais. SHA-256 do pacote: 3e068097c68ee37b130f60fbe48cba1f2d2c8c1f907c01f3f8b34f294162799e.
+
+## 28/11/2026 — Pacote Windows com bolhas subaquáticas e tela cheia
+
+Em um perfil isolado, o pacote de 24/11 gravou uma partida. No mesmo perfil, a exportação de 28/11 apresentou Novo Jogo, Ato I e saldo zero, com Continuar e Mapas ocultos. O novo executável também iniciou com os valores iniciais. Em seguida, a nova versão salvou e retomou sua própria partida em outro processo.
+
+O teste do pacote carregou os três mapas, verificou a emissão de bolhas em pontos do leito e abriu a loja de cada ato. A configuração de tela cheia foi conferida no pacote em modo headless. O teste dos mapas registrou dois recursos ainda em uso ao encerrar. A pasta jogável TempoDePesca-Windows-20261128 e o ZIP de 752.838.744 bytes foram conferidos após a cópia para D:\Tempo de Pesca. SHA-256 do ZIP: a9822c3ab3118060b85855a45b3e885beea3de4890beee1bb2925d678bdd6abc.

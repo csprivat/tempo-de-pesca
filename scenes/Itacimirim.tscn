@@ -1,7 +1,8 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="Script" path="res://scripts/ItacimirimEnvironment.gd" id="1_environment"]
 [ext_resource type="Script" path="res://scripts/ItacimirimOceanSurface.gd" id="ocean_surface_motion"]
+[ext_resource type="PackedScene" path="res://scenes/UnderwaterBubbles.tscn" id="underwater_bubbles"]
 [ext_resource type="Script" path="res://scripts/ArthurGroundController.gd" id="2_controller"]
 [ext_resource type="Script" path="res://scripts/ItacimirimGroundShadow.gd" id="ground_shadow"]
 [ext_resource type="PackedScene" path="res://scenes/ArthurAct2Visual.tscn" id="3_visual"]
@@ -145,6 +146,13 @@ mouse_filter = 2
 
 [node name="SeabedVegetation" type="Node2D" parent="Underwater"]
 script = ExtResource("15_vegetation_script")
+
+[node name="UnderwaterBubbles" parent="Underwater" instance=ExtResource("underwater_bubbles")]
+self_modulate = Color(0.84, 0.96, 1, 0.88)
+amount = 6
+emission_points = PackedVector2Array(1130, 1330, 1190, 1365, 1490, 1335, 1680, 1395, 1740, 1350, 2070, 1365, 2260, 1390, 2490, 1340, 2570, 1380, 2730, 1355)
+initial_velocity_min = 15.0
+initial_velocity_max = 23.0
 
 [node name="FutureGameplayPlane" type="Node2D" parent="Underwater"]
 position = Vector2(0, 860)

@@ -17,7 +17,7 @@ try {
         $env:APPDATA = Join-Path $runDir 'profile'
         $env:LOCALAPPDATA = $env:APPDATA
         New-Item -ItemType Directory -Force -Path $env:APPDATA | Out-Null
-        $arguments = @('--rendering-method','gl_compatibility','--audio-driver','Dummy','--path',('"' + $projectDir + '"'),'--resolution',"${width}x${height}",'--fixed-fps','60','res://tests/VisualReference.tscn','--quit-after','1200','--',"$width","$height",$Label)
+        $arguments = @('--rendering-method','gl_compatibility','--audio-driver','Dummy','--path',('"' + $projectDir + '"'),'--windowed','--resolution',"${width}x${height}",'--fixed-fps','60','res://tests/VisualReference.tscn','--quit-after','1200','--',"$width","$height",$Label)
         if ($Headless) { $arguments = @('--headless') + $arguments }
         $arguments -join ' ' | Set-Content (Join-Path $runDir 'command.txt')
         $process = Start-Process -FilePath $GodotPath -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runDir 'stdout.log') -RedirectStandardError (Join-Path $runDir 'stderr.log')
