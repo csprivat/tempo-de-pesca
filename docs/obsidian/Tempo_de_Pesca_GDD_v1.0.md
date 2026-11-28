@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-15
+atualizado: 2026-11-28
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -8,9 +8,13 @@ status: documentação consolidada
 
 Revisão documental 2 — 04/11/2026. O nome de arquivo v1.0 foi preservado para os links existentes; não é o número da versão distribuída do jogo. Substitui a consolidação limitada ao ATO I de 18/08/2026. O texto anterior integral está em Histórico documental.
 
+## Edição de referência de 28/11/2026
+
+A edição Windows de referência é b88e0b1. Os três atos incluem bolhas subaquáticas, transições de câmera, respingo e áudio de entrada da isca. A loja reúne compra e equipagem. A vibração do controle é ajustável. A primeira abertura de cada exportação inicia uma partida própria. Para recuperar o material original, exportar e verificar o jogo, use [[13 - Reconstrução e Salvaguarda]].
+
 ## Revisão de 15/11/2026
 
-Documentação passa a ser revisada e atualizada em cada commit. O acabamento atual inclui água animada nos três cenários, folhagem de Pituaçu, loja do Gerson, temperamentos de peixes nas margens e nuvens independentes em Itacimirim. Detalhes e limites nas notas [[03 - Mecânica de Pesca]], [[04 - Direção de Arte]], [[06 - UI-UX]], [[11 - Validação e Entrega Windows]] e [[12 - Histórico e Fontes]]. O pacote Windows distribuído ainda corresponde a uma revisão anterior do código.
+Documentação passa a ser revisada e atualizada em cada commit. O acabamento atual inclui água animada nos três cenários, folhagem de Pituaçu, loja do Gerson, temperamentos de peixes nas margens e nuvens independentes em Itacimirim. Detalhes e limites nas notas [[03 - Mecânica de Pesca]], [[04 - Direção de Arte]], [[06 - UI-UX]], [[11 - Validação e Entrega Windows]] e [[12 - Histórico e Fontes]]. Em 15/11, o pacote disponível ainda correspondia a uma revisão anterior do código.
 
 ## Visão e princípios
 

@@ -183,3 +183,11 @@ No projeto, RunAct3 passou nos modos principal, retomada e conclusão. CastAudio
 Em um perfil isolado, o pacote de 24/11 gravou uma partida. No mesmo perfil, a exportação de 28/11 apresentou Novo Jogo, Ato I e saldo zero, com Continuar e Mapas ocultos. O novo executável também iniciou com os valores iniciais. Em seguida, a nova versão salvou e retomou sua própria partida em outro processo.
 
 O teste do pacote carregou os três mapas, verificou a emissão de bolhas em pontos do leito e abriu a loja de cada ato. A configuração de tela cheia foi conferida no pacote em modo headless. O teste dos mapas registrou dois recursos ainda em uso ao encerrar. A pasta jogável TempoDePesca-Windows-20261128 e o ZIP de 752.838.744 bytes foram conferidos após a cópia para D:\Tempo de Pesca. SHA-256 do ZIP: a9822c3ab3118060b85855a45b3e885beea3de4890beee1bb2925d678bdd6abc.
+
+## 28/11/2026 — Ensaio de reconstrução do zero
+
+Os fontes da revisão b88e0b1 foram extraídos para uma pasta vazia, incluindo recursos de produção, plugin de perfil Windows e testes. O Godot 4.7.1 importou os recursos sem aproveitar o cache do editor e gerou um novo EXE e PCK usando o template oficial Windows x86_64. O executável iniciou com os valores padrão. No pacote reconstruído, WindowsSaveProfileProbe confirmou a partida nova e a retomada em outro processo. O teste dos mapas abriu a loja nos três atos e verificou os emissores de bolhas e a configuração de tela cheia. Ao encerrar esse teste, o Godot registrou quatro instâncias e dois recursos ainda em uso. No projeto restaurado, Act3Integration passou nos modos principal, retomada e conclusão. A rodada foi automatizada, sem revisão humana de imagem, áudio e controle.
+
+Em um armazenamento LFS vazio, o ZIP original foi recuperado do GitHub. A leitura integral e o SHA-256 coincidiram com a entrega registrada acima. Os arquivos de licença e o LEIA-ME também conferiram. A exportação do ensaio foi usada apenas para validar o procedimento. Ver [[13 - Reconstrução e Salvaguarda]].
+
+Um clone independente da revisão de referência, obtido diretamente do repositório privado, passou pela verificação de integridade dos objetos Git. O pacote LFS foi verificado separadamente. Após o ensaio, o clone, os fontes extraídos, os caches, os perfis de partida, a exportação temporária e os logs foram removidos.

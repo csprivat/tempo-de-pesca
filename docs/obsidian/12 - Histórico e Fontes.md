@@ -192,3 +192,7 @@ A versão desta data reúne o respingo e o som de entrada da isca, a vibração 
 ## 28/11/2026 — Ambientação subaquática e tela cheia
 
 Os três locais de pesca receberam bolhas com densidade própria. A abertura do jogo passou para tela cheia, e o teste de referência visual solicita uma janela com dimensões explícitas. Ver [[04 - Direção de Arte]], [[06 - UI-UX]] e [[11 - Validação e Entrega Windows]].
+
+## 28/11/2026 — Salvaguarda do projeto
+
+A revisão de referência é b88e0b1. O índice do cofre, o GDD e a arquitetura passaram a apontar para [[13 - Reconstrução e Salvaguarda]]. O manual identifica os insumos originais, a ferramenta e o template, as etapas de recuperação do pacote publicado e de exportação pelos fontes, os testes de aceite e o procedimento de cópia privada independente. A comprovação do ensaio está em [[11 - Validação e Entrega Windows]].

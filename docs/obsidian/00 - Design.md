@@ -1,12 +1,14 @@
 ---
-atualizado: 2026-11-04
+atualizado: 2026-11-28
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
 
 # Tempo de Pesca — índice e estado atual
 
-Atualização de 04/11/2026. Presente de Cristian S. Privat para Arthur, que completa 15 anos em janeiro de 2027. Jogo de pesca e aventura 2.5D sobre crescimento e memórias em locais da Bahia.
+Referência de reconstrução de 28/11/2026. Comece por [[13 - Reconstrução e Salvaguarda]] para recuperar o jogo em outro computador.
+
+Presente de Cristian S. Privat para Arthur, que completa 15 anos em janeiro de 2027. Jogo de pesca e aventura 2.5D sobre crescimento e memórias em locais da Bahia.
 
 ## Estado do produto
 
@@ -30,6 +32,7 @@ O antigo MVP de um único ato foi superado. O foco confirmado é Windows x64. Os
 | [[09 - Passe de Hierarquia Visual]] | Diretrizes de manutenção visual |
 | [[10 - Economia e Equipamentos]] | Preços, venda e progressão |
 | [[11 - Validação e Entrega Windows]] | Evidências, limites, pacote e salvamento |
+| [[13 - Reconstrução e Salvaguarda]] | Recuperação do original, fontes, dependências, exportação e aceite |
 | [[12 - Histórico e Fontes]] | Cronologia, fontes e decisões substituídas |
 | [[Doc - ATO III/Tempo de Pesca - ATO III - Pituaçu]] | Conteúdo e encerramento de Pituaçu |
 
