@@ -276,6 +276,7 @@ func _build_presentation() -> void:
 		button.focus_entered.connect(_move_focus_marker.bind(button))
 	_new_game_confirmation = ConfirmationDialog.new()
 	UISkin.exit_confirmation(_new_game_confirmation, true)
+	UISkin.menu_icon(_new_game_confirmation.get_ok_button(), preload("res://assets/shared/ui/icons/new_game_v1.svg"), 22)
 	_new_game_confirmation.title = tr("new_game")
 	_new_game_confirmation.dialog_text = tr("ui_replace_save")
 	_new_game_confirmation.ok_button_text = tr("new_game")
@@ -321,7 +322,7 @@ func _build_options() -> void:
 	var heading := Label.new()
 	heading.text = tr("options")
 	heading.set_meta("translation_key", "options")
-	UISkin.title(heading)
+	UISkin.menu_title(heading)
 	content.add_child(heading)
 	for bus: String in ["Music", "SFX"]:
 		var audio_label := Label.new()
@@ -376,6 +377,7 @@ func _build_options() -> void:
 	var close := Button.new()
 	close.name = "CloseOptions"
 	close.text = tr("back")
+	UISkin.menu_icon(close, UISkin.MENU_BACK_ICON, 22)
 	close.set_meta("translation_key", "back")
 	close.pressed.connect(_close_options)
 	content.add_child(close)

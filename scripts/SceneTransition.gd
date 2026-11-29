@@ -40,7 +40,7 @@ func _ready() -> void:
 	UISkin.place(label, Rect2(-200, 70, 400, 50))
 	_loader.hide()
 	_error_panel = PanelContainer.new()
-	_error_panel.theme = UISkin.THEME
+	_error_panel.theme = UISkin.menu_theme()
 	_shade.add_child(_error_panel)
 	_error_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_error_panel.offset_left = -340
@@ -55,6 +55,7 @@ func _ready() -> void:
 	body.add_child(message)
 	var back := Button.new()
 	back.text = tr("back")
+	UISkin.menu_icon(back, UISkin.MENU_BACK_ICON)
 	back.pressed.connect(_dismiss_error)
 	body.add_child(back)
 	_error_panel.hide()

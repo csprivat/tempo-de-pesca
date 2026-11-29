@@ -112,12 +112,16 @@ func _build_presentation() -> void:
 	dialogue.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UISkin.place(dialogue, Rect2(64, 140, 372, 220))
 	advance = Button.new()
-	advance.text = "Continuar  ›"
+	advance.theme = UISkin.menu_theme()
+	UISkin.menu_icon(advance, UISkin.MENU_NEXT_ICON)
+	advance.text = tr("continue")
 	canvas.add_child(advance)
 	UISkin.place(advance, Rect2(1394, 950, 318, 60))
 	advance.pressed.connect(request_advance)
 	var skip := Button.new()
-	skip.text = "Pular cena"
+	skip.theme = UISkin.menu_theme()
+	UISkin.menu_icon(skip, UISkin.MENU_NEXT_ICON, 20)
+	skip.text = tr("skip")
 	canvas.add_child(skip)
 	UISkin.place(skip, Rect2(1640, 42, 205, 48))
 	skip.pressed.connect(finish)
@@ -214,7 +218,7 @@ func _show_dialogue(index: int) -> void:
 	motion.tween_property(portrait, "scale", Vector2.ONE * 1.018, 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	dialogue.text = LINES[dialogue_index]
 	Motion.reveal_text(dialogue, 0.3)
-	advance.text = "Continuar  ›"
+	advance.text = tr("continue")
 	advance.grab_focus()
 
 func _on_video_finished() -> void:

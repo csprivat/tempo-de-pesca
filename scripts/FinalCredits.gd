@@ -148,6 +148,8 @@ func _build() -> void:
 	scroll_text.position = Vector2(0, clip.size.y)
 	scroll_text.size = Vector2(570, 1)
 	var skip := Button.new()
+	skip.theme = UISkin.menu_theme()
+	UISkin.menu_icon(skip, UISkin.MENU_NEXT_ICON, 17)
 	skip.text = "Pular créditos"
 	skip.add_theme_font_size_override("font_size", 17)
 	canvas.add_child(skip)

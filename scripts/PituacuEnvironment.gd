@@ -46,8 +46,8 @@ func _ready() -> void:
 	ambience.volume_db = -6.0
 	add_child(ambience)
 	var panel := $Celebration/Panel as Panel
-	panel.theme = UISkin.THEME
-	panel.add_theme_stylebox_override("panel", UISkin.box(0.82))
+	panel.theme = UISkin.menu_theme()
+	panel.add_theme_stylebox_override("panel", UISkin.menu_panel())
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	panel.offset_left = -832
 	panel.offset_right = 832
@@ -56,7 +56,7 @@ func _ready() -> void:
 	_reward_effect = UISkin.reward_effect(panel, Vector2(80, 105))
 	_celebration_title = Label.new()
 	_celebration_title.text = tr("ui_act3_complete")
-	UISkin.title(_celebration_title, 36)
+	UISkin.menu_title(_celebration_title, 36)
 	panel.add_child(_celebration_title)
 	UISkin.place(_celebration_title, Rect2(160, 16, 1340, 48))
 	var text := $Celebration/Panel/Text as Label
@@ -66,6 +66,7 @@ func _ready() -> void:
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var button := $Celebration/Panel/Continue as Button
 	button.text = tr("continue")
+	UISkin.menu_icon(button, UISkin.MENU_PLAY_ICON)
 	UISkin.place(button, Rect2(1280, 180, 340, 56))
 	for layer: Sprite2D in [
 		sky,

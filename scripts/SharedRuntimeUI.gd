@@ -320,23 +320,23 @@ func _build_visual_identity() -> void:
 	_hud_bait_label.offset_bottom = 88
 	_hud_bait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_refresh_hud_bait()
-	pause_menu.theme = UISkin.THEME
+	pause_menu.theme = UISkin.menu_theme()
 	shop_panel.theme = UISkin.THEME
-	UISkin.scrim(pause_menu)
+	UISkin.scrim(pause_menu, UISkin.MENU_SCRIM)
 	UISkin.scrim(shop_panel)
-	UISkin.title($PauseUI/PauseMenu/Panel/Margin/VBox/Title)
-	for button: Button in [resume_button, maps_button]:
-		UISkin.secondary(button)
+	var pause_panel := $PauseUI/PauseMenu/Panel as PanelContainer
+	var panel_style := UISkin.menu_panel()
+	panel_style.bg_color.a = 0.97
+	pause_panel.add_theme_stylebox_override("panel", panel_style)
+	UISkin.menu_title($PauseUI/PauseMenu/Panel/Margin/VBox/Title, 46)
 	var pause_shop := Button.new()
 	pause_shop.name = "ShopFromPause"
 	pause_shop.text = tr("shop")
-	UISkin.secondary(pause_shop)
 	pause_shop.pressed.connect(_open_shop_from_pause)
 	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(pause_shop)
 	_how_to_button = Button.new()
 	_how_to_button.name = "HowToPlayButton"
 	_how_to_button.text = "How to Play" if TranslationServer.get_locale().begins_with("en") else "Como Jogar"
-	UISkin.secondary(_how_to_button)
 	_how_to_button.pressed.connect(_open_how_to_play)
 	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(_how_to_button)
 	_how_to_guide = preload("res://scripts/HowToPlay.gd").new()
@@ -345,11 +345,25 @@ func _build_visual_identity() -> void:
 	var quit_button := Button.new()
 	quit_button.name = "QuitGameButton"
 	quit_button.text = tr("quit")
-	UISkin.secondary(quit_button)
 	quit_button.pressed.connect(_request_quit_game)
 	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(quit_button)
+	var pause_actions: Array[Button] = [resume_button, maps_button, pause_shop, _how_to_button, quit_button]
+	var pause_icons: Array[Texture2D] = [
+		UISkin.MENU_PLAY_ICON, preload("res://assets/shared/ui/icons/maps_v1.svg"),
+		preload("res://assets/shared/ui/icons/shop_v1.svg"),
+		preload("res://assets/shared/ui/icons/how_to_play_v1.svg"), UISkin.MENU_EXIT_ICON,
+	]
+	for index in range(pause_actions.size()):
+		var action := pause_actions[index]
+		UISkin.menu_command(action)
+		UISkin.menu_icon(action, pause_icons[index], 28)
+		action.custom_minimum_size.y = 62
+		var focus := action.get_theme_stylebox("focus").duplicate() as StyleBoxFlat
+		focus.border_width_left = 3
+		focus.border_color = UISkin.MENU_COMMAND_ACCENT
+		action.add_theme_stylebox_override("focus", focus)
 	_quit_confirmation = ConfirmationDialog.new()
-	UISkin.exit_confirmation(_quit_confirmation)
+	UISkin.exit_confirmation(_quit_confirmation, true)
 	_quit_confirmation.process_mode = Node.PROCESS_MODE_ALWAYS
 	_quit_confirmation.confirmed.connect(_quit_game)
 	_quit_confirmation.canceled.connect(AudioManager.play_ui_click)
@@ -498,6 +512,8 @@ func _refresh_shop() -> void:
 		var owned: bool = _game_state.has_rod(rod_id)
 		var price := int(EquipmentRegistry.get_rod_entry(rod_id).get("price", 0))
 		var affordable: bool = _game_state.money >= price
+		var icon := UISkin.MENU_LOCK_ICON if price <= 0 else UISkin.MENU_COINS_ICON
+		UISkin.menu_icon(button, UISkin.MENU_PLAY_ICON if owned else icon, 20)
 		button.disabled = equipped or (not owned and (price <= 0 or not affordable))
 		if equipped:
 			button.text = tr("equipped")
@@ -523,6 +539,8 @@ func _refresh_bait_button(button: Button, bait_id: String) -> void:
 	var owned: bool = _game_state.has_bait(bait_id)
 	var offered: bool = _game_state.is_bait_offered(bait_id)
 	var price := int(_game_state.BAIT_PRICES.get(bait_id, 0))
+	var icon := UISkin.MENU_COINS_ICON if offered else UISkin.MENU_LOCK_ICON
+	UISkin.menu_icon(button, UISkin.MENU_PLAY_ICON if owned else icon, 20)
 	button.disabled = _game_state.current_bait == bait_id or (not owned and (not offered or _game_state.money < price))
 	if _game_state.current_bait == bait_id:
 		button.text = tr("equipped")

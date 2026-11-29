@@ -51,9 +51,8 @@ func build(ui: SharedRuntimeUI) -> void:
 	canvas.add_child(panel)
 	var panel_x := 865.0 if has_art else (DESIGN_SIZE.x - 1023.0) * 0.5
 	UISkin.place(panel, Rect2(panel_x, 32, 1023, 1016))
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.047, 0.060, 0.046, 0.24 if has_art else 0.96)
-	style.set_corner_radius_all(UISkin.CORNER_RADIUS)
+	var style := UISkin.menu_panel()
+	style.bg_color = Color(UISkin.MENU_COMMAND_INK, 0.68 if has_art else 0.96)
 	style.content_margin_left = 28
 	style.content_margin_right = 28
 	style.content_margin_top = 24
@@ -67,22 +66,30 @@ func build(ui: SharedRuntimeUI) -> void:
 	body.add_child(header)
 	ui.shop_title_label.reparent(header)
 	ui.shop_title_label.text = tr("ui_gerson_shop")
-	UISkin.title(ui.shop_title_label, 42)
+	UISkin.menu_title(ui.shop_title_label, 42)
 	ui.shop_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	ui.shop_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui.shop_balance_label.reparent(header)
 	ui.shop_balance_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ui.close_shop_button.reparent(header)
 	UISkin.secondary(ui.close_shop_button)
+	UISkin.menu_icon(ui.close_shop_button, UISkin.MENU_BACK_ICON, 22)
 	var tab_row := HBoxContainer.new()
 	tab_row.add_theme_constant_override("separation", 12)
 	body.add_child(tab_row)
+	var tab_icons: Array[Texture2D] = [
+		preload("res://assets/shared/ui/icons/hook_v1.svg"),
+		preload("res://assets/shared/ui/icons/rod_v1.svg"),
+		UISkin.MENU_COINS_ICON,
+	]
 	for key: String in ["equipment_baits", "equipment_rods", "ui_shop_sell_tab"]:
 		var button := Button.new()
 		button.text = tr(key)
 		button.toggle_mode = true
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UISkin.secondary(button)
+		UISkin.menu_icon(button, tab_icons[tabs.size()], 22)
 		button.theme_type_variation = &"ShopTab"
 		button.pressed.connect(select_tab.bind(tabs.size()))
 		tab_row.add_child(button)
@@ -118,7 +125,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		content.add_child(details)
-		UISkin.title(_add_label(details, tr("bait_" + bait_id), 30), 30)
+		UISkin.menu_title(_add_label(details, tr("bait_" + bait_id), 30), 30)
 		var description_key := "ui_shop_bait_" + bait_id
 		var description := tr(description_key)
 		if description != description_key:
@@ -137,7 +144,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(details)
-		UISkin.title(_add_label(details, String(rod.display_name), 30), 30)
+		UISkin.menu_title(_add_label(details, String(rod.display_name), 30), 30)
 		_add_label(details, tr("ui_rod_level_%d" % int(rod.level)), 22)
 		var button := Button.new()
 		button.name = String(rod.id)
@@ -152,6 +159,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	ui.inventory_list.scroll_active = true
 	ui.inventory_value_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ui.sell_all_button.custom_minimum_size.y = 60
+	UISkin.menu_icon(ui.sell_all_button, tab_icons[2], 22)
 	ui.sell_all_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	pager = HBoxContainer.new()
 	pager.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -161,6 +169,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	previous_page.text = tr("ui_shop_page_previous")
 	previous_page.custom_minimum_size.y = 48
 	UISkin.secondary(previous_page)
+	UISkin.menu_icon(previous_page, UISkin.MENU_BACK_ICON, 20)
 	previous_page.pressed.connect(_turn_page.bind(-1))
 	pager.add_child(previous_page)
 	page_number = _add_label(pager, "", 22)
@@ -170,6 +179,8 @@ func build(ui: SharedRuntimeUI) -> void:
 	next_page.text = tr("ui_shop_page_next")
 	next_page.custom_minimum_size.y = 48
 	UISkin.secondary(next_page)
+	UISkin.menu_icon(next_page, UISkin.MENU_NEXT_ICON, 20)
+	next_page.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	next_page.pressed.connect(_turn_page.bind(1))
 	pager.add_child(next_page)
 	ui.shop_feedback_label.reparent(body)
@@ -292,32 +303,24 @@ func _art_grade(gain: float, contrast: float, saturation: float, shadow_lift: fl
 	return grade
 
 func _shop_theme() -> Theme:
-	var local_theme := UISkin.THEME.duplicate() as Theme
-	for type: StringName in [&"Button", &"SecondaryButton"]:
-		for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
-			var style := local_theme.get_stylebox(state, type).duplicate() as StyleBoxFlat
-			style.border_color = Color("a88658") if state != &"focus" else Color("f5e0ab")
-			if state == &"disabled":
-				style.bg_color = Color(0.13, 0.17, 0.14, 0.78)
-				style.border_color = Color("666450")
-			elif type == &"SecondaryButton" and state != &"focus":
-				style.bg_color = Color("333b2c") if state != &"normal" else Color(0.12, 0.15, 0.12, 0.76)
-			local_theme.set_stylebox(state, type, style)
+	var local_theme := UISkin.menu_theme().duplicate() as Theme
 	local_theme.set_type_variation(&"ShopTab", &"SecondaryButton")
 	var tab := StyleBoxFlat.new()
 	tab.set_corner_radius_all(UISkin.CORNER_RADIUS)
-	tab.bg_color = Color(0.13, 0.16, 0.12, 0.42)
-	tab.border_color = Color("806746")
+	tab.bg_color = Color(UISkin.MENU_CONTROL, 0.65)
+	tab.border_color = Color(UISkin.MENU_MUTED, 0.25)
 	tab.border_width_bottom = 1
+	tab.content_margin_left = 16
+	tab.content_margin_right = 16
 	local_theme.set_stylebox(&"normal", &"ShopTab", tab)
 	var selected := tab.duplicate() as StyleBoxFlat
-	selected.bg_color = Color("484330")
-	selected.border_color = Color("d9b66f")
+	selected.bg_color = UISkin.MENU_CONTROL.lightened(0.13)
+	selected.border_color = UISkin.MENU_COMMAND_ACCENT
 	selected.border_width_bottom = 3
 	local_theme.set_stylebox(&"pressed", &"ShopTab", selected)
 	local_theme.set_stylebox(&"hover_pressed", &"ShopTab", selected)
 	var rule := StyleBoxLine.new()
-	rule.color = Color(0.74, 0.62, 0.42, 0.55)
+	rule.color = Color(UISkin.MENU_MUTED, 0.35)
 	local_theme.set_stylebox(&"separator", &"HSeparator", rule)
 	return local_theme
 
@@ -327,7 +330,7 @@ func _card(parent: Control, height: float) -> HBoxContainer:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color.TRANSPARENT
 	style.set_corner_radius_all(UISkin.CORNER_RADIUS)
-	style.border_color = Color(0.74, 0.62, 0.42, 0.38)
+	style.border_color = Color(UISkin.MENU_MUTED, 0.23)
 	style.border_width_bottom = 1
 	style.content_margin_left = 20
 	style.content_margin_right = 20

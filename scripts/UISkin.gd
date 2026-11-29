@@ -16,6 +16,12 @@ const MENU_TEXT := Color("f1eee8")
 const MENU_ACCENT := Color("e98a64")
 const MENU_SCRIM := Color(0.07, 0.08, 0.09, 0.74)
 static var _menu_theme: Theme
+const MENU_PLAY_ICON := preload("res://assets/shared/ui/icons/play_v1.svg")
+const MENU_BACK_ICON := preload("res://assets/shared/ui/icons/back_v1.svg")
+const MENU_NEXT_ICON := preload("res://assets/shared/ui/icons/next_v1.svg")
+const MENU_EXIT_ICON := preload("res://assets/shared/ui/icons/exit_v1.svg")
+const MENU_COINS_ICON := preload("res://assets/shared/ui/icons/coins_v1.svg")
+const MENU_LOCK_ICON := preload("res://assets/shared/ui/icons/lock_v1.svg")
 const PLUG_ART := "res://assets/acts/act_2/equipment/fishing/midwater_plug_right_v1.png"
 const HOOK_ART := "res://assets/acts/act_2/equipment/fishing/universal_hook_v1.png"
 const BAIT_ART := {
@@ -75,9 +81,11 @@ static func exit_confirmation(dialog: ConfirmationDialog, menu_style: bool = fal
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var confirm := dialog.get_ok_button()
+	menu_icon(confirm, MENU_EXIT_ICON, 22)
 	confirm.add_theme_font_size_override("font_size", 24)
 	confirm.custom_minimum_size = Vector2(220, 52)
 	secondary(dialog.get_cancel_button(), 24)
+	menu_icon(dialog.get_cancel_button(), MENU_BACK_ICON, 22)
 	dialog.get_cancel_button().custom_minimum_size = Vector2(180, 52)
 
 static func item_texture(path: String) -> Texture2D:
@@ -207,6 +215,12 @@ static func menu_command(button: Button) -> void:
 	button.add_theme_font_override("font", THEME.get_font("font", "Button"))
 	button.add_theme_font_size_override("font_size", 28)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+static func menu_icon(button: Button, icon: Texture2D, width: int = 26) -> void:
+	button.icon = icon
+	button.expand_icon = false
+	button.add_theme_constant_override("icon_max_width", width)
+	button.add_theme_constant_override("h_separation", 14)
 
 static func menu_command_text(label: Label, font_size: int, color: Color = MENU_TEXT) -> void:
 	label.add_theme_font_override("font", THEME.get_font("font", "Button"))

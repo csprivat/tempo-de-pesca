@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -75,3 +75,7 @@ A partir da referência de água estilizada de GameIdea, a versão 2D passou a c
 ## Abertura no Windows
 
 O jogo inicia em tela cheia. A interface usa a resolução de referência de 1920 × 1080. O teste de referência visual abre em janela para reproduzir as dimensões escolhidas na captura.
+
+## Ícones de ação
+
+Os botões de voltar e avançar compartilham símbolos no menu, mapa e cenas narrativas. A loja identifica iscas e varas por ícones, e o saldo usa o símbolo de moedas. As confirmações e os painéis de conclusão adotam o tema do menu. Os rótulos continuam identificando as ações junto aos símbolos.

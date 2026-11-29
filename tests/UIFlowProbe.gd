@@ -51,9 +51,9 @@ func _run() -> void:
 	intro.set_process(false)
 	check(intro._continue.has_focus(), "intro primary action receives focus")
 	intro._process(20.0)
-	check(intro.current_scene == 1, "intro automatic progression")
+	check(intro.current_scene == 0, "intro waits for confirmation after revealing text")
 	intro._show_scene(0)
-	for index in range(4):
+	for index in range(intro.PASSAGES.size()):
 		check(intro.current_scene == index, "intro passage order")
 		intro._continue.pressed.emit()
 		check(intro.text_label.visible_characters == intro.text_label.get_total_character_count(), "confirm reveals full text before advancing")

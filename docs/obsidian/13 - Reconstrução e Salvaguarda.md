@@ -1,12 +1,12 @@
 ---
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 ---
 # Reconstrução e salvaguarda
 
-Comece aqui se o computador de desenvolvimento tiver sido perdido. Uma pessoa autorizada precisa de acesso de leitura ao repositório privado **csprivat/tempo-de-pesca**. O repositório guarda o projeto editável, inclusive arte, áudio, fontes, fotos e vídeo dos créditos. O cofre Obsidian fica em `docs/obsidian` no mesmo repositório. A revisão de referência para este procedimento é **b88e0b119cc87817f29a904a3655b756897d905c**, entrega Windows de 28/11/2026.
+Comece aqui se o computador de desenvolvimento tiver sido perdido. Uma pessoa autorizada precisa de acesso de leitura ao repositório privado **csprivat/tempo-de-pesca**. O repositório guarda o projeto editável, inclusive arte, áudio, fontes, fotos e vídeo dos créditos. O cofre Obsidian fica em `docs/obsidian` no mesmo repositório. A revisão de referência para este procedimento é **windows-2026-11-29**, entrega Windows de 29/11/2026.
 
-Há duas formas de recuperação. Para entregar ao Arthur exatamente a edição de 28/11, recupere o ZIP publicado. Para voltar a desenvolver ou produzir um executável novo, restaure os fontes dessa revisão. Cada nova exportação gera um identificador de partida próprio, portanto seu pacote e seu hash podem diferir do original mesmo usando o mesmo código.
+Há duas formas de recuperação. Para entregar ao Arthur exatamente a edição de 29/11, recupere o ZIP publicado. Para voltar a desenvolver ou produzir um executável novo, restaure os fontes dessa revisão. Cada nova exportação gera um identificador de partida próprio, portanto seu pacote e seu hash podem diferir do original mesmo usando o mesmo código.
 
 ## 1. Recuperar o repositório e conferir a versão publicada
 
@@ -14,14 +14,14 @@ Em um Windows x64 com Git e Git LFS instalados, abra o PowerShell em uma pasta v
 
 ```powershell
 $base = (Get-Location).Path
-$rev = 'b88e0b119cc87817f29a904a3655b756897d905c'
+$rev = 'windows-2026-11-29'
 git clone https://github.com/csprivat/tempo-de-pesca.git repositorio
 if ($LASTEXITCODE) { throw 'Falha ao clonar o repositório privado' }
 Set-Location repositorio
 git lfs install --local
 git worktree add --detach (Join-Path $base 'edicao') $rev
 if ($LASTEXITCODE) { throw 'Revisão de referência indisponível' }
-Set-Location (Join-Path  'edicao')
+Set-Location (Join-Path $base 'edicao')
 git lfs pull --include="distributions/TempoDePesca-0.1.0-alpha-windows-x86_64.zip"
 if ($LASTEXITCODE) { throw 'Falha ao obter o ZIP via Git LFS' }
 $repo = (Get-Location).Path
@@ -30,7 +30,7 @@ $esperado = ((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip).Hash -ne $esperado) { throw 'ZIP incompleto ou de outra edição' }
 ```
 
-Para **b88e0b1**, o ZIP tem **752.838.744 bytes** e SHA-256 `a9822c3ab3118060b85855a45b3e885beea3de4890beee1bb2925d678bdd6abc`. Um arquivo de poucas linhas iniciado por `version https://git-lfs.github.com/spec/v1` é o ponteiro. Confira o login e repita o download LFS se encontrar apenas o ponteiro. Extraia o ZIP e mantenha o executável e o PCK juntos.
+Para **windows-2026-11-29**, o ZIP tem **752.844.174 bytes** e SHA-256 `d96dc5f5b1529c49fe86ad081895f62520f59f5913bba6b7cb703b1b64ebc085`. Um arquivo de poucas linhas iniciado por `version https://git-lfs.github.com/spec/v1` é o ponteiro. Confira o login e repita o download LFS se encontrar apenas o ponteiro. Extraia o ZIP e mantenha o executável e o PCK juntos.
 
 ```powershell
 $original = Join-Path $base 'Windows-original'

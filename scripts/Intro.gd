@@ -16,7 +16,7 @@ var _error: Label
 @onready var skip_button: Button = $SkipButton
 
 func _ready() -> void:
-	theme = UISkin.THEME
+	theme = UISkin.menu_theme()
 	AudioManager.play_music(INTRO_MUSIC, "Music", INTRO_MUSIC_VOLUME_DB, 1.2)
 	var backdrop := Control.new()
 	backdrop.set_script(preload("res://scripts/IntroAnimatedBackground.gd"))
@@ -47,6 +47,7 @@ func _ready() -> void:
 	text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(_fit_caption)
 	UISkin.secondary(skip_button, 20)
+	UISkin.menu_icon(skip_button, UISkin.MENU_NEXT_ICON, 20)
 	skip_button.text = tr("skip")
 	skip_button.offset_left = -190
 	skip_button.offset_right = -48
@@ -54,6 +55,7 @@ func _ready() -> void:
 	skip_button.offset_bottom = 96
 	skip_button.pressed.connect(_skip)
 	_continue = Button.new()
+	UISkin.menu_icon(_continue, UISkin.MENU_PLAY_ICON)
 	_continue.text = tr("continue")
 	_continue.custom_minimum_size = Vector2(260, 64)
 	add_child(_continue)

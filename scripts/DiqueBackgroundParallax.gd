@@ -7,8 +7,10 @@ const CITY_SCROLL := 0.25
 const SHORE_SCROLL := 0.50
 const FOREGROUND_SCROLL := 1.0
 
+@export var foreground_wind: ShaderMaterial
 @onready var camera: Camera2D = get_node("../Boat/Camera2D")
 var _layers: Array[Dictionary] = []
+var _wind_clock := 0.0
 
 func _ready() -> void:
 	process_priority = 10
@@ -22,8 +24,11 @@ func _ready() -> void:
 		_layers.append({"node": layer, "base_x": layer.position.x, "scroll": entry[1]})
 	_update_depth()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_update_depth()
+	if foreground_wind != null:
+		_wind_clock += delta
+		foreground_wind.set_shader_parameter("wind_clock", _wind_clock)
 
 func _update_depth() -> void:
 	var camera_offset := camera.get_screen_center_position().x - REFERENCE_CAMERA_X

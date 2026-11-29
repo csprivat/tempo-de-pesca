@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. A entrega de 28/11/2026 substitui o ZIP de 24/11 no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. A entrega de 29/11/2026 substitui o ZIP de 28/11 no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -191,3 +191,9 @@ Os fontes da revisão b88e0b1 foram extraídos para uma pasta vazia, incluindo r
 Em um armazenamento LFS vazio, o ZIP original foi recuperado do GitHub. A leitura integral e o SHA-256 coincidiram com a entrega registrada acima. Os arquivos de licença e o LEIA-ME também conferiram. A exportação do ensaio foi usada apenas para validar o procedimento. Ver [[13 - Reconstrução e Salvaguarda]].
 
 Um clone independente da revisão de referência, obtido diretamente do repositório privado, passou pela verificação de integridade dos objetos Git. O pacote LFS foi verificado separadamente. Após o ensaio, o clone, os fontes extraídos, os caches, os perfis de partida, a exportação temporária e os logs foram removidos.
+
+## 29/11/2026 — Interface e folhagem do Dique
+
+O executável iniciou no Ato I em perfil isolado com partida da edição anterior. O teste da nova exportação verificou Novo Jogo, gravação e retomada em outro processo. O pacote abriu a loja nos três mapas. No projeto, UIFlowProbe passou, assim como os percursos principal, retomada e conclusão de RunAct3. O teste de abertura registrou um recurso em uso ao encerrar, e o dos mapas registrou dois. A validação foi automatizada.
+
+A pasta local é TempoDePesca-Windows-20261129. O ZIP tem 752.844.174 bytes e SHA-256 d96dc5f5b1529c49fe86ad081895f62520f59f5913bba6b7cb703b1b64ebc085. A pasta jogável e ambas as cópias do ZIP foram conferidas por hash. A referência Git da edição é windows-2026-11-29.

@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -62,3 +62,7 @@ Artes experimentais da margem de Pituaçu e materiais de impressão locais não 
 ## Bolhas subaquáticas
 
 Pequenas bolhas translúcidas sobem de pontos distribuídos pelo leito e desaparecem aos poucos. Os três atos compartilham a mesma textura radial gerada no Godot. O Dique usa até 12 partículas, Itacimirim usa 6, mais lentas e com um leve tom azulado, e Pituaçu usa 8.
+
+## Folhagem do Dique
+
+Grupos de folhas em primeiro plano oscilam com o vento. A máscara do shader delimita o movimento na imagem, e o parallax acompanha a câmera do barco.

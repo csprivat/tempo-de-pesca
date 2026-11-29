@@ -61,6 +61,7 @@ func _ready() -> void:
 		_columns.append(label)
 	_back = Button.new()
 	UISkin.secondary(_back)
+	UISkin.menu_icon(_back, UISkin.MENU_BACK_ICON)
 	_back.custom_minimum_size.x = 260
 	_back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_back.pressed.connect(_close)

@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -196,3 +196,7 @@ Os três locais de pesca receberam bolhas com densidade própria. A abertura do 
 ## 28/11/2026 — Salvaguarda do projeto
 
 A revisão de referência é b88e0b1. O índice do cofre, o GDD e a arquitetura passaram a apontar para [[13 - Reconstrução e Salvaguarda]]. O manual identifica os insumos originais, a ferramenta e o template, as etapas de recuperação do pacote publicado e de exportação pelos fontes, os testes de aceite e o procedimento de cópia privada independente. A comprovação do ensaio está em [[11 - Validação e Entrega Windows]].
+
+## 29/11/2026 — Entrega Windows e referência de recuperação
+
+O jogo recebeu ícones de navegação e loja, ajustes nos painéis e vento na folhagem do Dique. A referência windows-2026-11-29 identifica em conjunto os fontes, o pacote LFS e o manual desta entrega. [[13 - Reconstrução e Salvaguarda]] usa essa referência para recuperar a edição mesmo depois de novos commits.
