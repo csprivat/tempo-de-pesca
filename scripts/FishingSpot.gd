@@ -303,6 +303,10 @@ func _update_instruction(phase: Phase) -> void:
 		_hide_instruction()
 		return
 	_instruction_phases_seen[phase] = true
+	if phase == Phase.FIGHT:
+		_hide_instruction()
+		fight_hud.show_intro(INSTRUCTION_DISPLAY_DURATION)
+		return
 	var instruction_text: String = ""
 	match phase:
 		Phase.NAVIGATE: instruction_text = tr("instruction_navigate")
@@ -310,7 +314,6 @@ func _update_instruction(phase: Phase) -> void:
 		Phase.CAST: instruction_text = tr("instruction_cast")
 		Phase.WAIT: instruction_text = tr("instruction_wait")
 		Phase.HOOK: instruction_text = tr("instruction_hook")
-		Phase.FIGHT: instruction_text = tr("instruction_fight")
 	if phase == _last_instruction_phase and instruction_text == _last_instruction_text:
 		return
 	_last_instruction_phase = phase
@@ -341,6 +344,7 @@ func _finish_instruction_fade(generation: int) -> void:
 	instruction_label.visible = false
 
 func _hide_instruction() -> void:
+	fight_hud.cancel_intro()
 	_instruction_generation += 1
 	if _instruction_tween and _instruction_tween.is_valid():
 		_instruction_tween.kill()

@@ -10,7 +10,7 @@ status: documentação consolidada
 
 Tela inicial com Novo jogo, Continuar, mapas, opções, Como Jogar e saída. Novo jogo confirma substituição de progresso existente. Menus têm foco para teclado/controle e retorno; a pausa e a Loja do Gerson usam componentes compartilhados pelos três atos. Há confirmação de saída e tratamento de falha ao salvar.
 
-HUD mostra instruções por contexto, isca equipada, carga e medidores durante as fases pertinentes. CaptureCard apresenta a captura confirmada. A loja mostra espécimes, valores e saldo. As abas Iscas e Varas indicam quais itens podem ser comprados ou equipados e quais ainda dependem da história. Iscas são desbloqueios permanentes, não um estoque consumível com contador obrigatório.
+O HUD mostra instruções por contexto, isca equipada e carga do arremesso. Durante a luta, os medidores Linha e Peixe ficam lado a lado e centralizados, com ícones de vara e peixe. O texto de estado prioriza peixe cansado, depois tensão alta e por fim a dica inicial de recolhimento. Os indicadores deixam a cena de pesca visível ao fundo. CaptureCard apresenta a captura confirmada. A loja mostra espécimes, valores e saldo. As abas Iscas e Varas indicam quais itens podem ser comprados ou equipados e quais ainda dependem da história. Iscas são desbloqueios permanentes, não um estoque consumível com contador obrigatório.
 
 ## Identidade e introdução
 

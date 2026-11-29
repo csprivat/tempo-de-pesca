@@ -46,6 +46,10 @@ cast_power,Potência,Cast Power
 line_tension,Tensão da linha,Line Tension
 fish_stamina,Resistência do peixe,Fish Resistance
 fish_exhausted,Cansado · recolha,Tired · reel in
+fight_hud_line,Linha,Line
+fight_hud_fish,Peixe,Fish
+fight_hud_release,Solte para aliviar,Release to ease tension
+fight_hud_intro,W / clique para recolher · solte para aliviar,W / click to reel · release to ease
 capture_progress,Progresso da captura,Catch Progress
 press_space_to_fish,Pressione Espaço para Arremessar,Press Space to Cast
 hold_to_charge,Segure para Carregar,Hold to Charge

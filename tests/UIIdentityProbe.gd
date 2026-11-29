@@ -102,7 +102,8 @@ func _run() -> void:
 	# exercised separately by Act3Integration, not changed for this screenshot.
 	fight.configure_fight(100, 100, 64, 38)
 	fight.show_fight()
-	check(fight.get_node("Background").get_global_rect().end.y < 200, "fight meters remain in sky")
+	check(not fight.has_node("Background"), "fight meters have no panel behind them")
+	check(is_equal_approx(fight.get_rect().get_center().x, fight.get_viewport_rect().get_center().x), "fight meters stay centered")
 	check(fight.mouse_filter == Control.MOUSE_FILTER_IGNORE, "meters allow gameplay pointer input")
 	await capture("08_fight_hud_presentation.png")
 	fight.hide_and_reset()

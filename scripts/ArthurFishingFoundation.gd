@@ -251,7 +251,6 @@ func _enter_phase(phase: Phase) -> void:
 				_update_line(0.0, &"HOOK")
 		Phase.FIGHT:
 			fishing_line.visible = true
-			_show_control_tip("instruction_fight", &"fight")
 			var fight_visual_state := ArthurAct2Visual.State.FIGHT
 			if animate_hook_on_success and previous_phase == Phase.HOOK:
 				fight_visual_state = ArthurAct2Visual.State.HOOK
@@ -261,6 +260,9 @@ func _enter_phase(phase: Phase) -> void:
 			if equipment_rig != null:
 				equipment_rig.apply_rod_state(fight_visual_state)
 			encounter_controller.begin_fight()
+			if not _control_tips_seen.has(&"fight"):
+				_control_tips_seen[&"fight"] = true
+				encounter_controller.fight_hud.show_intro(4.0)
 			if equipment_rig != null and not equipment_rig.is_hooked_to_fish():
 				equipment_rig.enter_hooked_mode(
 					encounter_controller.get_hooked_fish()

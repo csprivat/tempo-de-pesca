@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-24
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -44,7 +44,7 @@ O guia HowToPlay é a referência de instruções exibidas. A ação I existe no
 
 FishingFightRules calcula força e stamina pelo perfil da espécie, raridade e tamanho relativo do espécime. Equipar vara não aumenta os atributos do peixe. Melhor equipamento oferece tolerância à tensão. Captura exige esgotamento (epsilon técnico 0,01) e aproximação até o limite comum de 150 px; stamina zero sozinha não entrega o peixe.
 
-Recolher na oportunidade consome 12 pontos de resistência por segundo. Na resistência, o perfil padrão consome 2 por segundo e as arrancadas com recuperação podem devolver resistência até o máximo inicial. Soltar alivia a tensão em 20 por segundo. Quatro segundos contínuos sem recolher permitem fuga. Atos II e III também conservam a recuperação limitada fora das arrancadas. O esgotamento encerra a recuperação e o HUD indica quando o peixe está exausto.
+Recolher na oportunidade consome 12 pontos de resistência por segundo. Na resistência, o perfil padrão consome 2 por segundo e as arrancadas com recuperação podem devolver resistência até o máximo inicial. Soltar alivia a tensão em 20 por segundo. Quatro segundos contínuos sem recolher permitem fuga. Atos II e III também conservam a recuperação limitada fora das arrancadas. O esgotamento encerra a recuperação e o HUD mostra “Cansado · recolha”. O aviso “Solte para aliviar” aparece a partir de 77% da tensão máxima e desaparece abaixo de 72%. Essa margem evita que o aviso pisque quando a tensão oscila perto do limite.
 
 Atualização importante em relação aos GDDs antigos e a trechos de BALANCEAMENTO_BRIGA.md: o runtime usa variação por captura em FishingFightRules.new_behavior. Oportunidades variam de 0,85–2,10 s; resistências de 0,65–1,85 s, com intensidade e direção variáveis. As constantes 1,60/1,20 s continuam como fallback, não descrevem sozinhas a cadência atual. A integração divide quadros nas fronteiras das fases. Os tempos simulados antigos não são promessa de duração de uma captura real.
 

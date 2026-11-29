@@ -1,11 +1,20 @@
 class_name FishingFightHUD
 extends Control
 
+const WARNING_THRESHOLD := 0.77
+const WARNING_CLEAR_THRESHOLD := 0.72
+
 var line_tension_label: Label
 var line_tension_bar: ProgressBar
 var fish_stamina_label: Label
 var fish_stamina_bar: ProgressBar
 var _fish_label_key := "fish_stamina"
+var _high_tension := false
+var _show_intro := false
+
+@onready var _status: Label = $Status
+@onready var _intro_timer: Timer = $IntroTimer
+@onready var _threshold_marker: ColorRect = $LineTensionBar/Threshold
 
 func update_resistance(line_tension: float, resistance_remaining: float, tired: bool) -> void:
 	var key := "fish_exhausted" if tired else "fish_stamina"
@@ -16,6 +25,11 @@ func update_resistance(line_tension: float, resistance_remaining: float, tired: 
 
 func _ready() -> void:
 	_ensure_nodes()
+	UISkin.menu_command_text(line_tension_label, 26)
+	UISkin.menu_command_text(fish_stamina_label, 26)
+	UISkin.menu_command_text(_status, 22)
+	_threshold_marker.anchor_left = WARNING_THRESHOLD
+	_threshold_marker.anchor_right = WARNING_THRESHOLD
 	_refresh_translated_labels()
 	hide_and_reset()
 
@@ -56,9 +70,24 @@ func update_meters(line_tension: float, fish_stamina: float) -> void:
 		fish_stamina_bar.min_value,
 		fish_stamina_bar.max_value
 	)
+	var threshold := WARNING_CLEAR_THRESHOLD if _high_tension else WARNING_THRESHOLD
+	_high_tension = line_tension_bar.ratio >= threshold
+	_refresh_status()
 
 func show_fight() -> void:
 	visible = true
+
+func show_intro(duration: float) -> void:
+	_show_intro = true
+	_intro_timer.start(duration)
+	_refresh_status()
+
+func cancel_intro() -> void:
+	_show_intro = false
+	if _intro_timer == null:
+		return
+	_intro_timer.stop()
+	_refresh_status()
 
 func hide_and_reset() -> void:
 	_ensure_nodes()
@@ -69,11 +98,27 @@ func hide_and_reset() -> void:
 	fish_stamina_bar.min_value = 0.0
 	fish_stamina_bar.max_value = 1.0
 	fish_stamina_bar.value = 0.0
+	_high_tension = false
+	_fish_label_key = "fish_stamina"
+	cancel_intro()
 
 func _refresh_translated_labels() -> void:
 	_ensure_nodes()
-	line_tension_label.text = tr("line_tension")
-	fish_stamina_label.text = tr(_fish_label_key)
+	line_tension_label.text = tr("fight_hud_line")
+	fish_stamina_label.text = tr("fight_hud_fish")
+	_refresh_status()
+
+func _refresh_status() -> void:
+	if _status == null:
+		return
+	var key := ""
+	if _fish_label_key == "fish_exhausted":
+		key = _fish_label_key
+	elif _high_tension:
+		key = "fight_hud_release"
+	elif _show_intro:
+		key = "fight_hud_intro"
+	_status.text = tr(key) if not key.is_empty() else ""
 
 func _ensure_nodes() -> void:
 	if line_tension_label == null:

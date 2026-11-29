@@ -1,99 +1,129 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/FishingFightHUD.gd" id="1_hud"]
-
 [ext_resource type="Theme" path="res://assets/shared/ui/themes/tempo_de_pesca_v2.tres" id="2_theme"]
-
-[sub_resource type="StyleBoxFlat" id="hud_panel"]
-bg_color = Color(0.0627451, 0.176471, 0.196078, 0.45)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_left = 6
-corner_radius_bottom_right = 6
+[ext_resource type="Texture2D" path="res://assets/shared/ui/icons/rod_v1.svg" id="3_rod"]
+[ext_resource type="Texture2D" path="res://assets/shared/ui/icons/fish_v1.svg" id="4_fish"]
 
 [sub_resource type="StyleBoxFlat" id="track"]
-bg_color = Color(0.223529, 0.337255, 0.352941, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.945098, 0.933333, 0.909804, 0.7)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
-corner_radius_bottom_left = 4
 corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="tension"]
-bg_color = Color(0.85098, 0.713725, 0.435294, 1)
+bg_color = Color(0.223529, 1, 0.078431, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
-corner_radius_bottom_left = 4
 corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="stamina"]
-bg_color = Color(0.623529, 0.847059, 0.756863, 1)
+bg_color = Color(0.945098, 0.933333, 0.909804, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
-corner_radius_bottom_left = 4
 corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="FishingFightHUD" type="Control"]
 visible = false
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.285
+anchor_right = 0.5
+anchor_bottom = 0.285
+offset_left = -232.0
+offset_right = 232.0
+offset_bottom = 102.0
 mouse_filter = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_hud")
 
-[node name="Background" type="Panel" parent="."]
-offset_left = 40.0
-offset_top = 28.0
-offset_right = 392.0
-offset_bottom = 176.0
+[node name="LineIcon" type="TextureRect" parent="."]
+offset_left = 19.0
+offset_top = 15.0
+offset_right = 43.0
+offset_bottom = 39.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("hud_panel")
+texture = ExtResource("3_rod")
 
 [node name="LineTensionLabel" type="Label" parent="."]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 42.0
-offset_right = 368.0
-offset_bottom = 74.0
-theme_override_font_sizes/font_size = 22
-text = "line_tension"
-horizontal_alignment = 0
-vertical_alignment = 1
+offset_left = 50.0
+offset_top = 12.0
+offset_right = 217.0
+offset_bottom = 42.0
 mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.86)
+theme_override_constants/outline_size = 4
+vertical_alignment = 1
 
 [node name="LineTensionBar" type="ProgressBar" parent="."]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 78.0
-offset_right = 368.0
-offset_bottom = 86.0
+offset_left = 19.0
+offset_top = 49.0
+offset_right = 219.0
+offset_bottom = 59.0
 mouse_filter = 2
-
+step = 0.0
 show_percentage = false
 theme_override_styles/background = SubResource("track")
 theme_override_styles/fill = SubResource("tension")
-[node name="FishStaminaLabel" type="Label" parent="."]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 104.0
-offset_right = 368.0
-offset_bottom = 136.0
-theme_override_font_sizes/font_size = 22
-text = "fish_stamina"
-horizontal_alignment = 0
-vertical_alignment = 1
+
+[node name="Threshold" type="ColorRect" parent="LineTensionBar"]
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = 12.0
 mouse_filter = 2
+color = Color(0.945098, 0.933333, 0.909804, 1)
+
+[node name="FishIcon" type="TextureRect" parent="."]
+offset_left = 244.0
+offset_top = 15.0
+offset_right = 268.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("4_fish")
+
+[node name="FishStaminaLabel" type="Label" parent="."]
+offset_left = 275.0
+offset_top = 12.0
+offset_right = 442.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.86)
+theme_override_constants/outline_size = 4
+vertical_alignment = 1
 
 [node name="FishStaminaBar" type="ProgressBar" parent="."]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 140.0
-offset_right = 368.0
-offset_bottom = 148.0
+offset_left = 244.0
+offset_top = 49.0
+offset_right = 444.0
+offset_bottom = 59.0
 mouse_filter = 2
+step = 0.0
 show_percentage = false
 theme_override_styles/background = SubResource("track")
 theme_override_styles/fill = SubResource("stamina")
+
+[node name="Status" type="Label" parent="."]
+offset_left = 19.0
+offset_top = 72.0
+offset_right = 445.0
+offset_bottom = 97.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.9)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="IntroTimer" to="." method="cancel_intro"]

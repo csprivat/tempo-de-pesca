@@ -200,3 +200,7 @@ A revisão de referência é b88e0b1. O índice do cofre, o GDD e a arquitetura 
 ## 29/11/2026 — Entrega Windows e referência de recuperação
 
 O jogo recebeu ícones de navegação e loja, ajustes nos painéis e vento na folhagem do Dique. A referência windows-2026-11-29 identifica em conjunto os fontes, o pacote LFS e o manual desta entrega. [[13 - Reconstrução e Salvaguarda]] usa essa referência para recuperar a edição mesmo depois de novos commits.
+
+## 29/11/2026 — Segunda entrega e interface de luta
+
+Os três atos passaram a usar os indicadores Linha e Peixe, um marcador de tensão alta e uma área comum para a dica inicial, o aviso de tensão e o estado de exaustão. O texto foi atualizado em português e inglês. A referência windows-2026-11-29-r2 reúne o pacote, os fontes e a documentação desta edição. Ver [[03 - Mecânica de Pesca]], [[06 - UI-UX]] e [[13 - Reconstrução e Salvaguarda]].
