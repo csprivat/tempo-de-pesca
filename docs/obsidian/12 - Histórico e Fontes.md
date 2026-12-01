@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-01
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -204,3 +204,7 @@ O jogo recebeu ícones de navegação e loja, ajustes nos painéis e vento na fo
 ## 29/11/2026 — Segunda entrega e interface de luta
 
 Os três atos passaram a usar os indicadores Linha e Peixe, um marcador de tensão alta e uma área comum para a dica inicial, o aviso de tensão e o estado de exaustão. O texto foi atualizado em português e inglês. A referência windows-2026-11-29-r2 reúne o pacote, os fontes e a documentação desta edição. Ver [[03 - Mecânica de Pesca]], [[06 - UI-UX]] e [[13 - Reconstrução e Salvaguarda]].
+
+## 01/12/2026 — Empunhadura e apresentação das varas
+
+Os mapas de margem usam o mesmo tratamento para mostrar o cabo atrás da mão de Arthur e a parte dianteira da vara à frente. Os manifestos e os importadores registram as poses e os pontos de empunhadura. A revisão inclui o teste de todas as combinações de mapa e vara. O preset Windows também exclui o complemento local godot_ai e a pasta de materiais exports. A referência de recuperação é windows-2026-12-01. Ver [[04 - Direção de Arte]], [[11 - Validação e Entrega Windows]] e [[13 - Reconstrução e Salvaguarda]].

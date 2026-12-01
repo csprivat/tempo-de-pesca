@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-01
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -40,7 +40,7 @@ Nos três atos, a arte visível mede cerca de 15 px de altura para o anzol, 16 p
 
 Maré Mansa, Brisa e Correnteza têm cerca de 157 px entre a empunhadura e a ponta. Cada uma conserva sua silhueta. A vara do Dique é pintada nos quadros do Arthur no barco e conserva o comprimento e as poses da animação.
 
-Em Itacimirim, os pontos de empunhadura seguem a mão de Arthur em cada quadro do arremesso, do balanço até a extensão à frente. A vara e o personagem compartilham o espelhamento ao arremessar para a esquerda.
+Em Itacimirim e Pituaçu, a empunhadura acompanha a mão de Arthur quadro a quadro. O cabo passa atrás da mão e a parte dianteira usa a mesma textura da vara equipada. As duas partes acompanham o espelhamento do personagem e a linha parte da ponta da vara. Em Itacimirim, o arremesso combina 25 quadros de poses sem vara desenhada, para exibir a vara que o jogador equipou.
 
 Referências técnicas: docs/DIQUE_PARALLAX.md, ITACIMIRIM_PARALLAX.md, PLANO_ATO_III_PITUACU.md, ATO_III_DESENVOLVIMENTO.md e MAPA_REGIONAL_INTERFACE.md.
 

@@ -14,6 +14,8 @@ const ROD_GRIP_PIVOT := Vector2(160.0, 256.0)
 const ROD_TIP_PIVOT := Vector2(944.0, 256.0)
 const ROD_REEL_AXIS_PIVOT := Vector2(256.0, 336.0)
 const ROD_TIP_OFFSET := (ROD_TIP_PIVOT - ROD_GRIP_PIVOT) * ROD_SCALE
+# The near hand covers a short length of cork ahead of the attachment point.
+const ROD_FRONT_HAND_OVERLAP: float = 5.0
 const MARE_MANSA_SCALE: float = 0.10889
 # The approved Maré Mansa image has a different 1774x887 canvas and authored
 # axis than the 1024x512 Phase 5B rods. These pivots sit on its rear cork grip
@@ -47,6 +49,7 @@ const ROD_TEXTURES: Array[Texture2D] = [
 	preload("res://assets/acts/act_2/equipment/fishing/rod_act2_slot_03_right_v1.png"),
 ]
 const MARE_MANSA_TEXTURE: Texture2D = preload("res://assets/acts/act_2/equipment/mare_mansa/rod_fabio_mare_mansa_v1.png")
+const ROD_HAND_DEPTH_SHADER: Shader = preload("res://shaders/rod_hand_depth.gdshader")
 const HOOK_TEXTURE: Texture2D = preload(
 	"res://assets/acts/act_2/equipment/fishing/universal_hook_v1.png"
 )
@@ -81,6 +84,7 @@ const FIGHT_ROD_ANGLE: float = deg_to_rad(-38.0)
 
 @onready var rod_grip: Node2D = get_node(rod_grip_path)
 @onready var rod_sprite: Sprite2D = rod_grip.get_node("RodSprite")
+@onready var rod_handle_behind_hands: Sprite2D = rod_grip.get_node("RodHandleBehindHands")
 @onready var rod_tip: Marker2D = rod_grip.get_node("RodTip")
 @onready var rod_attachment: Node2D = rod_grip.get_parent() as Node2D
 @onready var terminal_rig: Node2D = $TerminalRig
@@ -123,7 +127,8 @@ func _ready() -> void:
 	assert(rod_attachment != null)
 	assert(not rod_grip.top_level)
 	terminal_rig.top_level = true
-	rod_sprite.centered = false
+	_configure_rod_layer(rod_handle_behind_hands, false)
+	_configure_rod_layer(rod_sprite, true)
 	_apply_active_rod_visual()
 	sinker.texture = SINKER_TEXTURE
 	sinker.centered = false
@@ -210,14 +215,18 @@ func get_rod_tip() -> Marker2D:
 
 func get_projected_cast_tip_global_position(frame: int, cast_angle: float) -> Vector2:
 	var grip := get_grip_position_for_state(ArthurAct2Visual.State.CAST, frame)
-	var tip_offset := rod_tip.position
-	if frame < cast_angle_offsets_by_frame.size():
-		cast_angle += cast_angle_offsets_by_frame[frame]
+	var tip_offset := _get_rod_tip_offset()
+	cast_angle = _get_cast_rod_angle(frame, cast_angle)
 	if facing_left:
 		grip.x = -grip.x
 		tip_offset.x = -tip_offset.x
 		cast_angle = -cast_angle
 	return visual.to_global(grip) + rod_attachment.global_transform.basis_xform(tip_offset.rotated(cast_angle))
+
+func _get_cast_rod_angle(frame: int, aim_angle: float) -> float:
+	if frame >= 0 and frame < cast_angle_offsets_by_frame.size():
+		return aim_angle + cast_angle_offsets_by_frame[frame]
+	return aim_angle
 
 func get_grip_position_for_state(state: int, frame: int = -1) -> Vector2:
 	var frame_grips := _get_frame_grips_for_state(state)
@@ -390,17 +399,30 @@ func _report_invalid_hooked_endpoint_once() -> void:
 
 func _apply_active_rod_visual() -> void:
 	if is_mare_mansa_active():
-		rod_sprite.texture = MARE_MANSA_TEXTURE
-		rod_sprite.position = -MARE_MANSA_GRIP_PIVOT * MARE_MANSA_SCALE
-		rod_sprite.scale = Vector2.ONE * MARE_MANSA_SCALE
-		rod_tip.position = (
-			MARE_MANSA_TIP_PIVOT - MARE_MANSA_GRIP_PIVOT
-		) * MARE_MANSA_SCALE
-		return
-	rod_sprite.texture = ROD_TEXTURES[active_rod_slot]
-	rod_sprite.position = -ROD_GRIP_PIVOT * ROD_SCALE
-	rod_sprite.scale = Vector2.ONE * ROD_SCALE
-	rod_tip.position = ROD_TIP_OFFSET
+		_apply_rod_texture(MARE_MANSA_TEXTURE, MARE_MANSA_GRIP_PIVOT, MARE_MANSA_SCALE)
+	else:
+		_apply_rod_texture(ROD_TEXTURES[active_rod_slot], ROD_GRIP_PIVOT, ROD_SCALE)
+	rod_tip.position = _get_rod_tip_offset()
+
+func _get_rod_tip_offset() -> Vector2:
+	if is_mare_mansa_active():
+		return (MARE_MANSA_TIP_PIVOT - MARE_MANSA_GRIP_PIVOT) * MARE_MANSA_SCALE
+	return ROD_TIP_OFFSET
+
+func _configure_rod_layer(layer: Sprite2D, in_front: bool) -> void:
+	layer.centered = false
+	var depth_material := ShaderMaterial.new()
+	depth_material.shader = ROD_HAND_DEPTH_SHADER
+	depth_material.set_shader_parameter("in_front", in_front)
+	layer.material = depth_material
+
+func _apply_rod_texture(texture: Texture2D, pivot: Vector2, texture_scale: float) -> void:
+	var grip_u := (pivot.x + ROD_FRONT_HAND_OVERLAP / texture_scale) / texture.get_width()
+	for layer: Sprite2D in [rod_handle_behind_hands, rod_sprite]:
+		layer.texture = texture
+		layer.position = -pivot * texture_scale
+		layer.scale = Vector2.ONE * texture_scale
+		(layer.material as ShaderMaterial).set_shader_parameter("grip_u", grip_u)
 
 func _refresh_rod_transform() -> void:
 	if visual == null or not is_instance_valid(visual):
@@ -412,8 +434,8 @@ func _refresh_rod_transform() -> void:
 	rod_grip.position = rod_attachment.to_local(visual.to_global(grip))
 	rod_grip.scale = Vector2(-1.0 if facing_left else 1.0, 1.0)
 	var angle := active_angle
-	if active_state == ArthurAct2Visual.State.CAST and frame < cast_angle_offsets_by_frame.size():
-		angle += cast_angle_offsets_by_frame[frame]
+	if active_state == ArthurAct2Visual.State.CAST:
+		angle = _get_cast_rod_angle(frame, angle)
 	rod_grip.rotation = -angle if facing_left else angle
 
 func _on_visual_frame_changed(state: int, _frame: int) -> void:

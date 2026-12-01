@@ -1,12 +1,12 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-01
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
 
 # Tempo de Pesca — índice e estado atual
 
-Referência de reconstrução da segunda edição de 29/11/2026. Comece por [[13 - Reconstrução e Salvaguarda]] para recuperar o jogo em outro computador.
+Referência de reconstrução da edição de 01/12/2026. Comece por [[13 - Reconstrução e Salvaguarda]] para recuperar o jogo em outro computador.
 
 Presente de Cristian S. Privat para Arthur, que completa 15 anos em janeiro de 2027. Jogo de pesca e aventura 2.5D sobre crescimento e memórias em locais da Bahia.
 

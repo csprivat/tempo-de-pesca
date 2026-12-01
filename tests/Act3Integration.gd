@@ -325,6 +325,17 @@ func _run() -> void:
 	_test_population_entrance(scene.encounter)
 	_test_smooth_ground_motion(scene.player)
 	_test_multiframe_action_contract(scene.player, 25)
+	var rig := scene.fishing.equipment_rig
+	check(
+		rig.rod_handle_behind_hands != null
+		and rig.rod_handle_behind_hands.z_index < scene.fishing.visual.sprite.z_index
+		and rig.rod_sprite.z_index > scene.fishing.visual.sprite.z_index,
+		"Pituaçu rod layers sandwich Arthur's hands"
+	)
+	for state: ArthurAct2Visual.State in [
+		ArthurAct2Visual.State.WAIT, ArthurAct2Visual.State.HOOK, ArthurAct2Visual.State.FIGHT
+	]:
+		_test_shore_hand_grip(scene.fishing, state)
 	_test_natural_bait_visual(scene.player)
 	var arthur_frames: SpriteFrames = scene.player.arthur_visual.sprite.sprite_frames
 	check(arthur_frames.get_frame_count(&"walk") == 25, "ACT III Arthur imported walk set")
@@ -1012,34 +1023,39 @@ func _test_population_entrance(encounter: ShoreFishingEncounter) -> void:
 		var safe := fish.entrance_safe_root_bounds
 		check(fish.entrance_fully_visible_center_x >= safe.x and fish.entrance_fully_visible_center_x <= safe.y, "entrance transition occurs within legal swimming bounds")
 
-func _test_itacimirim_cast_grip(fishing: ArthurFishingFoundation) -> void:
+func _test_shore_hand_grip(fishing: ArthurFishingFoundation, state: ArthurAct2Visual.State) -> void:
 	var visual := fishing.visual
 	var sprite := visual.sprite
 	var rig := fishing.equipment_rig
-	var frame_count := sprite.sprite_frames.get_frame_count(&"cast")
-	check(rig.cast_grips_by_frame.size() == frame_count, "every cast frame has a hand anchor")
-	check(rig.cast_angle_offsets_by_frame.size() == frame_count, "every cast frame has an authored rod angle")
-	var first_frame := sprite.sprite_frames.get_frame_texture(&"cast", 0) as AtlasTexture
-	var artwork := first_frame.atlas.get_image()
+	var animation := ArthurAct2Visual.STATE_NAMES[state]
+	var frame_count := sprite.sprite_frames.get_frame_count(animation)
+	check(rig._get_frame_grips_for_state(state).size() == frame_count, "every %s frame has a hand anchor" % animation)
+	if state == ArthurAct2Visual.State.CAST:
+		check(rig.cast_angle_offsets_by_frame.size() == frame_count, "every cast frame has an authored rod angle")
+	var artwork_by_sheet := {}
 	for left: bool in [false, true]:
 		fishing.controller.set_facing_left(left)
-		visual.play_state(ArthurAct2Visual.State.CAST)
-		rig.apply_rod_state(ArthurAct2Visual.State.CAST, fishing.aim_angle)
+		visual.play_state(state)
+		rig.apply_rod_state(state, fishing.aim_angle)
 		for frame_index in range(frame_count):
 			sprite.set_frame_and_progress(frame_index, 0.0)
-			var frame := sprite.sprite_frames.get_frame_texture(&"cast", frame_index) as AtlasTexture
+			var frame := sprite.sprite_frames.get_frame_texture(animation, frame_index) as AtlasTexture
+			if not artwork_by_sheet.has(frame.atlas):
+				artwork_by_sheet[frame.atlas] = frame.atlas.get_image()
+			var artwork: Image = artwork_by_sheet[frame.atlas]
 			var grip_in_sprite := sprite.to_local(rig.rod_grip.global_position)
 			if left:
 				grip_in_sprite.x = -grip_in_sprite.x
 			var pixel := Vector2i((frame.region.get_center() + grip_in_sprite - sprite.offset).round())
 			check(
 				Rect2i(frame.region).has_point(pixel) and artwork.get_pixelv(pixel).a > 0.9,
-				"cast grip overlaps the character art at frame %d, left=%s" % [frame_index, left]
+				"%s grip overlaps the character art at frame %d, left=%s" % [animation, frame_index, left]
 			)
-			check(
-				rig.get_rod_tip().global_position.is_equal_approx(rig.get_projected_cast_tip_global_position(frame_index, fishing.aim_angle)),
-				"cast rod tip follows the frame pose at frame %d, left=%s" % [frame_index, left]
-			)
+			if state == ArthurAct2Visual.State.CAST:
+				check(
+					rig.get_rod_tip().global_position.is_equal_approx(rig.get_projected_cast_tip_global_position(frame_index, fishing.aim_angle)),
+					"cast rod tip follows the frame pose at frame %d, left=%s" % [frame_index, left]
+				)
 	fishing.controller.set_facing_left(false)
 	visual.play_state(ArthurAct2Visual.State.IDLE)
 	rig.apply_rod_state(ArthurAct2Visual.State.IDLE)
@@ -1055,7 +1071,7 @@ func _test_act2() -> void:
 	await get_tree().process_frame
 	var act2_visual := scene.get_node("Arthur/ArthurVisual") as ArthurAct2Visual
 	_test_multiframe_action_contract(scene.get_node("Arthur") as ArthurGroundController, 1)
-	_test_itacimirim_cast_grip(scene.fishing)
+	_test_shore_hand_grip(scene.fishing, ArthurAct2Visual.State.CAST)
 	_test_natural_bait_visual(scene.get_node("Arthur") as ArthurGroundController)
 	_test_population_entrance(scene.encounter)
 	check(not scene.underwater.visible, "ACT II hides underwater and fish before casting")

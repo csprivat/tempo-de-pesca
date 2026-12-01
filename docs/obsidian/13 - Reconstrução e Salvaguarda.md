@@ -1,12 +1,12 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-01
 projeto: Tempo de Pesca
 ---
 # Reconstrução e salvaguarda
 
-Comece aqui se o computador de desenvolvimento tiver sido perdido. Uma pessoa autorizada precisa de acesso de leitura ao repositório privado **csprivat/tempo-de-pesca**. O repositório guarda o projeto editável, inclusive arte, áudio, fontes, fotos e vídeo dos créditos. O cofre Obsidian fica em `docs/obsidian` no mesmo repositório. A revisão de referência para este procedimento é **windows-2026-11-29-r2**, segunda entrega Windows de 29/11/2026.
+Comece aqui se o computador de desenvolvimento tiver sido perdido. Uma pessoa autorizada precisa de acesso de leitura ao repositório privado **csprivat/tempo-de-pesca**. O repositório guarda o projeto editável, inclusive arte, áudio, fontes, fotos e vídeo dos créditos. O cofre Obsidian fica em `docs/obsidian` no mesmo repositório. A revisão de referência para este procedimento é **windows-2026-12-01**, entrega Windows de 01/12/2026.
 
-Há duas formas de recuperação. Para entregar ao Arthur exatamente a segunda edição de 29/11, recupere o ZIP publicado. Para voltar a desenvolver ou produzir um executável novo, restaure os fontes dessa revisão. Cada nova exportação gera um identificador de partida próprio, portanto seu pacote e seu hash podem diferir do original mesmo usando o mesmo código.
+Há duas formas de recuperação. Para entregar ao Arthur exatamente a edição de 01/12, recupere o ZIP publicado. Para voltar a desenvolver ou produzir um executável novo, restaure os fontes dessa revisão. Cada nova exportação gera um identificador de partida próprio, portanto seu pacote e seu hash podem diferir do original mesmo usando o mesmo código.
 
 ## 1. Recuperar o repositório e conferir a versão publicada
 
@@ -14,7 +14,7 @@ Em um Windows x64 com Git e Git LFS instalados, abra o PowerShell em uma pasta v
 
 ```powershell
 $base = (Get-Location).Path
-$rev = 'windows-2026-11-29-r2'
+$rev = 'windows-2026-12-01'
 git clone https://github.com/csprivat/tempo-de-pesca.git repositorio
 if ($LASTEXITCODE) { throw 'Falha ao clonar o repositório privado' }
 Set-Location repositorio
@@ -30,7 +30,7 @@ $esperado = ((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip).Hash -ne $esperado) { throw 'ZIP incompleto ou de outra edição' }
 ```
 
-Para **windows-2026-11-29-r2**, o ZIP tem **752.845.737 bytes** e SHA-256 `de7fdd0bbc7c9ce75d1bf5b91ab62b35abfd15861affe828682a7b91f18dbc00`. Um arquivo de poucas linhas iniciado por `version https://git-lfs.github.com/spec/v1` é o ponteiro. Confira o login e repita o download LFS se encontrar apenas o ponteiro. Extraia o ZIP e mantenha o executável e o PCK juntos.
+Para **windows-2026-12-01**, o ZIP tem **752.846.119 bytes** e SHA-256 `f72d595632ff44328374cf1b7bd023cbb07edface707a7cb2dc0206f9d1ad801`. Um arquivo de poucas linhas iniciado por `version https://git-lfs.github.com/spec/v1` é o ponteiro. Confira o login e repita o download LFS se encontrar apenas o ponteiro. Extraia o ZIP e mantenha o executável e o PCK juntos.
 
 ```powershell
 $original = Join-Path $base 'Windows-original'

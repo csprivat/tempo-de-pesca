@@ -14,13 +14,32 @@ RESOURCE = DEST / "resources/arthur_ato2_sprite_frames.tres"
 CELL = 256
 FPS = {"idle": 12.0, "walk": 16.0, "victory": 25.0, "fishing": 12.5, "casting": 12.5, "aim": 12.5, "wait": 12.5, "hook": 50.0}
 # Hand grip points measured in the supplied 256px cells (no pixel edits).
-CAST_GRIPS = [(172,99),(172,99),(170,100),(163,103),(154,108),(143,112),(128,110),(113,104),(96,90),(98,82),(105,77),(116,74),(180,69),(193,97),(193,103),(191,106),(189,108),(187,109),(185,110),(183,111),(181,112),(180,112),(179,112),(177,112),(177,112)]
 FISH_GRIPS = [(157,115),(157,115),(155,115),(153,116),(151,117),(149,118),(148,120),(148,121),(149,122),(151,123),(153,122),(155,120),(156,117),(156,115),(155,115),(153,116),(150,117),(149,119),(148,121),(149,122),(149,123),(152,123),(154,121),(156,119),(156,116)]
-CAST_ANGLES = [0,0,-0.1,-0.25,-0.45,-0.75,-1.0,-1.25,-1.6,-1.85,-2.0,-2.15,0,0.15,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2]
 AIM_GRIPS = [(158,96)] * 9 + [(158,97)] * 8 + [(157,96)] * 8
 WAIT_GRIPS = [(151,123),(151,123),(151,123),(151,123),(151,123),(152,124),(154,124),(155,125),(155,125),(155,125),(152,126),(151,126),(151,126),(151,126),(152,126),(155,126),(156,125),(156,125),(155,125),(151,124),(150,124),(150,124),(151,124),(153,124),(154,123)]
 HOOK_GRIPS = [(146,144)] * 5 + [(150,141),(150,137),(168,112),(157,74),(153,58),(140,60),(140,67),(149,83),(152,89),(152,91),(152,91),(152,91),(151,90),(151,90),(151,90),(151,90),(151,90),(151,90),(151,90),(151,90)]
 GROUND_Y = {"casting": 207, "hook": 207, "wait": 206}
+
+
+# Cast uses unarmed drawings so the equipped rod supplies the entire model.
+# Each entry identifies the character drawing, palm in 256px units, and rod angle offset.
+CAST_POSES = [
+    ("aim", 0, 158, 96, 0.0), ("aim", 0, 158, 96, -0.03),
+    ("hook", 7, 168, 111, -0.10), ("hook", 7, 168, 111, -0.22),
+    ("hook", 8, 160, 72, -0.44), ("hook", 9, 153, 56, -0.68),
+    ("hook", 10, 141, 57, -0.95), ("hook", 11, 140, 64, -1.22),
+    ("hook", 11, 140, 64, -1.48), ("hook", 10, 141, 57, -1.65),
+    ("hook", 9, 153, 56, -1.52), ("hook", 8, 160, 72, -0.82),
+    ("aim", 0, 158, 96, 0.0), ("hook", 7, 168, 111, 0.18),
+    ("hook", 7, 168, 111, 0.28), ("fishing", 0, 157, 115, 0.32),
+    ("fishing", 1, 157, 115, 0.30), ("fishing", 2, 155, 115, 0.28),
+    ("fishing", 3, 153, 116, 0.26), ("fishing", 4, 151, 117, 0.24),
+    ("fishing", 5, 149, 118, 0.22), ("fishing", 6, 148, 120, 0.20),
+    ("fishing", 7, 148, 121, 0.18), ("fishing", 8, 149, 122, 0.16),
+    ("wait", 0, 151, 123, 0.15),
+]
+CAST_GRIPS = [(x, y) for _, _, x, y, _ in CAST_POSES]
+CAST_ANGLES = "PackedFloat32Array(" + ", ".join(str(p[-1]) for p in CAST_POSES) + ")"
 
 
 def install_hand_anchors():
@@ -48,7 +67,7 @@ def install_hand_anchors():
         block += f"custom_{prop}_grip_right = {vec(point)}\n"
     for prop, points in [("aim", aim), ("cast", cast), ("wait", waiting), ("fight", fishing), ("hook", hook)]:
         block += f"{prop}_grips_by_frame = {packed(points)}\n"
-    block += "cast_angle_offsets_by_frame = PackedFloat32Array(" + ", ".join(str(a) for a in CAST_ANGLES) + ")\n"
+    block += f"cast_angle_offsets_by_frame = {CAST_ANGLES}\n"
     scene_path.write_text(scene[:start] + block + scene[end:], encoding="utf-8")
 
 
@@ -110,10 +129,24 @@ def main():
         selected_indices = list(range(25))
         playback_frames = [frames[i] for i in selected_indices]
         playback_previews = [previews[i] for i in selected_indices]
+        if name == "casting":
+            playback_frames = []
+            playback_previews = []
+            for pose, i, *_ in CAST_POSES:
+                playback_frames.append('{"duration": 1.0, "texture": SubResource("Atlas_%s_%02d")}' % (pose, i))
+                with Image.open(sources[pose]) as pose_sheet:
+                    x, y = i % 5 * CELL, i // 5 * CELL
+                    frame = pose_sheet.crop((x, y, x + CELL, y + CELL))
+                    background = Image.new("RGBA", frame.size, (42, 47, 52, 255))
+                    background.alpha_composite(frame)
+                    playback_previews.append(background.convert("RGB"))
         playback_previews[0].save(review / f"{name}.gif", save_all=True, append_images=playback_previews[1:], duration=round(1000 / fps), loop=0, disposal=2)
         loop = name not in ["victory", "casting", "hook"]
         records[name] = {"source": str(source), "sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "texture": path, "regions": regions, "fps": fps, "loop": loop}
         records[name]["playback_source_indices"] = selected_indices
+        if name == "casting":
+            del records[name]["playback_source_indices"]
+            records[name]["playback_source_frames"] = [[pose, i] for pose, i, *_ in CAST_POSES]
         names = {"victory": ["catch", "victory"], "fishing": ["fight", "fishing"], "casting": ["cast", "casting"]}.get(name, [name])
         for animation in names:
             animations.append('{\n"frames": [' + ', '.join(playback_frames) + '],\n"loop": ' + str(loop).lower() + f',\n"name": &"{animation}",\n"speed": {fps}\n' + '}')

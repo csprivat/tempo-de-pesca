@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-01
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -36,7 +36,7 @@ Não transformar existência de um script de teste em resultado aprovado. Relato
 
 ## Pacote Windows existente
 
-Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. A segunda entrega de 29/11/2026 substitui a primeira no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
+Diretório local de entrega definido por Cristian: D:\Tempo de Pesca. O pacote atual é TempoDePesca-0.1.0-alpha-windows-x86_64.zip, com isolamento de partidas por exportação, incluído via Git LFS em distributions e com checksum SHA-256 ao lado. A entrega de 01/12/2026 substitui a segunda edição de 29/11 no mesmo caminho de download. Atualizar o projeto não atualiza automaticamente o ZIP. Executável e PCK devem permanecer juntos após a extração. Configuração Windows Desktop, x86_64, Compatibility, feature windows_distribution, sem assinatura digital. Preset inclui JSON/CSV e exclui testes, ferramentas, docs e materiais de trabalho.
 
 Progresso e preferências em %APPDATA%/Tempo de Pesca. Atualizar arquivos do jogo preservando essa pasta. Há LEIA-ME, licença e créditos/fontes no pacote. A configuração de versão ainda é alpha; não registrar como 1.0 definitiva.
 
@@ -203,3 +203,9 @@ A pasta local é TempoDePesca-Windows-20261129. O ZIP tem 752.844.174 bytes e SH
 O pacote de referência é windows-2026-11-29-r2. O executável abriu no Ato I, com saldo inicial, no mesmo perfil de teste onde a primeira edição do dia havia gravado uma partida. A segunda edição salvou e retomou seu próprio progresso em outro processo. A loja abriu nos três mapas. No projeto, UIIdentityProbe verificou a centralização dos medidores, a retirada do painel de fundo e a passagem dos comandos de ponteiro. RunAct3 passou nos modos principal, retomada e conclusão. Os testes foram automatizados. O Godot indicou um recurso em uso ao encerrar a abertura e dois ao encerrar o teste dos mapas.
 
 A pasta jogável local é TempoDePesca-Windows-20261129-r2. A integridade das cópias foi conferida. O ZIP tem 752.845.737 bytes e SHA-256 de7fdd0bbc7c9ce75d1bf5b91ab62b35abfd15861affe828682a7b91f18dbc00.
+
+## 01/12/2026 — Validação das varas nos três mapas
+
+No projeto, RodMapMatrixProbe passou nas 12 combinações de mapa e vara e registrou 2.056 verificações de quadro. RunAct3 passou nos percursos principal, retomada e conclusão. A verificação da empunhadura foi automatizada, em modo headless.
+
+O pacote Windows abriu no Ato I com uma partida de 29/11 r2 presente no perfil isolado e retomou a própria partida em outro processo. A loja abriu nos três mapas. O Godot indicou um recurso em uso ao encerrar o teste de troca de versão e dois ao encerrar o teste dos mapas. A pasta local é TempoDePesca-Windows-20261201. As cópias da entrega foram conferidas por hash. O ZIP tem 752.846.119 bytes e SHA-256 f72d595632ff44328374cf1b7bd023cbb07edface707a7cb2dc0206f9d1ad801. A referência de recuperação é windows-2026-12-01.

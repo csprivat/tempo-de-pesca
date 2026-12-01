@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-01
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -8,9 +8,9 @@ status: documentação consolidada
 
 Revisão documental 2 — 04/11/2026. O nome de arquivo v1.0 foi preservado para os links existentes; não é o número da versão distribuída do jogo. Substitui a consolidação limitada ao ATO I de 18/08/2026. O texto anterior integral está em Histórico documental.
 
-## Edição de referência de 29/11/2026
+## Edição de referência de 01/12/2026
 
-A edição Windows de referência é windows-2026-11-29-r2. A interface de luta reúne a tensão da linha, a resistência do peixe e o aviso de alívio da tensão. O Dique tem folhagem animada em primeiro plano. Os botões de navegação e da loja usam ícones compartilhados. Os três atos incluem bolhas subaquáticas, transições de câmera, respingo e áudio de entrada da isca. A loja reúne compra e equipagem. A vibração do controle é ajustável. A primeira abertura de cada exportação inicia uma partida própria. Para recuperar o material original, exportar e verificar o jogo, use [[13 - Reconstrução e Salvaguarda]].
+A edição Windows de referência é windows-2026-12-01. Nas margens, a vara equipada acompanha a mão de Arthur durante os movimentos de pesca. A interface de luta reúne a tensão da linha, a resistência do peixe e o aviso de alívio da tensão. O Dique tem folhagem animada em primeiro plano. Os botões de navegação e da loja usam ícones compartilhados. Os três atos incluem bolhas subaquáticas, transições de câmera, respingo e áudio de entrada da isca. A loja reúne compra e equipagem. A vibração do controle é ajustável. A primeira abertura de cada exportação inicia uma partida própria. Para recuperar o material original, exportar e verificar o jogo, use [[13 - Reconstrução e Salvaguarda]].
 
 ## Revisão de 15/11/2026
 
