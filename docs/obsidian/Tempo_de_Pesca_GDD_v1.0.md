@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-01
+atualizado: 2026-12-10
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -8,9 +8,9 @@ status: documentação consolidada
 
 Revisão documental 2 — 04/11/2026. O nome de arquivo v1.0 foi preservado para os links existentes; não é o número da versão distribuída do jogo. Substitui a consolidação limitada ao ATO I de 18/08/2026. O texto anterior integral está em Histórico documental.
 
-## Edição de referência de 01/12/2026
+## Edição de referência de 10/12/2026
 
-A edição Windows de referência é windows-2026-12-01. Nas margens, a vara equipada acompanha a mão de Arthur durante os movimentos de pesca. A interface de luta reúne a tensão da linha, a resistência do peixe e o aviso de alívio da tensão. O Dique tem folhagem animada em primeiro plano. Os botões de navegação e da loja usam ícones compartilhados. Os três atos incluem bolhas subaquáticas, transições de câmera, respingo e áudio de entrada da isca. A loja reúne compra e equipagem. A vibração do controle é ajustável. A primeira abertura de cada exportação inicia uma partida própria. Para recuperar o material original, exportar e verificar o jogo, use [[13 - Reconstrução e Salvaguarda]].
+A edição Windows de 10/12 inclui o inventário de descobertas, as dicas por dispositivo de entrada e as opções compartilhadas de exibição. Nas margens, a vara equipada acompanha a mão de Arthur durante os movimentos de pesca. A interface de luta reúne a tensão da linha, a resistência do peixe e o aviso de alívio da tensão. O Dique tem folhagem animada em primeiro plano. Os botões de navegação e da loja usam ícones compartilhados. Os três atos incluem bolhas subaquáticas, transições de câmera, respingo e áudio de entrada da isca. A loja reúne compra e equipagem. A vibração do controle é ajustável. A primeira abertura de cada exportação inicia uma partida própria. Para recuperar o material original, exportar e verificar o jogo, use [[13 - Reconstrução e Salvaguarda]].
 
 ## Revisão de 15/11/2026
 
@@ -54,7 +54,7 @@ Varas ampliam tolerância à tensão. O equipamento inicial pode vencer os trof�
 
 Espécime vendável tem catch_id, espécie e peso. Descobertas guardam contagem/maior peso e permanecem após a venda. Venda paga uma única vez. O preço resulta do peso valorizado, da tarifa por quilograma da espécie e da raridade. Acima do peso de referência da espécie, o valor cresce de forma logarítmica. O peso é calculado a partir do comprimento visual do espécime.
 
-Minhoca grátis, Massa 60 e Isca Artificial 300. Itacimirim libera Camarão (90), Sardinha (120) e Plug costeiro (350). Pituaçu libera a Isca de fundo (450). A compra equipa o item e o desbloqueio é permanente. Maré Mansa é presente de Fábio. Brisa custa 600 e Correnteza 1800. As resistências das três varas são 40, 65 e 100. Reequipar é gratuito. Receber a vara narrativa preserva uma vara superior já equipada. Ver [[10 - Economia e Equipamentos]].
+Minhoca grátis, Massa 60 e Isca Artificial 300. Itacimirim libera Camarão (90), Sardinha (120) e Plug costeiro (350). Pituaçu libera a Isca de fundo (450). A compra desbloqueia o item permanentemente. Equipar é uma ação separada. Maré Mansa é presente de Fábio. Brisa custa 600 e Correnteza 1800. As resistências das três varas são 40, 65 e 100. Reequipar é gratuito. Receber a vara narrativa preserva uma vara superior já equipada. Ver [[10 - Economia e Equipamentos]].
 
 ## Persistência e fluxo
 

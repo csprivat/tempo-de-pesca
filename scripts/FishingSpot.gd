@@ -264,7 +264,9 @@ func _enter_phase(phase: Phase) -> void:
 		fight_hud.hide_and_reset()
 	match phase:
 		Phase.NAVIGATE: _setup_navigate()
-		Phase.AIM: _setup_aim()
+		Phase.AIM:
+			capture_card.dismiss()
+			_setup_aim()
 		Phase.CAST: _setup_cast()
 		Phase.WAIT: _setup_wait()
 		Phase.HOOK: _setup_hook()
@@ -310,10 +312,10 @@ func _update_instruction(phase: Phase) -> void:
 	var instruction_text: String = ""
 	match phase:
 		Phase.NAVIGATE: instruction_text = tr("instruction_navigate")
-		Phase.AIM: instruction_text = tr("instruction_aim")
+		Phase.AIM: instruction_text = SharedRuntimeUI.control_tip("instruction_aim")
 		Phase.CAST: instruction_text = tr("instruction_cast")
-		Phase.WAIT: instruction_text = tr("instruction_wait")
-		Phase.HOOK: instruction_text = tr("instruction_hook")
+		Phase.WAIT: instruction_text = SharedRuntimeUI.control_tip("instruction_wait")
+		Phase.HOOK: instruction_text = SharedRuntimeUI.control_tip("instruction_hook")
 	if phase == _last_instruction_phase and instruction_text == _last_instruction_text:
 		return
 	_last_instruction_phase = phase
@@ -406,7 +408,7 @@ func _setup_hook() -> void:
 	hook_window_timer = 0.0
 	_sync_hooked_tackle()
 	hook_prompt.visible = true
-	hook_prompt.text = tr("hook_now")
+	hook_prompt.text = SharedRuntimeUI.control_tip("instruction_hook")
 	fishing_line.visible = true
 	_bite_audio.begin_bite(_hooked_fish)
 	FishingHaptics.play_bite()
@@ -469,7 +471,7 @@ func _setup_catch() -> void:
 		_release_fish()
 		_enter_phase(Phase.NAVIGATE)
 		return
-	capture_card.present(species_id, weight, _hooked_fish.individual_length_cm)
+	capture_card.present(species_id, weight, _hooked_fish.individual_length_cm, transaction.first_species)
 	fish_in_scene.erase(_hooked_fish)
 	_hooked_fish.queue_free()
 	_hooked_fish = null
@@ -1020,6 +1022,13 @@ func _reset_fight_presentation() -> void:
 	fight_initial_capture_distance = 0.0
 
 func _process(_delta: float) -> void:
+	if hook_prompt.visible:
+		hook_prompt.text = SharedRuntimeUI.control_tip("instruction_hook")
+	if instruction_label.visible:
+		match current_phase:
+			Phase.AIM: instruction_label.text = SharedRuntimeUI.control_tip("instruction_aim")
+			Phase.WAIT: instruction_label.text = SharedRuntimeUI.control_tip("instruction_wait")
+			Phase.HOOK: instruction_label.text = SharedRuntimeUI.control_tip("instruction_hook")
 	if message_label.visible:
 		var t = message_label.modulate.a
 		if t <= 0.0:

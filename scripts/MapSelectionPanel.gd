@@ -117,6 +117,7 @@ func _build_map_presentation() -> void:
 	_map_title.add_theme_stylebox_override("normal", title_backdrop)
 	_map_canvas.add_child(_map_title)
 	btn_back.reparent(_map_canvas)
+	UISkin.paper_menu_command(btn_back)
 	UISkin.menu_icon(btn_back, UISkin.MENU_BACK_ICON)
 	btn_back.add_theme_font_size_override("font_size", 28)
 	btn_back.custom_minimum_size = Vector2(220, 56)

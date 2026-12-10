@@ -69,6 +69,7 @@ var lure_velocity: Vector2 = Vector2.ZERO
 var cast_model := FishingCastModel.new()
 var line_simulation := FishingLineSimulation.new()
 var retrieval_tutorial_label: Label
+var _control_tip_key := ""
 var cast_settled: bool = false
 var encounter_latched: bool = false
 var retrieval_started: bool = false
@@ -139,6 +140,8 @@ func get_cast_origin() -> Marker2D:
 	return _get_effective_rod_tip()
 
 func _physics_process(delta: float) -> void:
+	if retrieval_tutorial_label != null and retrieval_tutorial_label.visible:
+		retrieval_tutorial_label.text = SharedRuntimeUI.control_tip(_control_tip_key)
 	match current_phase:
 		Phase.AIM:
 			_process_aim(delta)
@@ -185,7 +188,7 @@ func _enter_phase(phase: Phase) -> void:
 			_cast_windup_remaining = 0.0
 			cast_model.reset()
 			if encounter_controller != null:
-				encounter_controller.abort_encounter()
+				encounter_controller.abort_encounter(previous_phase != Phase.CATCH)
 			aim_preview.visible = false
 			aim_preview.clear_preview()
 			fishing_line.visible = false
@@ -199,6 +202,9 @@ func _enter_phase(phase: Phase) -> void:
 			active_cast_terminal_session_id = -1
 			_hide_wait_controls()
 		Phase.AIM:
+			if encounter_controller != null:
+				encounter_controller.capture_card.dismiss()
+			_show_control_tip("instruction_aim", &"aim")
 			aim_angle = -PI / 4.0
 			cast_power = 0.0
 			is_charging = false
@@ -823,7 +829,8 @@ func _show_control_tip(key: String, phase_id: StringName) -> void:
 	_control_tips_seen[phase_id] = true
 	if _control_tip_tween != null and _control_tip_tween.is_valid():
 		_control_tip_tween.kill()
-	retrieval_tutorial_label.text = tr(key)
+	_control_tip_key = key
+	retrieval_tutorial_label.text = SharedRuntimeUI.control_tip(key)
 	retrieval_tutorial_label.visible = true
 	_control_tip_tween = create_tween()
 	_control_tip_tween.tween_interval(4.0)

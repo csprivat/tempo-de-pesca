@@ -313,9 +313,23 @@ func _validate_caught_fish(raw_caught_fish: Variant) -> Dictionary:
 		if not _is_positive_integer(count) or not _is_positive_number(biggest_weight):
 			push_warning("[SaveManager] Dados de espécie capturada inválidos")
 			return {}
+		var map_ids: Array[String] = []
+		var saved_locations: Variant = catch_data.get("map_ids")
+		if saved_locations is Array:
+			for map_id: String in MapRegistry.MAP_DISPLAY_ORDER:
+				if saved_locations.has(map_id):
+					map_ids.append(map_id)
+		var smallest_weight: Variant = catch_data.get("smallest_weight")
+		var known_minimum: float = float(biggest_weight) if int(count) == 1 else 0.0
+		if _is_positive_number(smallest_weight) and float(smallest_weight) <= float(biggest_weight):
+			known_minimum = float(smallest_weight)
+		var first_catch_id: Variant = catch_data.get("first_catch_id")
 		caught_fish[raw_species_id] = {
+			"first_catch_id": int(first_catch_id) if _is_positive_integer(first_catch_id) else 0,
 			"count": int(count),
-			"biggest_weight": float(biggest_weight)
+			"biggest_weight": float(biggest_weight),
+			"smallest_weight": known_minimum,
+			"map_ids": map_ids
 		}
 	return caught_fish
 

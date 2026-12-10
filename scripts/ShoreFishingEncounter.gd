@@ -1162,7 +1162,7 @@ func begin_catch() -> void:
 		last_catch["length_cm"], last_catch["weight_kg"]
 	]
 	catch_label.visible = false
-	capture_card.present(species_id, last_catch["weight_kg"], last_catch["length_cm"])
+	capture_card.present(species_id, last_catch["weight_kg"], last_catch["length_cm"], transaction.first_species)
 	fight_hud.hide_and_reset()
 
 func process_catch(delta: float) -> bool:
@@ -1193,8 +1193,9 @@ func release_selected_fish() -> void:
 	_has_exhausted_landing_target = false
 	fight_hud.hide_and_reset()
 
-func abort_encounter() -> void:
-	capture_card.dismiss()
+func abort_encounter(dismiss_capture: bool = true) -> void:
+	if dismiss_capture:
+		capture_card.dismiss()
 	hook_prompt.visible = false
 	catch_label.visible = false
 	release_selected_fish()

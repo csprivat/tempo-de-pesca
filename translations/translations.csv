@@ -152,3 +152,12 @@ ui_shop_keyboard_hints,Teclado e mouse: setas / Tab selecionar · Clique / Enter
 ui_shop_xbox_hints,Controle Xbox: direcional / analógico selecionar · A confirmar · B voltar,Xbox controller: D-pad / stick select · A confirm · B back
 ui_reduce_motion,Reduzir animações da interface,Reduce interface motion
 ui_motion_preferences_failed,A opção foi aplicada mas não pôde ser salva.,The setting was applied but could not be saved.
+ui_capture_new_species,Nova espécie,New species
+ui_capture_open_species,Ver ficha,View species
+instruction_aim_joypad,Direcional ou analógico: mire · Segure e solte A para arremessar,D-pad or stick: aim · Hold and release A to cast
+instruction_wait_joypad,RT: recolher · LT: descer · Aguarde a mordida,RT: retrieve · LT: lower · Wait for a bite
+instruction_hook_joypad,A: fisgar!,A: hook!
+fight_hud_intro_joypad,RT para recolher · solte para aliviar,RT to reel · release to ease
+ui_display_mode,Modo de exibição,Display mode
+ui_windowed,Janela,Windowed
+ui_fullscreen,Tela cheia,Fullscreen

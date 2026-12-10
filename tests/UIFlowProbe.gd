@@ -64,6 +64,67 @@ func _run() -> void:
 	check(act1.scene_file_path == "res://scenes/FishingSpot.tscn", "intro reaches act I")
 	check(SaveManager.has_save() and act1.current_phase == act1.Phase.NAVIGATE, "initial save and navigation preserved")
 	await capture("05_entry_act1.png")
+	var dique_ui := act1.get_node("SharedRuntimeUI") as SharedRuntimeUI
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	pad.pressed = true
+	dique_ui._input(pad)
+	check(SharedRuntimeUI.control_tip("fight_hud_intro").begins_with("RT"), "fight prompt switches to controller")
+	var key := InputEventKey.new()
+	key.keycode = KEY_W
+	key.pressed = true
+	dique_ui._input(key)
+	check(SharedRuntimeUI.control_tip("fight_hud_intro").begins_with("W"), "fight prompt switches back to keyboard")
+	var hud: FishingFightHUD = act1.fight_hud
+	hud.configure_fight(100.0, 100.0)
+	hud.show_fight()
+	hud.update_resistance(90.0, 30.0, true)
+	check(hud._line_warning.visible and hud._fish_icon.self_modulate == UISkin.GOLD, "tension and exhaustion are indicated together")
+	hud.hide_and_reset()
+	check(not hud._line_warning.visible and hud._fish_icon.self_modulate == Color.WHITE, "fight reset clears both indicators")
+	dique_ui.toggle_pause()
+	dique_ui._options_button.pressed.emit()
+	check(dique_ui.current_modal == SharedRuntimeUI.Modal.OPTIONS and get_tree().paused, "options opens during pause")
+	var display := dique_ui._options_panel.find_child("DisplayMode", true, false) as OptionButton
+	var initial_mode := 1 if DisplayPreferences.fullscreen else 0
+	var alternate_mode := 1 - initial_mode
+	display.item_selected.emit(alternate_mode)
+	var preferences := ConfigFile.new()
+	check(preferences.load(DisplayPreferences.PREFERENCES) == OK and preferences.get_value("interface", "fullscreen", null) == (alternate_mode == 1), "display mode persists")
+	display.item_selected.emit(initial_mode)
+	dique_ui._handle_cancel()
+	check(dique_ui.current_modal == SharedRuntimeUI.Modal.PAUSE and get_tree().paused and dique_ui._options_button.has_focus(), "options restores pause and focus")
+	dique_ui._fish_inventory_button.pressed.emit()
+	check(dique_ui._fish_inventory._back.has_focus(), "empty fish collection focuses Back")
+	dique_ui._handle_cancel()
+	check(dique_ui._fish_inventory_button.has_focus() and get_tree().paused, "collection returns focus to pause")
+	dique_ui.resume_gameplay()
+	GameState.caught_fish["tilapia"] = {"count": 1, "biggest_weight": 1.0}
+	check(SaveManager.save_game() and SaveManager.load_game(), "save without fish locations loads")
+	_check_fish_collection(dique_ui, "tilapia", "Location not recorded" if TranslationServer.get_locale().begins_with("en") else "Local não registrado")
+	dique_ui._handle_cancel()
+	dique_ui.resume_gameplay()
+	GameState.add_fish_to_inventory("tilapia", 1.2)
+	GameState.add_fish_to_inventory("tilapia", 1.4)
+	check(GameState.caught_fish["tilapia"]["map_ids"] == ["dique_do_tororo"], "repeat captures deduplicate location")
+	GameState.clear_fish_inventory()
+	check(SaveManager.save_game() and SaveManager.load_game(), "collection survives save reload")
+	_check_fish_collection(dique_ui, "tilapia", "Dique do Tororó")
+	var weights := dique_ui._fish_inventory._weights.text.replace(",", ".")
+	check(weights.contains("1.00 kg") and weights.contains("1.40 kg"), "legacy single catch and new weight records appear after reload")
+	await capture("05_fish_collection.png")
+	dique_ui._handle_cancel()
+	dique_ui.resume_gameplay()
+	var first := FishingCatchTransaction.commit(GameState, SaveManager, "carpa", 0.2)
+	check(first.committed and first.first_species, "capture transaction identifies a new species")
+	act1.capture_card.present("carpa", 0.2, 12.0, first.first_species)
+	await settle()
+	check(act1.capture_card._collection_button.visible, "capture offers a link during navigation")
+	act1.capture_card._collection_button.pressed.emit()
+	check(dique_ui.current_modal == SharedRuntimeUI.Modal.FISH and get_tree().paused, "capture opens the collection directly")
+	check(dique_ui._fish_inventory._species_name.text == act1.capture_card._species.text, "capture selects the matching species")
+	dique_ui._handle_cancel()
+	check(dique_ui.current_modal == SharedRuntimeUI.Modal.NONE and not get_tree().paused, "closing capture collection resumes fishing")
 	act1._return_to_menu_after_act_completion()
 	await wait_transition()
 	check(get_tree().current_scene.scene_file_path == "res://scenes/Main.tscn", "return to menu")
@@ -82,6 +143,15 @@ func _run() -> void:
 		check(get_tree().current_scene.scene_file_path == MapRegistry.get_scene_path(map_id), "pause map routing: " + map_id)
 		check(GameState.current_map_id == map_id and not get_tree().paused, "destination state: " + map_id)
 		await capture("06_entry_" + map_id + ".png")
+		var species_id := "carapicu" if map_id == "itacimirim" else "traira"
+		GameState.add_fish_to_inventory(species_id, 1.2)
+		var destination_ui := get_tree().current_scene.get_node("SharedRuntimeUI") as SharedRuntimeUI
+		check(SaveManager.save_game() and SaveManager.load_game(), "first capture order survives reload")
+		_check_fish_collection(destination_ui, species_id, MapRegistry.get_map_metadata(map_id)["display_name"])
+		check(destination_ui._fish_inventory._list.get_child(0).text == FishData.get_species("tilapia")["name_en" if TranslationServer.get_locale().begins_with("en") else "name_pt"], "older discovery stays first")
+		check(destination_ui._fish_inventory._list.get_children().back().text == destination_ui._fish_inventory._species_name.text, "new discoveries appear at the end")
+		destination_ui._handle_cancel()
+		destination_ui.resume_gameplay()
 	check(SceneTransition.change_to("res://scenes/missing_ui_flow.tscn") == ERR_FILE_NOT_FOUND, "missing path leaves active scene intact")
 	check(not SceneTransition.busy, "invalid path does not lock navigation")
 	# Exercise the recovery view without corrupting any real game resources.
@@ -127,3 +197,18 @@ func _run() -> void:
 	await settle()
 	print("UI_FLOW_OK" if failures == 0 else "UI_FLOW_FAILURES=%d" % failures)
 	get_tree().quit(0 if failures == 0 else 1)
+
+func _check_fish_collection(ui: SharedRuntimeUI, species_id: String, location: String) -> void:
+	ui.toggle_pause()
+	ui._fish_inventory_button.pressed.emit()
+	var view := ui._fish_inventory
+	var species := FishData.get_species(species_id)
+	var english := TranslationServer.get_locale().begins_with("en")
+	var species_name: String = species["name_en" if english else "name_pt"]
+	for button: Button in view._list.get_children():
+		if button.text == species_name:
+			button.grab_focus()
+			break
+	check(view._species_name.text == species_name, "focus opens species card: " + species_id)
+	check(view._portrait.texture is AtlasTexture, "card uses the fish sprite: " + species_id)
+	check(view._locations.text.contains(location), "card displays recorded location: " + species_id)
