@@ -42,3 +42,11 @@ __pycache__/
 *credentials*.cfg
 *secrets*.json
 *secrets*.toml
+
+# Ferramentas de editor locais e credenciais SSH sem extensão
+/addons/godot_ai/
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+_netrc
