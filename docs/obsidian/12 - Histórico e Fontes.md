@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-01
+atualizado: 2026-12-10
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -208,3 +208,7 @@ Os três atos passaram a usar os indicadores Linha e Peixe, um marcador de tens�
 ## 01/12/2026 — Empunhadura e apresentação das varas
 
 Os mapas de margem usam o mesmo tratamento para mostrar o cabo atrás da mão de Arthur e a parte dianteira da vara à frente. Os manifestos e os importadores registram as poses e os pontos de empunhadura. A revisão inclui o teste de todas as combinações de mapa e vara. O preset Windows também exclui o complemento local godot_ai e a pasta de materiais exports. A referência de recuperação é windows-2026-12-01. Ver [[04 - Direção de Arte]], [[11 - Validação e Entrega Windows]] e [[13 - Reconstrução e Salvaguarda]].
+
+## 10/12/2026 — Proteção do repositório privado
+
+O fluxo de manutenção passa a usar branch, PR e revisão de Cristian. O plano do GitHub impediu a imposição da regra no servidor. O teste em repositório descartável confirmou bloqueios locais de commit em main, envio direto, exclusão, reescrita, conteúdo sensível preparado e arquivo de nome sensível. Um commit limpo e um envio de branch passaram. O instalador foi executado duas vezes e o hook anterior recebeu as referências do envio. A consulta ao GitHub confirmou as permissões padrão de leitura do Actions e a opção de criação/aprovação de PRs desabilitada. Ver [[13 - Reconstrução e Salvaguarda]].

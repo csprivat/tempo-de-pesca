@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-01
+atualizado: 2026-12-10
 projeto: Tempo de Pesca
 ---
 # Reconstrução e salvaguarda
@@ -108,3 +108,13 @@ if ((Get-FileHash (Join-Path $backup (Split-Path $zip -Leaf))).Hash -ne $esperad
 ```
 
 Em caso de indisponibilidade do GitHub, abra uma sessão PowerShell, defina `$env:GIT_LFS_SKIP_SMUDGE = "1"` e clone o arquivo com `git clone "CAMINHO/TempoDePesca.gitbundle" repositorio`. Remova a variável dessa sessão com `Remove-Item Env:GIT_LFS_SKIP_SMUDGE`. Selecione a revisão registrada e copie o ZIP preservado para `distributions/`. Confira o hash e prossiga a partir da seção 2. A criação e a guarda dessa segunda cópia são ações do responsável pelo acervo.
+
+## Proteção do clone e revisão de mudanças
+
+Depois de clonar o projeto, execute `python tools/git-hooks/install.py` na raiz. Os hooks ficam no diretório Git local e são compartilhados pelas worktrees desse clone. Repita a instalação quando os hooks versionados forem atualizados. O instalador preserva hooks anteriores, inclusive o envio via Git LFS. Clones com core.hooksPath personalizado precisam integrar os scripts ao caminho escolhido pelo proprietário.
+
+Abra uma branch por alteração, envie a branch e abra uma PR para main. Cristian confere os arquivos alterados e o resultado dos testes antes de efetuar o merge no GitHub. O hook pre-commit verifica o conteúdo preparado para commit e nomes sensíveis, inclusive arquivos adicionados à força. Também barra commits locais em main. O pre-push barra qualquer atualização da referência remota main, incluindo exclusão e reescrita. Um clone sem os hooks, a opção --no-verify ou uma operação pela API podem contornar a proteção local.
+
+A checagem local reconhece formatos usuais de tokens, material de chave privada e algumas atribuições literais. A inspeção do conteúdo cobre arquivos de texto preparados. Arquivos LFS aparecem no índice como ponteiros; para as entregas Windows, confira também o conteúdo real do ZIP. Armazene credenciais fora do histórico, no gerenciador de credenciais ou, para automações, nos segredos do repositório. Caso uma credencial real já tenha sido publicada, revogue-a no provedor antes de corrigir o histórico.
+
+Em 10/12/2026, o GitHub confirmou acesso administrativo e recusou a criação da regra de main no repositório privado pelo plano vigente (HTTP 403). Para ativar a imposição no servidor em plano compatível, aplique à referência refs/heads/main regras ativas de bloqueio de exclusão, bloqueio de atualização fora da sequência do histórico e exigência de PR. Para um mantenedor único, a revisão humana pode ser feita por Cristian antes do merge. O Actions está configurado para token padrão de leitura e sem permissão para criar ou aprovar PRs pelo token padrão. Revise as permissões explícitas de cada workflow novo e conceda apenas as necessárias.

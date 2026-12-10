@@ -1,0 +1,8 @@
+#!/bin/sh
+# Tempo de Pesca managed hook v1
+set -eu
+hook_dir=$(dirname "$0")
+python "$hook_dir/tdp_check_staged.py"
+if test -x "$hook_dir/pre-commit.before-tdp"; then
+    exec "$hook_dir/pre-commit.before-tdp" "$@"
+fi
