@@ -44,3 +44,6 @@ Referências: docs/ECONOMIA.md, docs/BALANCEAMENTO_BRIGA.md e código atual. Ver
 ## Apresentação das compras
 
 A loja do Gerson usa artes próprias e abas. SharedRuntimeUI bloqueia a compra de varas e iscas quando o saldo é insuficiente, informa o preço e distingue itens equipados, adquiridos e ainda compráveis. O catálogo é construído a partir do cadastro de equipamentos e também lista itens que ainda dependem de um mapa ou de um presente da história. Ver [[06 - UI-UX]].
+
+
+A interface usa ilustrações próprias para camarão, sardinha e isca de fundo. Os ícones integram o catálogo e a interface de pesca.

@@ -3,6 +3,7 @@ class_name EquipmentRegistry
 
 const BAIT_ARTIFICIAL_ID: String = "artificial"
 const BAIT_COASTAL_PLUG_ID: String = "plug_costeiro"
+const BOTTOM_LURE_ART := "res://assets/acts/act_3/equipment/bottom_jig_v1.svg"
 const BAIT_BOTTOM_LURE_ID: String = "isca_fundo"
 const REGIONAL_BAIT_IDS: Array[String] = [BAIT_COASTAL_PLUG_ID, BAIT_BOTTOM_LURE_ID]
 
@@ -84,7 +85,7 @@ const BAITS: Array[Dictionary] = [
 		"display_name": "Isca de fundo",
 		"origin_act_id": "act_3",
 		"required_map_id": "pituacu",
-		"tint": Color("faad67")
+		"tint": Color.WHITE
 	}
 ]
 

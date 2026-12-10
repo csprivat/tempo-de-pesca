@@ -279,6 +279,7 @@ func configure_terminal(bait_id: String, terminal_global_position: Vector2) -> v
 	terminal_rig.global_position = terminal_global_position
 	terminal_rig.visible = true
 	var uses_plug := EquipmentRegistry.is_artificial_bait(bait_id)
+	plug_sprite.texture = preload(EquipmentRegistry.BOTTOM_LURE_ART) if bait_id == EquipmentRegistry.BAIT_BOTTOM_LURE_ID else PLUG_TEXTURE
 	plug_sprite.self_modulate = EquipmentRegistry.get_bait_tint(bait_id)
 	plug_visual.visible = uses_plug
 	sinker.visible = not uses_plug

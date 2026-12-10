@@ -21,9 +21,12 @@ var video: VideoStreamPlayer
 var portrait: TextureRect
 var portrait_clip: Control
 var dialogue_panel: Panel
+var speaker_label: Label
 var dialogue: Label
 var advance: Button
 var shade: ColorRect
+var _envelope: Button
+var _letter: Button
 var motion: Tween
 var transition: Tween
 var _was_paused := false
@@ -108,6 +111,15 @@ func _build_presentation() -> void:
 	dialogue_font.variation_opentype = {"wght": 700.0}
 	dialogue.add_theme_font_override("font", dialogue_font)
 	dialogue_panel.add_child(dialogue)
+	speaker_label = Label.new()
+	speaker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	speaker_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UISkin.menu_command_text(speaker_label, 27, Color("fff6df"))
+	var badge := StyleBoxFlat.new()
+	badge.bg_color = Color("356461")
+	badge.set_corner_radius_all(24)
+	speaker_label.add_theme_stylebox_override("normal", badge)
+	dialogue_panel.add_child(speaker_label)
 	dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dialogue.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UISkin.place(dialogue, Rect2(64, 140, 372, 220))
@@ -125,11 +137,44 @@ func _build_presentation() -> void:
 	canvas.add_child(skip)
 	UISkin.place(skip, Rect2(1640, 42, 205, 48))
 	skip.pressed.connect(finish)
+	_build_envelope()
 	shade = ColorRect.new()
 	shade.color = Color.BLACK
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(shade)
 	UISkin.place(shade, Rect2(Vector2.ZERO, SIZE))
+
+func _build_envelope() -> void:
+	_envelope = preload("res://scripts/PituacuEnvelope.gd").new()
+	canvas.add_child(_envelope)
+	UISkin.place(_envelope, Rect2(1390, 917, 156, 64))
+	_envelope.hide()
+	_envelope.pressed.connect(_open_envelope)
+
+	_letter = Button.new()
+	_letter.text = "Para você, meu filho\n\nVoltar à caminhada"
+	UISkin.paper_menu_command(_letter)
+	_letter.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_letter.add_theme_stylebox_override("normal", UISkin.paper_menu_panel())
+	_letter.add_theme_stylebox_override("hover", UISkin.paper_menu_panel())
+	_letter.add_theme_stylebox_override("pressed", UISkin.paper_menu_panel())
+	canvas.add_child(_letter)
+	UISkin.place(_letter, Rect2(690, 400, 540, 280))
+	_letter.hide()
+	_letter.pressed.connect(_close_envelope)
+
+func _open_envelope() -> void:
+	if _done or _transitioning or shot_index != 4:
+		return
+	video.paused = true
+	_envelope.hide()
+	_letter.show()
+	_letter.grab_focus()
+
+func _close_envelope() -> void:
+	_letter.hide()
+	_envelope.show()
+	video.paused = false
 
 func _fit() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
@@ -147,6 +192,13 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.echo:
+		return
+	if _letter.visible:
+		if event.is_action_pressed(&"ui_cancel"):
+			get_viewport().set_input_as_handled()
+			_close_envelope()
+		return
+	if shot_index == 4 and _envelope.has_focus() and event.is_action_pressed(&"ui_accept"):
 		return
 	if event.is_action_pressed(&"ui_accept"):
 		get_viewport().set_input_as_handled()
@@ -189,6 +241,7 @@ func _show_video(index: int) -> void:
 		video.play()
 		create_tween().tween_property(shade, "color:a", 0.0, 0.6)
 	video.paused = false
+	_envelope.visible = index == 4
 
 func _show_dialogue(index: int) -> void:
 	shot_index = index
@@ -206,6 +259,8 @@ func _show_dialogue(index: int) -> void:
 		UISkin.place(dialogue_panel, Rect2(230, 100, 500, 500))
 		dialogue_panel.set("points_left", false)
 		UISkin.place(dialogue, Rect2(64, 140, 372, 220))
+	speaker_label.text = "Arthur" if dialogue_index == 1 else "Cristian"
+	UISkin.place(speaker_label, Rect2((dialogue_panel.size.x - 180.0) * 0.5, 63, 180, 48))
 	var source: Texture2D = load(MEDIA + "quadro%d.png" % (dialogue_index + 1))
 	var cropped := AtlasTexture.new()
 	cropped.atlas = source
@@ -223,6 +278,7 @@ func _show_dialogue(index: int) -> void:
 
 func _on_video_finished() -> void:
 	if shot_index == 4:
+		_envelope.hide()
 		_stop_ending_music(0.6)
 		_transitioning = true
 		transition = create_tween()

@@ -27,11 +27,11 @@ const HOOK_ART := "res://assets/acts/act_2/equipment/fishing/universal_hook_v1.p
 const BAIT_ART := {
 	"minhoca": "res://assets/acts/act_1/equipment/baits/worm_bait_v1.png",
 	"massa": "res://assets/acts/act_1/equipment/baits/dough_bait_v1.png",
-	"camarao": HOOK_ART,
-	"sardinha": HOOK_ART,
+	"camarao": "res://assets/acts/act_2/equipment/fishing/shrimp_bait_v1.svg",
+	"sardinha": "res://assets/acts/act_2/equipment/fishing/sardine_bait_v1.svg",
 	EquipmentRegistry.BAIT_ARTIFICIAL_ID: PLUG_ART,
 	EquipmentRegistry.BAIT_COASTAL_PLUG_ID: PLUG_ART,
-	EquipmentRegistry.BAIT_BOTTOM_LURE_ID: PLUG_ART,
+	EquipmentRegistry.BAIT_BOTTOM_LURE_ID: EquipmentRegistry.BOTTOM_LURE_ART,
 }
 static var _item_textures: Dictionary = {}
 
