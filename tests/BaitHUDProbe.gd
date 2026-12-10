@@ -27,6 +27,18 @@ func _run() -> void:
 		await get_tree().process_frame
 		var ui: SharedRuntimeUI = scene.get_node("SharedRuntimeUI")
 		verify(ui, "minhoca", map)
+		await get_tree().process_frame
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = ui.pause_button.get_global_transform_with_canvas() * Vector2(8, 8)
+		click.pressed = true
+		get_viewport().push_input(click, true)
+		click.pressed = false
+		get_viewport().push_input(click, true)
+		if ui.current_modal != SharedRuntimeUI.Modal.PAUSE:
+			failures += 1
+			push_error("BAIT_HUD_FAILED: Menu card edge did not open pause in " + map)
+		ui.resume_gameplay()
 		ui.toggle_shop()
 		ui._on_bait_button_pressed("massa")
 		verify(ui, "massa", map + " shop")
@@ -39,6 +51,16 @@ func _run() -> void:
 		verify(ui, "minhoca", map + " restore")
 		GameState.select_bait("massa")
 		verify(ui, "massa", map + " state")
+		if map == "Pituacu":
+			var jig := EquipmentRegistry.BAIT_BOTTOM_LURE_ID
+			GameState.unlock_bait(jig)
+			GameState.select_bait(jig)
+			verify(ui, jig, "Pituaçu jig")
+			var rig: ArthurAct2EquipmentRig = scene.fishing.equipment_rig
+			rig.configure_terminal(jig, Vector2.ZERO)
+			if rig.plug_sprite.texture.resource_path != EquipmentRegistry.BOTTOM_LURE_ART:
+				failures += 1
+				push_error("BAIT_HUD_FAILED: Pituaçu terminal did not use the jig")
 		get_tree().paused = false
 		scene.queue_free()
 		await get_tree().process_frame

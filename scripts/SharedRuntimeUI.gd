@@ -351,59 +351,57 @@ func _notify_equipment_changed() -> void:
 func _build_visual_identity() -> void:
 	var hud := $ActionUI/HUD as Control
 	hud.theme = UISkin.THEME
-	var background := Panel.new()
-	background.name = "MinimalHUDBackground"
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	background.add_theme_stylebox_override("panel", UISkin.paper_menu_panel())
-	background.self_modulate.a = 0.42
-	hud.add_child(background)
-	hud.move_child(background, 0)
-	background.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	background.offset_left = -360
-	background.offset_right = -40
-	background.offset_top = 28
-	background.offset_bottom = 88
 	shop_button.hide()
-	pause_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	pause_button.offset_left = -148
-	pause_button.offset_right = -40
-	pause_button.offset_top = 28
-	pause_button.offset_bottom = 88
-	pause_button.icon = preload("res://assets/shared/ui/icons/pause_v1.svg")
-	pause_button.add_theme_constant_override("icon_max_width", 24)
-	pause_button.expand_icon = true
+	var strip := HBoxContainer.new()
+	strip.name = "FishingMenu"
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.add_theme_constant_override("separation", 10)
+	hud.add_child(strip)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	strip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	strip.offset_left = -40
+	strip.offset_right = -40
+	strip.offset_top = 28
+	strip.offset_bottom = 88
+
 	UISkin.paper_menu_command(pause_button)
 	pause_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pause_button.add_theme_font_size_override("font_size", 18)
-	pause_button.add_theme_color_override("font_outline_color", Color("fff4de"))
-	pause_button.add_theme_constant_override("outline_size", 2)
-	for state: String in ["normal", "disabled"]:
-		pause_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	for state: String in ["hover", "hover_pressed", "pressed"]:
-		var highlight := pause_button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
-		highlight.bg_color.a = 0.42
-		highlight.shadow_size = 0
-		pause_button.add_theme_stylebox_override(state, highlight)
-	pause_button.text = tr("ui_menu")
-	_hud_bait_image = UISkin.image(null, Vector2.ZERO)
-	hud.add_child(_hud_bait_image)
-	_hud_bait_image.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_hud_bait_image.offset_left = -344
-	_hud_bait_image.offset_right = -312
-	_hud_bait_image.offset_top = 38
-	_hud_bait_image.offset_bottom = 78
+	pause_button.custom_minimum_size = Vector2(118, 60)
+	pause_button.add_theme_font_size_override("font_size", 20)
+	UISkin.menu_icon(pause_button, preload("res://assets/shared/ui/icons/pause_v1.svg"), 22)
+	pause_button.expand_icon = true
+
+	# Both cards keep the scene visible. The whole Menu card owns its input states.
+	var paper := pause_button.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
+	paper.bg_color.a = 0.76
+	paper.shadow_size = 2
+	pause_button.add_theme_stylebox_override("normal", paper)
+	pause_button.add_theme_stylebox_override("hover", paper)
+	var pressed := pause_button.get_theme_stylebox("pressed").duplicate() as StyleBoxFlat
+	pressed.bg_color.a = paper.bg_color.a
+	pause_button.add_theme_stylebox_override("pressed", pressed)
+	pause_button.add_theme_stylebox_override("hover_pressed", pressed)
+
+	var bait_card := PanelContainer.new()
+	bait_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bait_paper := paper.duplicate() as StyleBoxFlat
+	bait_paper.bg_color.a = 0.56
+	bait_paper.content_margin_left = 14
+	bait_paper.content_margin_right = 16
+	bait_card.add_theme_stylebox_override("panel", bait_paper)
+	strip.add_child(bait_card)
+	var bait_row := HBoxContainer.new()
+	bait_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bait_row.add_theme_constant_override("separation", 10)
+	bait_card.add_child(bait_row)
+	_hud_bait_image = UISkin.image(null, Vector2(32, 38))
+	_hud_bait_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bait_row.add_child(_hud_bait_image)
 	_hud_bait_label = Label.new()
 	_hud_bait_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UISkin.menu_command_text(_hud_bait_label, 18, UISkin.PAPER_INK)
-	_hud_bait_label.add_theme_color_override("font_outline_color", Color("fff4de"))
-	_hud_bait_label.add_theme_constant_override("outline_size", 2)
-	hud.add_child(_hud_bait_label)
-	_hud_bait_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_hud_bait_label.offset_left = -298
-	_hud_bait_label.offset_right = -156
-	_hud_bait_label.offset_top = 28
-	_hud_bait_label.offset_bottom = 88
-	_hud_bait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UISkin.menu_command_text(_hud_bait_label, 20, UISkin.PAPER_INK)
+	bait_row.add_child(_hud_bait_label)
+	pause_button.reparent(strip, false)
 	_refresh_hud_bait()
 	pause_menu.theme = UISkin.menu_theme()
 	shop_panel.theme = UISkin.THEME

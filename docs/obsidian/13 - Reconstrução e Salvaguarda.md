@@ -120,3 +120,8 @@ Abra uma branch por alteração, envie a branch e abra uma PR para main. Cristia
 A checagem local reconhece formatos usuais de tokens, material de chave privada e algumas atribuições literais. A inspeção do conteúdo cobre arquivos de texto preparados. Arquivos LFS aparecem no índice como ponteiros; para as entregas Windows, confira também o conteúdo real do ZIP. Armazene credenciais fora do histórico, no gerenciador de credenciais ou, para automações, nos segredos do repositório. Caso uma credencial real já tenha sido publicada, revogue-a no provedor antes de corrigir o histórico.
 
 Em 10/12/2026, o GitHub confirmou acesso administrativo e recusou a criação da regra de main no repositório privado pelo plano vigente (HTTP 403). Para ativar a imposição no servidor em plano compatível, aplique à referência refs/heads/main regras ativas de bloqueio de exclusão, bloqueio de atualização fora da sequência do histórico e exigência de PR. Para um mantenedor único, a revisão humana pode ser feita por Cristian antes do merge. O Actions está configurado para token padrão de leitura e sem permissão para criar ou aprovar PRs pelo token padrão. Revise as permissões explícitas de cada workflow novo e conceda apenas as necessárias.
+
+
+## Recuperação da segunda edição de 10/12/2026
+
+Use o procedimento acima com a referência origin/codex/proxima-edicao-20261210 durante a revisão e com windows-2026-12-10-r2 após a integração e a criação da tag. O ZIP via Git LFS, no caminho de distribuição descrito acima, tem 757.721.085 bytes. SHA-256: cc7f4d975a027cb95a6cd7d00daa343c503ced4874948fd69a2a613afe8cf9f3. Mantenha o executável e o PCK juntos.

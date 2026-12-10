@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="144" viewBox="0 0 256 144">
+  <defs>
+    <linearGradient id="rubber" x2="0" y2="1">
+      <stop stop-color="#596044"/>
+      <stop offset=".5" stop-color="#a5834a"/>
+      <stop offset="1" stop-color="#dfb16a"/>
+    </linearGradient>
+    <linearGradient id="lead" x2="0" y2="1">
+      <stop stop-color="#c5c9bd"/>
+      <stop offset="1" stop-color="#4e5248"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft body and paddle tail -->
+  <path d="M195 81C168 70 140 78 112 86L60 98C51 100 47 94 42 86L33 77Q25 73 22 83L17 111Q17 120 27 120Q42 118 51 110Q55 107 64 107L122 107Q162 107 195 103Z" fill="url(#rubber)" stroke="#342e24" stroke-width="3"/>
+  <path d="M60 101Q129 91 181 84" fill="none" stroke="#eed195" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M87 100l8 5m6-7 9 6m5-8 9 7m6-9 9 8" fill="none" stroke="#645436" stroke-width="2"/>
+  <!-- Exposed single hook and weighted head -->
+  <path d="M203 88H160C139 88 134 71 146 64Q157 59 170 69" fill="none" stroke="#353632" stroke-width="5"/>
+  <path d="M161 62l11 9-14-2Z" fill="#353632"/>
+  <path d="M203 88H160C139 88 134 71 146 64" fill="none" stroke="#aab0a0" stroke-width="1.4"/>
+  <circle cx="224" cy="64" r="5" fill="none" stroke="#565a51" stroke-width="3"/>
+  <path d="m221 68-7 11" stroke="#565a51" stroke-width="4"/>
+  <path d="M187 84Q198 72 215 78Q231 85 228 98Q225 111 209 111L187 104Z" fill="url(#lead)" stroke="#414337" stroke-width="2.5"/>
+  <circle cx="216" cy="91" r="5" fill="#ded0a4"/>
+  <circle cx="217" cy="91" r="3" fill="#2b2821"/>
+</svg>

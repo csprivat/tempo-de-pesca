@@ -22,7 +22,6 @@ config/custom_user_dir_name.windows_distribution="Tempo de Pesca"
 [autoload]
 
 DisplayPreferences="*res://scripts/DisplayPreferences.gd"
-
 GameState="*res://scripts/GameState.gd"
 SaveManager="*res://scripts/SaveManager.gd"
 AudioManager="*res://scripts/AudioManager.gd"

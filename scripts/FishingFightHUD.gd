@@ -13,7 +13,7 @@ var _fish_label_key := "fish_stamina"
 var _high_tension := false
 var _show_intro := false
 
-var _fish_icon: TextureRect
+@onready var _fish_icon: TextureRect = $FishIcon
 @onready var _line_warning: Label = $LineWarning
 @onready var _status: Label = $Status
 @onready var _intro_timer: Timer = $IntroTimer
@@ -98,7 +98,9 @@ func cancel_intro() -> void:
 func hide_and_reset() -> void:
 	_ensure_nodes()
 	visible = false
-	Motion.reset(_fish_icon)
+	# The encounter can reset the HUD before its @onready references are assigned.
+	if _fish_icon != null:
+		Motion.reset(_fish_icon)
 	line_tension_bar.min_value = 0.0
 	line_tension_bar.max_value = 1.0
 	line_tension_bar.value = 0.0
@@ -133,8 +135,6 @@ func _refresh_status() -> void:
 	_status.offset_left = 244.0 if _fish_label_key == "fish_exhausted" else 19.0
 
 func _ensure_nodes() -> void:
-	if _fish_icon == null:
-		_fish_icon = get_node("FishIcon") as TextureRect
 	if line_tension_label == null:
 		line_tension_label = get_node("LineTensionLabel") as Label
 	if line_tension_bar == null:

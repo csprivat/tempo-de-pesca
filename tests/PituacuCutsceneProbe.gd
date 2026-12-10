@@ -73,7 +73,13 @@ func _run() -> void:
 		check(is_equal_approx(position_before, cutscene.video.stream_position), "walking position held")
 		check(cutscene.portrait.scale.x > 1.0, "native portrait tween advances")
 		check(cutscene.dialogue.get_line_count() * cutscene.dialogue.get_line_height() <= cutscene.dialogue.size.y, "dialogue fits speech balloon")
-		check(cutscene.dialogue_panel.get("_body_style").get_corner_radius(CORNER_TOP_LEFT) == UISkin.CORNER_RADIUS, "speech box uses the shared corner radius")
+		var silhouette: PackedVector2Array = cutscene.dialogue_panel.call("_silhouette")
+		check(not Geometry2D.triangulate_polygon(silhouette).is_empty(), "speech balloon is a single fillable silhouette")
+		var points_left: bool = expected == 2
+		var balloon_width: float = cutscene.dialogue_panel.size.x
+		check(Array(silhouette).any(func(point: Vector2) -> bool:
+			return point.x < 0.0 if points_left else point.x > balloon_width
+		), "speech tail extends toward the speaker")
 		await capture("quadro%d" % expected)
 		cutscene.request_advance()
 		await get_tree().process_frame
@@ -81,6 +87,11 @@ func _run() -> void:
 	check(is_instance_valid(cutscene) and cutscene.shot_index == 4, "final walking follows all dialogues")
 	check(cutscene.video.stream_position > held_position, "final walking resumes")
 	await capture("video_final")
+	check(cutscene._envelope.visible, "envelope appears during final walking")
+	cutscene._envelope.pressed.emit()
+	check(cutscene._letter.visible and cutscene.video.paused, "opening envelope pauses the final walk")
+	cutscene._letter.pressed.emit()
+	check(not cutscene._letter.visible and not cutscene.video.paused, "closing letter resumes the same walk")
 	var finish_deadline := Time.get_ticks_msec() + 5000
 	while completed_count == 0 and Time.get_ticks_msec() < finish_deadline:
 		await get_tree().process_frame

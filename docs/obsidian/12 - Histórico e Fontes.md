@@ -220,3 +220,8 @@ O HUD compartilhado destaca tensão crítica e peixe cansado junto aos respectiv
 No código local, as verificações headless UIFlowProbe, GersonShopProbe, RodProgressionProbe e FightBalanceProbe passaram no Godot 4.7.1. UIFlowProbe reportou um recurso ainda em uso no encerramento. Ficam pendentes a conferência visual em 720p e 1080p e a validação com controle físico.
 
 Na preparação da entrega corrigimos a inicialização do ícone do peixe ao abrir os mapas de margem. O teste de economia passou a verificar compra e equipagem em etapas distintas. Os resultados do executável e os dados de recuperação estão em [[11 - Validação e Entrega Windows]] e [[13 - Reconstrução e Salvaguarda]].
+
+
+## 10/12/2026 — Segunda edição Windows
+
+A revisão inclui a sequência do envelope de Pituaçu, ajustes nos balões e nas interfaces do mapa e da pesca, além das ilustrações de iscas. A base Git da edição é a integração da PR #2 (781443e).

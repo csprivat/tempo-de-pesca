@@ -1682,7 +1682,9 @@ func _reset_fishing_line_simulation() -> void:
 
 func _configure_terminal_visual(bait_id: String) -> void:
 	var uses_plug := EquipmentRegistry.is_artificial_bait(bait_id)
-	$Hook/ArtificialBaitVisual/Plug.self_modulate = EquipmentRegistry.get_bait_tint(bait_id)
+	var plug: Sprite2D = $Hook/ArtificialBaitVisual/Plug
+	plug.texture = preload(EquipmentRegistry.BOTTOM_LURE_ART) if bait_id == EquipmentRegistry.BAIT_BOTTOM_LURE_ID else ArthurAct2EquipmentRig.PLUG_TEXTURE
+	plug.self_modulate = EquipmentRegistry.get_bait_tint(bait_id)
 	natural_bait_visual.visible = not uses_plug
 	artificial_bait_visual.visible = uses_plug
 	worm_bait_sprite.visible = bait_id == "minhoca"

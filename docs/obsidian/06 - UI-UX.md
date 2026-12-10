@@ -89,3 +89,6 @@ O inventário exibe as espécies já capturadas em ordem de descoberta. A ficha 
 As dicas de pesca acompanham o último dispositivo utilizado e usam a nomenclatura do controle Xbox. Reduzir animações conserva os estados de aviso e desativa as transições novas do cartão, do ícone de peixe cansado e do inventário.
 
 Na Loja do Gerson, Comprar adiciona o item ao conjunto de itens adquiridos. Equipar é uma ação separada e gratuita. O item ativo mostra o estado Equipado no espaço da ação.
+
+
+Os marcadores de destino e a interface durante a pesca foram revisados. Os balões de diálogo ajustam a apresentação do texto, e a sequência de Pituaçu ganhou a interação com o envelope.

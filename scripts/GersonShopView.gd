@@ -38,7 +38,6 @@ static func art_available() -> bool:
 
 func build(ui: SharedRuntimeUI) -> void:
 	set_process(false)
-	theme = _shop_theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas = Control.new()
 	add_child(canvas)
@@ -48,18 +47,16 @@ func build(ui: SharedRuntimeUI) -> void:
 		_add_shop_art()
 	_add_greeting_caption(has_art)
 	var panel := PanelContainer.new()
+	panel.theme = _shop_theme()
 	canvas.add_child(panel)
 	var panel_x := 865.0 if has_art else (DESIGN_SIZE.x - 1023.0) * 0.5
 	UISkin.place(panel, Rect2(panel_x, 32, 1023, 1016))
-	var style := UISkin.menu_panel()
-	style.bg_color = Color(UISkin.MENU_COMMAND_INK, 0.68 if has_art else 0.96)
-	style.content_margin_left = 28
-	style.content_margin_right = 28
-	style.content_margin_top = 24
-	style.content_margin_bottom = 20
-	panel.add_theme_stylebox_override("panel", style)
+	var paper := UISkin.paper_menu_panel()
+	paper.content_margin_top = 44
+	paper.content_margin_bottom = 20
+	panel.add_theme_stylebox_override("panel", paper)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 9)
 	panel.add_child(body)
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 20)
@@ -67,12 +64,13 @@ func build(ui: SharedRuntimeUI) -> void:
 	ui.shop_title_label.reparent(header)
 	ui.shop_title_label.text = tr("ui_gerson_shop")
 	UISkin.menu_title(ui.shop_title_label, 42)
+	ui.shop_title_label.add_theme_color_override("font_color", UISkin.PAPER_INK)
 	ui.shop_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	ui.shop_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui.shop_balance_label.reparent(header)
 	ui.shop_balance_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ui.close_shop_button.reparent(header)
-	UISkin.secondary(ui.close_shop_button)
+	UISkin.paper_menu_command(ui.close_shop_button)
 	UISkin.menu_icon(ui.close_shop_button, UISkin.MENU_BACK_ICON, 22)
 	var tab_row := HBoxContainer.new()
 	tab_row.add_theme_constant_override("separation", 12)
@@ -88,9 +86,15 @@ func build(ui: SharedRuntimeUI) -> void:
 		button.toggle_mode = true
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		UISkin.secondary(button)
+		UISkin.paper_menu_command(button)
 		UISkin.menu_icon(button, tab_icons[tabs.size()], 22)
-		button.theme_type_variation = &"ShopTab"
+		button.custom_minimum_size.y = 56
+		var selected := button.get_theme_stylebox("pressed").duplicate() as StyleBoxFlat
+		selected.bg_color = Color("ded0af")
+		selected.border_color = UISkin.PAPER_EDGE
+		selected.border_width_bottom = 4
+		button.add_theme_stylebox_override("pressed", selected)
+		button.add_theme_stylebox_override("hover_pressed", selected)
 		button.pressed.connect(select_tab.bind(tabs.size()))
 		tab_row.add_child(button)
 		tabs.append(button)
@@ -105,7 +109,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	for index in range(3):
 		var page := VBoxContainer.new()
 		page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		page.add_theme_constant_override("separation", 16)
+		page.add_theme_constant_override("separation", 12)
 		page_root.add_child(page)
 		pages.append(page)
 	for bait: Dictionary in EquipmentRegistry.get_all_baits():
@@ -125,7 +129,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		content.add_child(details)
-		UISkin.menu_title(_add_label(details, tr("bait_" + bait_id), 30), 30)
+		_item_title(details, tr("bait_" + bait_id))
 		var description_key := "ui_shop_bait_" + bait_id
 		var description := tr(description_key)
 		if description != description_key:
@@ -144,7 +148,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(details)
-		UISkin.menu_title(_add_label(details, String(rod.display_name), 30), 30)
+		_item_title(details, String(rod.display_name))
 		_add_label(details, tr("ui_rod_level_%d" % int(rod.level)), 22)
 		var button := Button.new()
 		button.name = String(rod.id)
@@ -159,6 +163,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	ui.inventory_list.scroll_active = true
 	ui.inventory_value_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ui.sell_all_button.custom_minimum_size.y = 60
+	UISkin.paper_menu_command(ui.sell_all_button)
 	UISkin.menu_icon(ui.sell_all_button, tab_icons[2], 22)
 	ui.sell_all_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	pager = HBoxContainer.new()
@@ -168,7 +173,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	previous_page = Button.new()
 	previous_page.text = tr("ui_shop_page_previous")
 	previous_page.custom_minimum_size.y = 48
-	UISkin.secondary(previous_page)
+	UISkin.paper_menu_command(previous_page)
 	UISkin.menu_icon(previous_page, UISkin.MENU_BACK_ICON, 20)
 	previous_page.pressed.connect(_turn_page.bind(-1))
 	pager.add_child(previous_page)
@@ -178,7 +183,7 @@ func build(ui: SharedRuntimeUI) -> void:
 	next_page = Button.new()
 	next_page.text = tr("ui_shop_page_next")
 	next_page.custom_minimum_size.y = 48
-	UISkin.secondary(next_page)
+	UISkin.paper_menu_command(next_page)
 	UISkin.menu_icon(next_page, UISkin.MENU_NEXT_ICON, 20)
 	next_page.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	next_page.pressed.connect(_turn_page.bind(1))
@@ -305,22 +310,10 @@ func _art_grade(gain: float, contrast: float, saturation: float, shadow_lift: fl
 func _shop_theme() -> Theme:
 	var local_theme := UISkin.menu_theme().duplicate() as Theme
 	local_theme.set_type_variation(&"ShopTab", &"SecondaryButton")
-	var tab := StyleBoxFlat.new()
-	tab.set_corner_radius_all(UISkin.CORNER_RADIUS)
-	tab.bg_color = Color(UISkin.MENU_CONTROL, 0.65)
-	tab.border_color = Color(UISkin.MENU_MUTED, 0.25)
-	tab.border_width_bottom = 1
-	tab.content_margin_left = 16
-	tab.content_margin_right = 16
-	local_theme.set_stylebox(&"normal", &"ShopTab", tab)
-	var selected := tab.duplicate() as StyleBoxFlat
-	selected.bg_color = UISkin.MENU_CONTROL.lightened(0.13)
-	selected.border_color = UISkin.MENU_COMMAND_ACCENT
-	selected.border_width_bottom = 3
-	local_theme.set_stylebox(&"pressed", &"ShopTab", selected)
-	local_theme.set_stylebox(&"hover_pressed", &"ShopTab", selected)
+	local_theme.set_color("font_color", "Label", UISkin.PAPER_INK)
+	local_theme.set_color("default_color", "RichTextLabel", UISkin.PAPER_INK)
 	var rule := StyleBoxLine.new()
-	rule.color = Color(UISkin.MENU_MUTED, 0.35)
+	rule.color = Color("c7b997")
 	local_theme.set_stylebox(&"separator", &"HSeparator", rule)
 	return local_theme
 
@@ -328,10 +321,10 @@ func _card(parent: Control, height: float) -> HBoxContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.y = height
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color.TRANSPARENT
+	style.bg_color = Color("fff4de")
 	style.set_corner_radius_all(UISkin.CORNER_RADIUS)
-	style.border_color = Color(UISkin.MENU_MUTED, 0.23)
-	style.border_width_bottom = 1
+	style.border_color = Color("d1bfa1")
+	style.set_border_width_all(1)
 	style.content_margin_left = 20
 	style.content_margin_right = 20
 	style.content_margin_top = 12
@@ -342,6 +335,11 @@ func _card(parent: Control, height: float) -> HBoxContainer:
 	row.add_theme_constant_override("separation", 20)
 	panel.add_child(row)
 	return row
+
+func _item_title(parent: Node, text: String) -> void:
+	var label := _add_label(parent, text, 30)
+	UISkin.menu_title(label, 30)
+	label.add_theme_color_override("font_color", UISkin.PAPER_INK)
 
 func _add_label(parent: Node, text: String, font_size: int) -> Label:
 	var label := Label.new()
@@ -400,13 +398,15 @@ func _turn_page(direction: int) -> void:
 		previous_page.grab_focus()
 
 func _add_equipment_action(button: Button, details: VBoxContainer) -> void:
+	UISkin.paper_menu_command(button)
+	button.add_theme_font_size_override("font_size", 22)
 	var action_row := HBoxContainer.new()
 	details.add_child(action_row)
 	var indicator := Label.new()
 	indicator.name = "EquippedIndicator"
 	indicator.text = tr("equipped")
 	indicator.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UISkin.menu_command_text(indicator, 22, UISkin.GOLD)
+	UISkin.menu_command_text(indicator, 22, Color("425d53"))
 	indicator.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	action_row.add_child(indicator)
 	button.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END

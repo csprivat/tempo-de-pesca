@@ -215,3 +215,8 @@ O pacote Windows abriu no Ato I com uma partida de 29/11 r2 presente no perfil i
 Com uma partida da edição de 01/12 presente em um perfil isolado, o pacote abriu no Ato I. Uma partida salva na nova edição foi retomada em outro processo com saldo de 843 moedas. O teste do pacote carregou os três mapas e abriu suas lojas. O Godot registrou um recurso em uso ao encerrar o teste de troca de edição e dois ao encerrar o teste dos mapas. Estes foram testes automatizados.
 
 A pasta jogável local é TempoDePesca-Windows-20261210. O ZIP de 752.875.135 bytes passou pela leitura integral e pela varredura de credenciais. As cópias locais foram conferidas por hash. SHA-256 do ZIP: 36e34725d15cd3f11253ddef185326510eda4b70ba357cf7705f725d56a99e94.
+
+
+## 10/12/2026 — Segunda edição Windows
+
+O executável iniciou no Ato I com uma partida da primeira edição de 10/12 no perfil isolado e retomou a própria partida em outro processo com 843 moedas. Os três mapas e lojas abriram. O ZIP passou pela leitura integral e a cópia local foi conferida por SHA-256. A pasta local se chama TempoDePesca-Windows-20261210-r2.
