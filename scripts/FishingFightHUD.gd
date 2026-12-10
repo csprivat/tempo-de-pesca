@@ -1,6 +1,7 @@
 class_name FishingFightHUD
 extends Control
 
+const Motion = preload("res://scripts/UIMotion.gd")
 const WARNING_THRESHOLD := 0.77
 const WARNING_CLEAR_THRESHOLD := 0.72
 
@@ -12,6 +13,8 @@ var _fish_label_key := "fish_stamina"
 var _high_tension := false
 var _show_intro := false
 
+var _fish_icon: TextureRect
+@onready var _line_warning: Label = $LineWarning
 @onready var _status: Label = $Status
 @onready var _intro_timer: Timer = $IntroTimer
 @onready var _threshold_marker: ColorRect = $LineTensionBar/Threshold
@@ -21,6 +24,8 @@ func update_resistance(line_tension: float, resistance_remaining: float, tired: 
 	if key != _fish_label_key:
 		_fish_label_key = key
 		_refresh_translated_labels()
+		if tired:
+			Motion.reveal(_fish_icon, Motion.PANEL_SECONDS, 0.45)
 	update_meters(line_tension, resistance_remaining)
 
 func _ready() -> void:
@@ -28,6 +33,7 @@ func _ready() -> void:
 	UISkin.menu_command_text(line_tension_label, 26)
 	UISkin.menu_command_text(fish_stamina_label, 26)
 	UISkin.menu_command_text(_status, 22)
+	UISkin.menu_command_text(_line_warning, 20)
 	_threshold_marker.anchor_left = WARNING_THRESHOLD
 	_threshold_marker.anchor_right = WARNING_THRESHOLD
 	_refresh_translated_labels()
@@ -92,6 +98,7 @@ func cancel_intro() -> void:
 func hide_and_reset() -> void:
 	_ensure_nodes()
 	visible = false
+	Motion.reset(_fish_icon)
 	line_tension_bar.min_value = 0.0
 	line_tension_bar.max_value = 1.0
 	line_tension_bar.value = 0.0
@@ -111,16 +118,23 @@ func _refresh_translated_labels() -> void:
 func _refresh_status() -> void:
 	if _status == null:
 		return
+	_line_warning.visible = _high_tension
+	_line_warning.text = tr("fight_hud_release")
+	_threshold_marker.color = Color("#ffb86b") if _high_tension else Color("#f1eee8")
+	_threshold_marker.offset_left = -3.0 if _high_tension else -1.0
+	_threshold_marker.offset_right = 3.0 if _high_tension else 1.0
+	_fish_icon.self_modulate = UISkin.GOLD if _fish_label_key == "fish_exhausted" else Color.WHITE
 	var key := ""
 	if _fish_label_key == "fish_exhausted":
 		key = _fish_label_key
-	elif _high_tension:
-		key = "fight_hud_release"
-	elif _show_intro:
+	elif _show_intro and not _high_tension:
 		key = "fight_hud_intro"
-	_status.text = tr(key) if not key.is_empty() else ""
+	_status.text = SharedRuntimeUI.control_tip(key) if not key.is_empty() else ""
+	_status.offset_left = 244.0 if _fish_label_key == "fish_exhausted" else 19.0
 
 func _ensure_nodes() -> void:
+	if _fish_icon == null:
+		_fish_icon = get_node("FishIcon") as TextureRect
 	if line_tension_label == null:
 		line_tension_label = get_node("LineTensionLabel") as Label
 	if line_tension_bar == null:

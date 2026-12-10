@@ -61,14 +61,16 @@ static func secondary(button: Button, font_size: int = 24) -> void:
 static func exit_confirmation(dialog: ConfirmationDialog, menu_style: bool = false) -> void:
 	var base_theme := menu_theme() if menu_style else THEME
 	var dialog_theme := base_theme.duplicate() as Theme
-	var panel := menu_panel() if menu_style else box(0.98)
-	if not menu_style:
+	if menu_style:
+		dialog_theme.set_stylebox("panel", "AcceptDialog", paper_menu_panel())
+	else:
+		var panel := box(0.98)
 		panel.border_color = Color(GOLD, 0.45)
-	panel.content_margin_left = 24
-	panel.content_margin_right = 24
-	panel.content_margin_top = 18
-	panel.content_margin_bottom = 18
-	dialog_theme.set_stylebox("panel", "AcceptDialog", panel)
+		panel.content_margin_left = 24
+		panel.content_margin_right = 24
+		panel.content_margin_top = 18
+		panel.content_margin_bottom = 18
+		dialog_theme.set_stylebox("panel", "AcceptDialog", panel)
 	dialog.theme = dialog_theme
 	dialog.borderless = true
 	dialog.transparent = true
@@ -76,6 +78,7 @@ static func exit_confirmation(dialog: ConfirmationDialog, menu_style: bool = fal
 	var label := dialog.get_label()
 	if menu_style:
 		menu_title(label, 30)
+		label.add_theme_color_override("font_color", PAPER_INK)
 	else:
 		title(label, 32)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -85,6 +88,11 @@ static func exit_confirmation(dialog: ConfirmationDialog, menu_style: bool = fal
 	confirm.add_theme_font_size_override("font_size", 24)
 	confirm.custom_minimum_size = Vector2(220, 52)
 	secondary(dialog.get_cancel_button(), 24)
+	if menu_style:
+		for button: Button in [confirm, dialog.get_cancel_button()]:
+			paper_menu_command(button)
+			button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			button.add_theme_font_size_override("font_size", 24)
 	menu_icon(dialog.get_cancel_button(), MENU_BACK_ICON, 22)
 	dialog.get_cancel_button().custom_minimum_size = Vector2(180, 52)
 
@@ -234,3 +242,53 @@ static func menu_command_backdrop() -> StyleBoxFlat:
 	style.content_margin_left = 20.0
 	style.content_margin_right = 20.0
 	return style
+
+
+# Paper stationery palette used by the title and pause menus.
+const PAPER_INK := Color("193a3a")
+const PAPER_EDGE := Color("b96a4b")
+
+static func paper_menu_panel() -> StyleBoxTexture:
+	var panel := StyleBoxTexture.new()
+	panel.texture = preload("res://assets/shared/ui/backgrounds/menu_paper_sheet.svg")
+	panel.set_texture_margin(SIDE_LEFT, 90.0)
+	panel.set_texture_margin(SIDE_TOP, 48.0)
+	panel.set_texture_margin(SIDE_RIGHT, 44.0)
+	panel.set_texture_margin(SIDE_BOTTOM, 34.0)
+	panel.set_content_margin(SIDE_LEFT, 44.0)
+	panel.set_content_margin(SIDE_TOP, 52.0)
+	panel.set_content_margin(SIDE_RIGHT, 36.0)
+	panel.set_content_margin(SIDE_BOTTOM, 36.0)
+	return panel
+
+static func paper_menu_command(button: Button) -> void:
+	menu_command(button)
+	var card := button.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
+	card.bg_color = Color("fff4de")
+	card.set_border_width_all(1)
+	card.border_color = Color("d1bfa1")
+	card.shadow_color = Color(0.13, 0.19, 0.17, 0.22)
+	card.shadow_size = 3
+	card.shadow_offset = Vector2(0, 2)
+	button.add_theme_stylebox_override("normal", card)
+	var hover := card.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("f1e3c1")
+	button.add_theme_stylebox_override("hover", hover)
+	var pressed := card.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color("dbcfac")
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("hover_pressed", pressed)
+	var focus := card.duplicate() as StyleBoxFlat
+	focus.draw_center = false
+	focus.shadow_size = 0
+	focus.set_border_width_all(2)
+	focus.border_width_left = 6
+	focus.border_color = Color("356461")
+	button.add_theme_stylebox_override("focus", focus)
+	var disabled := card.duplicate() as StyleBoxFlat
+	disabled.bg_color = Color("e0d7c4")
+	button.add_theme_stylebox_override("disabled", disabled)
+	for state: String in ["color", "hover_color", "focus_color", "pressed_color", "hover_pressed_color", "disabled_color"]:
+		var ink := Color("666158") if state == "disabled_color" else PAPER_INK
+		button.add_theme_color_override("font_" + state, ink)
+		button.add_theme_color_override("icon_" + state, ink)

@@ -110,7 +110,7 @@ func equip_rod(rod_id: String) -> bool:
 	equipped_rod_id = rod_id
 	return true
 
-func purchase_rod(rod_id: String) -> bool:
+func purchase_rod(rod_id: String, equip_now: bool = true) -> bool:
 	var rod := EquipmentRegistry.get_rod_entry(rod_id)
 	var price := int(rod.get("price", 0))
 	if price <= 0 or has_rod(rod_id) or money < price:
@@ -118,7 +118,7 @@ func purchase_rod(rod_id: String) -> bool:
 	if not unlock_rod(rod_id):
 		return false
 	money -= price
-	return equip_rod(rod_id)
+	return not equip_now or equip_rod(rod_id)
 
 func complete_act(act_id: String) -> bool:
 	if act_id.is_empty() or act_id in completed_act_ids:
@@ -210,8 +210,16 @@ func add_fish_to_inventory(species_id: String, weight: float) -> bool:
 		"species_id": species_id,
 		"weight": weight
 	})
-	next_catch_id += 1
+	var first_capture := not caught_fish.has(species_id)
 	record_catch(species_id, weight)
+	if first_capture:
+		caught_fish[species_id]["first_catch_id"] = next_catch_id
+	next_catch_id += 1
+	if MapRegistry.is_registered(current_map_id):
+		var locations: Array = caught_fish[species_id].get("map_ids", [])
+		if not locations.has(current_map_id):
+			locations.append(current_map_id)
+		caught_fish[species_id]["map_ids"] = locations
 	return true
 
 func clear_fish_inventory() -> void:
@@ -230,7 +238,11 @@ func has_caught_all_dique_species() -> bool:
 func record_catch(species_id: String, weight: float) -> void:
 	if not caught_fish.has(species_id):
 		caught_fish[species_id] = {"count": 0, "biggest_weight": 0.0}
-	caught_fish[species_id]["count"] += 1
+	var catch_data: Dictionary = caught_fish[species_id]
+	var smallest_weight: float = catch_data.get("smallest_weight", 0.0)
+	if smallest_weight <= 0.0 or weight < smallest_weight:
+		catch_data["smallest_weight"] = weight
+	catch_data["count"] += 1
 	if weight > caught_fish[species_id]["biggest_weight"]:
 		caught_fish[species_id]["biggest_weight"] = weight
 

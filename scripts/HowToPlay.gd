@@ -13,10 +13,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	theme = UISkin.menu_theme()
+	var guide_theme := UISkin.menu_theme().duplicate() as Theme
+	guide_theme.set_color("font_color", "Label", UISkin.PAPER_INK)
+	theme = guide_theme
 	UISkin.scrim(self, UISkin.MENU_SCRIM)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UISkin.menu_panel())
+	panel.add_theme_stylebox_override("panel", UISkin.paper_menu_panel())
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	panel.offset_left = -760
 	panel.offset_right = 760
@@ -32,6 +34,7 @@ func _ready() -> void:
 	margin.add_child(layout)
 	_title = Label.new()
 	UISkin.menu_title(_title, 40)
+	_title.add_theme_color_override("font_color", UISkin.PAPER_INK)
 	layout.add_child(_title)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -60,7 +63,8 @@ func _ready() -> void:
 		column.add_child(label)
 		_columns.append(label)
 	_back = Button.new()
-	UISkin.secondary(_back)
+	UISkin.paper_menu_command(_back)
+	_back.custom_minimum_size.y = 56
 	UISkin.menu_icon(_back, UISkin.MENU_BACK_ICON)
 	_back.custom_minimum_size.x = 260
 	_back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

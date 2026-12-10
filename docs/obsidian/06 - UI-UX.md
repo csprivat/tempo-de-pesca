@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-29
+atualizado: 2026-12-10
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -10,7 +10,7 @@ status: documentação consolidada
 
 Tela inicial com Novo jogo, Continuar, mapas, opções, Como Jogar e saída. Novo jogo confirma substituição de progresso existente. Menus têm foco para teclado/controle e retorno; a pausa e a Loja do Gerson usam componentes compartilhados pelos três atos. Há confirmação de saída e tratamento de falha ao salvar.
 
-O HUD mostra instruções por contexto, isca equipada e carga do arremesso. Durante a luta, os medidores Linha e Peixe ficam lado a lado e centralizados, com ícones de vara e peixe. O texto de estado prioriza peixe cansado, depois tensão alta e por fim a dica inicial de recolhimento. Os indicadores deixam a cena de pesca visível ao fundo. CaptureCard apresenta a captura confirmada. A loja mostra espécimes, valores e saldo. As abas Iscas e Varas indicam quais itens podem ser comprados ou equipados e quais ainda dependem da história. Iscas são desbloqueios permanentes, não um estoque consumível com contador obrigatório.
+O HUD mostra instruções por contexto, isca equipada e carga do arremesso. Durante a luta, os medidores Linha e Peixe ficam lado a lado e centralizados, com ícones de vara e peixe. O aviso de tensão alta aparece abaixo de Linha e reforça o marcador de limiar. Peixe cansado destaca o ícone e recebe uma indicação sob o próprio medidor. Os dois avisos podem aparecer juntos. A dica inicial de recolhimento cede espaço aos avisos. Os indicadores deixam a cena de pesca visível ao fundo. CaptureCard apresenta a captura confirmada. A loja mostra espécimes, valores e saldo. As abas Iscas e Varas indicam quais itens podem ser comprados ou equipados e quais ainda dependem da história. Iscas são desbloqueios permanentes, não um estoque consumível com contador obrigatório.
 
 ## Identidade e introdução
 
@@ -32,7 +32,7 @@ Não declarar tradução integral concluída: falas de PituacuCutscene e textos 
 
 ## Limites
 
-Não há comprovação de opções implementadas de tamanho de fonte ajustável, alto contraste, remapeamento, caderno independente ou galeria de replay. Resolução-base 1920×1080; documentos registram revisões de interface em 1280×720 e 1920×1080. Proporções adicionais e controle físico ainda precisam de conferência na entrega. Testes de eventos simulados não equivalem a ensaio com controle real.
+Não há comprovação de opções implementadas de tamanho de fonte ajustável, alto contraste, remapeamento ou galeria de replay. Resolução-base 1920×1080; documentos registram revisões de interface em 1280×720 e 1920×1080. Proporções adicionais e controle físico ainda precisam de conferência na entrega. Testes de eventos simulados não equivalem a ensaio com controle real.
 
 ## Loja do Gerson
 
@@ -74,8 +74,18 @@ A partir da referência de água estilizada de GameIdea, a versão 2D passou a c
 
 ## Abertura no Windows
 
-O jogo inicia em tela cheia. A interface usa a resolução de referência de 1920 × 1080. O teste de referência visual abre em janela para reproduzir as dimensões escolhidas na captura.
+Na primeira abertura, o padrão é tela cheia. As opções do menu principal e da pausa permitem alternar para janela. O jogo recupera a escolha na abertura seguinte. A interface usa a resolução de referência de 1920 × 1080. O teste de referência visual abre em janela para reproduzir as dimensões escolhidas na captura.
 
 ## Ícones de ação
 
 Os botões de voltar e avançar compartilham símbolos no menu, mapa e cenas narrativas. A loja identifica iscas e varas por ícones, e o saldo usa o símbolo de moedas. As confirmações e os painéis de conclusão adotam o tema do menu. Os rótulos continuam identificando as ações junto aos símbolos.
+
+## Feedback de pesca e inventário - 10/12/2026
+
+O cartão destaca Nova espécie na primeira captura confirmada. Durante a navegação livre, Ver ficha abre o inventário na espécie da captura por clique, I ou View no controle Xbox. Fechar a ficha aberta pelo cartão retoma a pesca. Na pausa, Fechar retorna ao menu de pausa.
+
+O inventário exibe as espécies já capturadas em ordem de descoberta. A ficha usa a imagem do jogo, um resumo, os locais registrados e os extremos de peso conhecidos. Saves anteriores podem ter registros sem local ou sem peso mínimo. Vender um peixe mantém a descoberta no inventário.
+
+As dicas de pesca acompanham o último dispositivo utilizado e usam a nomenclatura do controle Xbox. Reduzir animações conserva os estados de aviso e desativa as transições novas do cartão, do ícone de peixe cansado e do inventário.
+
+Na Loja do Gerson, Comprar adiciona o item ao conjunto de itens adquiridos. Equipar é uma ação separada e gratuita. O item ativo mostra o estado Equipado no espaço da ação.

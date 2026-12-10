@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-19
+atualizado: 2026-12-10
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -29,11 +29,11 @@ As novas capturas usam as faixas de comprimento por espécie. Essa padronizaçã
 | Brisa | 600 | Resistência 65 |
 | Correnteza | 1800 | Resistência 100 |
 
-Comprar uma isca equipa o item. O desbloqueio é permanente e reequipar é gratuito. Camarão e Sardinha usam o símbolo de anzol no catálogo e no HUD.
+A compra desbloqueia a isca. Para usá-la, selecione Equipar na loja. O desbloqueio é permanente e reequipar é gratuito. Camarão e Sardinha usam o símbolo de anzol no catálogo e no HUD.
 
 Em descida livre, a Isca de fundo desacelera e continua até o fundo pescável. O comando de afundar chega ao mesmo limite mais rápido. O limite considera o tamanho e a oscilação do plug para mantê-lo dentro da água. A isca continua subindo devagar ao recolher.
 
-Varas compradas são equipadas; trocar para uma já adquirida é gratuito. Receber Maré Mansa preserva uma vara superior já equipada. A identidade da vara determina o nível efetivo, com compatibilidade para saves legados. As varas identificadas compartilham potência de carga 30 e carga completa em 0,5 s; a progressão principal é tolerância à tensão. Não há compra obrigatória para vencer os troféus.
+Na Loja do Gerson, comprar uma vara adiciona a vara à coleção. Equipar uma vara já adquirida é gratuito. Receber Maré Mansa preserva uma vara superior já equipada. A identidade da vara determina o nível efetivo, com compatibilidade para saves legados. As varas identificadas compartilham potência de carga 30 e carga completa em 0,5 s; a progressão principal é tolerância à tensão. Não há compra obrigatória para vencer os troféus.
 
 ## Validação e limite
 

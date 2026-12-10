@@ -212,3 +212,11 @@ Os mapas de margem usam o mesmo tratamento para mostrar o cabo atrás da mão de
 ## 10/12/2026 — Proteção do repositório privado
 
 O fluxo de manutenção passa a usar branch, PR e revisão de Cristian. O plano do GitHub impediu a imposição da regra no servidor. O teste em repositório descartável confirmou bloqueios locais de commit em main, envio direto, exclusão, reescrita, conteúdo sensível preparado e arquivo de nome sensível. Um commit limpo e um envio de branch passaram. O instalador foi executado duas vezes e o hook anterior recebeu as referências do envio. A consulta ao GitHub confirmou as permissões padrão de leitura do Actions e a opção de criação/aprovação de PRs desabilitada. Ver [[13 - Reconstrução e Salvaguarda]].
+
+## 10/12/2026 — Feedback de pesca, inventário e loja
+
+O HUD compartilhado destaca tensão crítica e peixe cansado junto aos respectivos medidores. O cartão de captura abre a ficha da espécie quando Arthur está livre para navegar. A loja separa compra de equipamento e oferece um estado fixo para o item equipado. As dicas da pesca acompanham teclado/mouse e controle.
+
+No código local, as verificações headless UIFlowProbe, GersonShopProbe, RodProgressionProbe e FightBalanceProbe passaram no Godot 4.7.1. UIFlowProbe reportou um recurso ainda em uso no encerramento. Ficam pendentes a conferência visual em 720p e 1080p e a validação com controle físico.
+
+Na preparação da entrega corrigimos a inicialização do ícone do peixe ao abrir os mapas de margem. O teste de economia passou a verificar compra e equipagem em etapas distintas. Os resultados do executável e os dados de recuperação estão em [[11 - Validação e Entrega Windows]] e [[13 - Reconstrução e Salvaguarda]].

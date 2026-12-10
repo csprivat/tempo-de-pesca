@@ -6,7 +6,9 @@ const Motion = preload("res://scripts/UIMotion.gd")
 signal modal_changed(modal: int)
 signal sale_committed(revenue: int)
 
-enum Modal { NONE, SHOP, PAUSE, MAPS }
+const FishInventoryView = preload("res://scripts/FishInventoryView.gd")
+
+enum Modal { NONE, SHOP, PAUSE, MAPS, FISH, OPTIONS }
 
 const MAP_SELECTION_PANEL_PATH := "res://scenes/MapSelectionPanel.tscn"
 
@@ -66,11 +68,18 @@ var _bait_buttons: Dictionary = {}
 var _quit_in_progress := false
 var _quit_feedback: Label
 var _quit_confirmation: ConfirmationDialog
+var _options_button: Button
+var _options_panel: PanelContainer
 var _how_to_button: Button
 var _how_to_guide
+static var joypad_prompts := false
+var _fish_from_capture := false
+var _fish_inventory_button: Button
+var _fish_inventory: FishInventoryView
 var _gerson_shop: GersonShopView
 
 func _ready() -> void:
+	add_to_group(&"runtime_ui")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_host = get_parent()
 	_game_state = get_node("/root/GameState")
@@ -87,16 +96,37 @@ func _ready() -> void:
 	close_shop_button.pressed.connect(close_shop)
 	pause_button.text = tr("ui_menu")
 	shop_button.text = tr("shop")
-	resume_button.text = tr("resume")
+	_refresh_control_prompts()
 	maps_button.text = tr("ui_maps")
 	shop_title_label.text = tr("shop_title")
 	inventory_header_label.text = tr("inventory")
 	sell_all_button.text = tr("sell_all")
-	close_shop_button.text = tr("close")
 	shop_panel.visible = false
 	pause_menu.visible = false
 	_clear_shop_feedback()
 	_build_visual_identity()
+
+func _input(event: InputEvent) -> void:
+	var previous := joypad_prompts
+	if (event is InputEventJoypadButton and event.pressed) or (event is InputEventJoypadMotion and absf(event.axis_value) >= 0.5):
+		joypad_prompts = true
+	elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
+		joypad_prompts = false
+	if previous != joypad_prompts:
+		_refresh_control_prompts()
+
+func _refresh_control_prompts() -> void:
+	resume_button.text = action_prompt(tr("resume"), true)
+	close_shop_button.text = action_prompt(tr("close"), false)
+
+static func control_tip(key: String) -> String:
+	if joypad_prompts and key in ["instruction_aim", "instruction_wait", "instruction_hook", "fight_hud_intro"]:
+		key += "_joypad"
+	return TranslationServer.translate(key)
+
+static func action_prompt(label: String, confirm: bool) -> String:
+	var shortcut := ("A" if confirm else "B") if joypad_prompts else ("Enter" if confirm else "Esc")
+	return "%s · %s" % [shortcut, label]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(_quit_confirmation) and _quit_confirmation.visible:
@@ -125,6 +155,10 @@ func toggle_pause() -> void:
 			close_shop()
 		Modal.MAPS:
 			_close_map_selection()
+		Modal.FISH:
+			_close_fish_inventory()
+		Modal.OPTIONS:
+			_close_options()
 		Modal.PAUSE:
 			resume_gameplay()
 		Modal.NONE:
@@ -186,6 +220,47 @@ func close_shop() -> void:
 	shop_panel.visible = false
 	_host.call("runtime_ui_set_modal_lock", false)
 	_set_modal(Modal.NONE)
+
+func _open_fish_inventory() -> void:
+	if current_modal != Modal.PAUSE or _map_transition_in_progress:
+		return
+	_show_fish_inventory()
+
+func can_open_capture_species() -> bool:
+	return current_modal == Modal.NONE and not get_tree().paused and _can_use_navigation_actions() and not _map_transition_in_progress
+
+func open_capture_species(species_id: String) -> bool:
+	if not can_open_capture_species() or not _game_state.caught_fish.has(species_id):
+		return false
+	_fish_from_capture = true
+	_host.call("runtime_ui_set_modal_lock", true)
+	get_tree().paused = true
+	_show_fish_inventory(species_id)
+	return true
+
+func _show_fish_inventory(species_id: String = "") -> void:
+	_fish_inventory = FishInventoryView.new()
+	_fish_inventory.closed.connect(_close_fish_inventory)
+	pause_menu.hide()
+	_set_modal(Modal.FISH)
+	pause_ui.add_child(_fish_inventory)
+	_fish_inventory.populate(_game_state.caught_fish, species_id)
+	Motion.reveal(_fish_inventory)
+
+func _close_fish_inventory() -> void:
+	if current_modal != Modal.FISH:
+		return
+	_fish_inventory.hide()
+	_fish_inventory.queue_free()
+	_fish_inventory = null
+	if _fish_from_capture:
+		_fish_from_capture = false
+		_set_modal(Modal.PAUSE)
+		resume_gameplay()
+		return
+	pause_menu.show()
+	_set_modal(Modal.PAUSE)
+	_fish_inventory_button.grab_focus()
 
 func open_map_selection() -> void:
 	if (
@@ -279,7 +354,8 @@ func _build_visual_identity() -> void:
 	var background := Panel.new()
 	background.name = "MinimalHUDBackground"
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	background.add_theme_stylebox_override("panel", UISkin.box(0.42))
+	background.add_theme_stylebox_override("panel", UISkin.paper_menu_panel())
+	background.self_modulate.a = 0.42
 	hud.add_child(background)
 	hud.move_child(background, 0)
 	background.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -296,11 +372,18 @@ func _build_visual_identity() -> void:
 	pause_button.icon = preload("res://assets/shared/ui/icons/pause_v1.svg")
 	pause_button.add_theme_constant_override("icon_max_width", 24)
 	pause_button.expand_icon = true
+	UISkin.paper_menu_command(pause_button)
+	pause_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pause_button.add_theme_font_size_override("font_size", 18)
-	for state: String in ["normal", "hover", "pressed", "disabled"]:
+	pause_button.add_theme_color_override("font_outline_color", Color("fff4de"))
+	pause_button.add_theme_constant_override("outline_size", 2)
+	for state: String in ["normal", "disabled"]:
 		pause_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		pause_button.add_theme_color_override(state, UISkin.SAND)
+	for state: String in ["hover", "hover_pressed", "pressed"]:
+		var highlight := pause_button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		highlight.bg_color.a = 0.42
+		highlight.shadow_size = 0
+		pause_button.add_theme_stylebox_override(state, highlight)
 	pause_button.text = tr("ui_menu")
 	_hud_bait_image = UISkin.image(null, Vector2.ZERO)
 	hud.add_child(_hud_bait_image)
@@ -311,7 +394,9 @@ func _build_visual_identity() -> void:
 	_hud_bait_image.offset_bottom = 78
 	_hud_bait_label = Label.new()
 	_hud_bait_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hud_bait_label.add_theme_font_size_override("font_size", 18)
+	UISkin.menu_command_text(_hud_bait_label, 18, UISkin.PAPER_INK)
+	_hud_bait_label.add_theme_color_override("font_outline_color", Color("fff4de"))
+	_hud_bait_label.add_theme_constant_override("outline_size", 2)
 	hud.add_child(_hud_bait_label)
 	_hud_bait_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_hud_bait_label.offset_left = -298
@@ -325,15 +410,20 @@ func _build_visual_identity() -> void:
 	UISkin.scrim(pause_menu, UISkin.MENU_SCRIM)
 	UISkin.scrim(shop_panel)
 	var pause_panel := $PauseUI/PauseMenu/Panel as PanelContainer
-	var panel_style := UISkin.menu_panel()
-	panel_style.bg_color.a = 0.97
-	pause_panel.add_theme_stylebox_override("panel", panel_style)
-	UISkin.menu_title($PauseUI/PauseMenu/Panel/Margin/VBox/Title, 46)
+	pause_panel.add_theme_stylebox_override("panel", UISkin.paper_menu_panel())
+	var pause_title: Label = $PauseUI/PauseMenu/Panel/Margin/VBox/Title
+	UISkin.menu_title(pause_title, 46)
+	pause_title.add_theme_color_override("font_color", UISkin.PAPER_INK)
 	var pause_shop := Button.new()
 	pause_shop.name = "ShopFromPause"
 	pause_shop.text = tr("shop")
 	pause_shop.pressed.connect(_open_shop_from_pause)
 	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(pause_shop)
+	_fish_inventory_button = Button.new()
+	_fish_inventory_button.name = "FishInventoryButton"
+	_fish_inventory_button.text = "Fish Collection" if TranslationServer.get_locale().begins_with("en") else "Inventário de Peixes"
+	_fish_inventory_button.pressed.connect(_open_fish_inventory)
+	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(_fish_inventory_button)
 	_how_to_button = Button.new()
 	_how_to_button.name = "HowToPlayButton"
 	_how_to_button.text = "How to Play" if TranslationServer.get_locale().begins_with("en") else "Como Jogar"
@@ -342,26 +432,32 @@ func _build_visual_identity() -> void:
 	_how_to_guide = preload("res://scripts/HowToPlay.gd").new()
 	pause_ui.add_child(_how_to_guide)
 	_how_to_guide.closed.connect(_close_how_to_play)
+	_options_button = Button.new()
+	_options_button.name = "OptionsButton"
+	_options_button.text = tr("options")
+	_options_button.pressed.connect(_open_options)
+	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(_options_button)
+	_options_panel = preload("res://scripts/OptionsPanel.gd").new()
+	pause_ui.add_child(_options_panel)
+	_options_panel.closed.connect(_close_options)
+	_options_panel.language_changed.connect(_refresh_options_entry)
 	var quit_button := Button.new()
 	quit_button.name = "QuitGameButton"
 	quit_button.text = tr("quit")
 	quit_button.pressed.connect(_request_quit_game)
 	$PauseUI/PauseMenu/Panel/Margin/VBox.add_child(quit_button)
-	var pause_actions: Array[Button] = [resume_button, maps_button, pause_shop, _how_to_button, quit_button]
+	var pause_actions: Array[Button] = [resume_button, maps_button, pause_shop, _fish_inventory_button, _how_to_button, _options_button, quit_button]
 	var pause_icons: Array[Texture2D] = [
 		UISkin.MENU_PLAY_ICON, preload("res://assets/shared/ui/icons/maps_v1.svg"),
 		preload("res://assets/shared/ui/icons/shop_v1.svg"),
-		preload("res://assets/shared/ui/icons/how_to_play_v1.svg"), UISkin.MENU_EXIT_ICON,
+		preload("res://assets/shared/ui/icons/fish_v1.svg"),
+		preload("res://assets/shared/ui/icons/how_to_play_v1.svg"), preload("res://assets/shared/ui/icons/options_v1.svg"), UISkin.MENU_EXIT_ICON,
 	]
 	for index in range(pause_actions.size()):
 		var action := pause_actions[index]
-		UISkin.menu_command(action)
+		UISkin.paper_menu_command(action)
 		UISkin.menu_icon(action, pause_icons[index], 28)
 		action.custom_minimum_size.y = 62
-		var focus := action.get_theme_stylebox("focus").duplicate() as StyleBoxFlat
-		focus.border_width_left = 3
-		focus.border_color = UISkin.MENU_COMMAND_ACCENT
-		action.add_theme_stylebox_override("focus", focus)
 	_quit_confirmation = ConfirmationDialog.new()
 	UISkin.exit_confirmation(_quit_confirmation, true)
 	_quit_confirmation.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -370,6 +466,7 @@ func _build_visual_identity() -> void:
 	_quit_confirmation.canceled.connect(quit_button.grab_focus)
 	pause_ui.add_child(_quit_confirmation)
 	_quit_feedback = Label.new()
+	_quit_feedback.add_theme_color_override("font_color", UISkin.PAPER_INK)
 	_quit_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_quit_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_quit_feedback.hide()
@@ -397,6 +494,26 @@ func _open_shop_from_pause() -> void:
 		return
 	resume_gameplay()
 	toggle_shop()
+
+func _open_options() -> void:
+	if current_modal != Modal.PAUSE or _map_transition_in_progress or _quit_in_progress:
+		return
+	pause_menu.hide()
+	_set_modal(Modal.OPTIONS)
+	AudioManager.play_ui_click()
+	_options_panel.open_panel()
+
+func _close_options() -> void:
+	if current_modal != Modal.OPTIONS:
+		return
+	AudioManager.play_ui_click()
+	_options_panel.close_panel()
+	_set_modal(Modal.PAUSE)
+	pause_menu.show()
+	_options_button.grab_focus()
+
+func _refresh_options_entry() -> void:
+	_options_button.text = tr("options")
 
 func _open_how_to_play() -> void:
 	if current_modal != Modal.PAUSE:
@@ -428,7 +545,7 @@ func _on_rod_button_pressed(rod_id: String) -> void:
 	if _game_state.has_rod(rod_id):
 		if not _game_state.equip_rod(rod_id):
 			return
-	elif not _game_state.purchase_rod(rod_id):
+	elif not _game_state.purchase_rod(rod_id, false):
 		return
 	if not _save_manager.save_game():
 		_game_state.money = previous_money
@@ -515,6 +632,7 @@ func _refresh_shop() -> void:
 		var icon := UISkin.MENU_LOCK_ICON if price <= 0 else UISkin.MENU_COINS_ICON
 		UISkin.menu_icon(button, UISkin.MENU_PLAY_ICON if owned else icon, 20)
 		button.disabled = equipped or (not owned and (price <= 0 or not affordable))
+		_gerson_shop.refresh_equipped(button, equipped)
 		if equipped:
 			button.text = tr("equipped")
 		elif owned:
@@ -542,6 +660,7 @@ func _refresh_bait_button(button: Button, bait_id: String) -> void:
 	var icon := UISkin.MENU_COINS_ICON if offered else UISkin.MENU_LOCK_ICON
 	UISkin.menu_icon(button, UISkin.MENU_PLAY_ICON if owned else icon, 20)
 	button.disabled = _game_state.current_bait == bait_id or (not owned and (not offered or _game_state.money < price))
+	_gerson_shop.refresh_equipped(button, _game_state.current_bait == bait_id)
 	if _game_state.current_bait == bait_id:
 		button.text = tr("equipped")
 	elif owned:
@@ -570,7 +689,8 @@ func _on_bait_button_pressed(bait_id: String) -> void:
 		if not _game_state.unlock_bait(bait_id):
 			return
 		_game_state.money -= price
-	_game_state.select_bait(bait_id)
+	else:
+		_game_state.select_bait(bait_id)
 	if not _save_manager.save_game():
 		_game_state.select_bait(previous_bait)
 		if not owned:
@@ -626,6 +746,10 @@ func _handle_cancel() -> void:
 			resume_gameplay()
 		Modal.MAPS:
 			_close_map_selection()
+		Modal.FISH:
+			_close_fish_inventory()
+		Modal.OPTIONS:
+			_close_options()
 		Modal.NONE:
 			_open_pause()
 

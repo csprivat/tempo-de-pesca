@@ -58,7 +58,7 @@ func run() -> void:
 		check(view.pager.visible and view.previous_page.disabled and not view.next_page.disabled, "bait catalog starts on first page")
 		check(ui._bait_buttons.size() == EquipmentRegistry.BAITS.size(), "all registered baits have a shop card")
 		check(ui._rod_buttons.size() == EquipmentRegistry.RODS.size(), "all registered rods have a shop card")
-		check(ui._bait_buttons["minhoca"].is_visible_in_tree(), "basic bait is visible on first page")
+		check(ui._bait_buttons["minhoca"].get_parent().get_node("EquippedIndicator").is_visible_in_tree(), "basic bait is visible on first page")
 		check(ui._rod_buttons["rod_fabio"].disabled, "story rod cannot be bought")
 		view.next_page.grab_focus()
 		view.next_page.pressed.emit()
@@ -69,7 +69,7 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 			var output := "res://.validation/gerson-shop-baits-page-2-%d.png" % DisplayServer.window_get_size().x
 			check(get_viewport().get_texture().get_image().save_png(output) == OK, "second bait page screenshot saved")
-		check(not ui._bait_buttons["minhoca"].is_visible_in_tree(), "first page is hidden")
+		check(not ui._bait_buttons["minhoca"].get_parent().get_node("EquippedIndicator").is_visible_in_tree(), "first page is hidden")
 		view.next_page.pressed.emit()
 		check(view.active_page == 2 and ui._bait_buttons["isca_fundo"].is_visible_in_tree(), "last page shows bottom lure")
 		check(view.next_page.disabled and view.previous_page.has_focus(), "pager retains controller focus at last page")

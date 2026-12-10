@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="256" viewBox="0 0 320 256">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#f2e6cd"/>
+      <stop offset="1" stop-color="#e9dcc2"/>
+    </linearGradient>
+  </defs>
+  <path fill="#192b28" opacity=".22" d="M12 19 306 12 319 34 317 246 304 254 13 254 4 245 4 29Z"/>
+  <path fill="#c8b593" d="M16 16 304 13 314 36 313 239 310 247 19 251 8 244 7 26Z"/>
+  <path fill="url(#paper)" fill-rule="evenodd" d="M11 6 284 5 310 28 309 113 309 146 310 221 308 238 297 242 281 240 270 244 232 243 89 243 54 242 36 245 13 241 7 232 8 149 8 108 6 21Z M22 19a5 5 0 1 0 10 0 5 5 0 1 0-10 0Z M45 19a5 5 0 1 0 10 0 5 5 0 1 0-10 0Z M68 19a5 5 0 1 0 10 0 5 5 0 1 0-10 0Z"/>
+  <path fill="#bca682" opacity=".42" d="m283 6 1 27 26-5Z"/>
+  <path fill="#f8edd6" d="m284 5 2 23 24 0Z"/>
+  <path d="M20 37H298M20 42V224" fill="none" stroke="#b96a4b" stroke-opacity=".32"/>
+  <path d="m39 229 18-1m-23 5 8-1m237 2 13-1M95 14l24-1m116 9 21 1" stroke="#907752" stroke-opacity=".22" stroke-linecap="round"/>
+</svg>

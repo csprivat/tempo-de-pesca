@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-11-28
+atualizado: 2026-12-10
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -51,3 +51,5 @@ Schema atual 2, com leitura/migração do schema 1. No editor, o arquivo princip
 Progresso inclui inventário com catch_id, descobertas/recordes, moedas, iscas, varas, mapa, atos e narrativas pendentes. Estados transitórios de luta não são uma retomada no meio da captura. preferences.cfg guarda idioma e volumes separadamente; novo jogo preserva preferências.
 
 O plugin windows_save_profile inclui um identificador novo em cada exportação Windows Desktop. SaveManager usa %APPDATA%/Tempo de Pesca/partidas/<identificador> para o progresso dessa edição. As preferências ficam em preferences.cfg na pasta comum. O editor usa seu perfil normal; testes usam perfis isolados. Localization lê translations/translations.csv diretamente e cria traduções em runtime; não presumir importação CSV → .translation.
+
+DisplayPreferences lê e grava a preferência de tela em user://preferences.cfg. OptionsPanel é compartilhado pelo menu principal e pela pausa. FishInventoryView apresenta as descobertas de espécies.

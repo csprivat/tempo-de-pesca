@@ -17,10 +17,10 @@ var _transition_in_progress: bool = false
 var _keep_music_for_intro := false
 var _presentation: Control
 var _menu_shade: TextureRect
+var _menu_sheet: Panel
 var _new_game_confirmation: ConfirmationDialog
 var _quit_confirmation: ConfirmationDialog
 var _options_panel: PanelContainer
-var _options_status: Label
 var _how_to_button: Button
 var _focus_marker: ColorRect
 var _focus_target: Button
@@ -179,11 +179,9 @@ func _refresh_save_actions() -> void:
 	btn_new_game.icon = preload("res://assets/shared/ui/icons/new_game_v1.svg")
 
 func _on_options() -> void:
-	_options_panel.visible = true
-	Motion.reveal(_options_panel)
+	_options_panel.open_panel()
 	$VBox.hide()
 	_presentation.hide()
-	(_options_panel.find_child("CloseOptions", true, false) as Button).grab_focus()
 
 func _on_quit() -> void:
 	if _transition_in_progress:
@@ -223,13 +221,19 @@ func _build_presentation() -> void:
 	_focus_marker = ColorRect.new()
 	_focus_marker.name = "MenuFocusMarker"
 	_focus_marker.z_index = 1
-	_focus_marker.color = UISkin.MENU_COMMAND_ACCENT
+	_focus_marker.color = UISkin.PAPER_EDGE
 	_focus_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_focus_marker.hide()
 	_presentation.add_child(_focus_marker)
 	_menu_shade = _make_menu_shade()
 	_presentation.add_child(_menu_shade)
 	_presentation.move_child(_menu_shade, 0)
+	_menu_sheet = Panel.new()
+	_menu_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_menu_sheet.add_theme_stylebox_override("panel", UISkin.paper_menu_panel())
+	_presentation.add_child(_menu_sheet)
+	$VBox.resized.connect(_layout_menu_sheet)
+	$VBox.visibility_changed.connect(_layout_menu_sheet)
 	var logo := UISkin.image(preload("res://assets/shared/ui/brand/tempo_de_pesca_logo_v2.png"), Vector2.ZERO)
 	_presentation.add_child(logo)
 	UISkin.place(logo, Rect2(85, 65, 470, 272))
@@ -267,7 +271,7 @@ func _build_presentation() -> void:
 	btn_options.icon = preload("res://assets/shared/ui/icons/options_v1.svg")
 	btn_quit.icon = preload("res://assets/shared/ui/icons/exit_v1.svg")
 	for button: Button in [btn_new_game, btn_continue, btn_maps, btn_options, _how_to_button, btn_quit]:
-		UISkin.menu_command(button)
+		UISkin.paper_menu_command(button)
 		button.custom_minimum_size = Vector2(424, 64)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.add_theme_constant_override("h_separation", 20)
@@ -306,118 +310,29 @@ func _layout_presentation() -> void:
 	_menu_shade.position = -origin / factor
 	_menu_shade.size = size / factor
 	$VBox.scale = Vector2.ONE * factor
-	$VBox.position = origin + Vector2(112, 430) * factor
+	$VBox.position = origin + Vector2(112, 450) * factor
 	$VBox.size = Vector2(424, 0)
+	_layout_menu_sheet()
 	_realign_focus_marker.call_deferred()
-	if _options_panel != null:
-		_options_panel.position = (size - _options_panel.size) * 0.5
+
+func _layout_menu_sheet() -> void:
+	_menu_sheet.visible = $VBox.visible
+	_menu_sheet.position = Vector2(68, 398)
+	_menu_sheet.size = $VBox.size + Vector2(80, 88)
 
 func _build_options() -> void:
-	_options_panel = PanelContainer.new()
-	_options_panel.theme = UISkin.menu_theme()
-	_options_panel.custom_minimum_size = Vector2(600, 540)
+	_options_panel = preload("res://scripts/OptionsPanel.gd").new()
 	add_child(_options_panel)
-	var content := VBoxContainer.new()
-	_options_panel.add_child(content)
-	var heading := Label.new()
-	heading.text = tr("options")
-	heading.set_meta("translation_key", "options")
-	UISkin.menu_title(heading)
-	content.add_child(heading)
-	for bus: String in ["Music", "SFX"]:
-		var audio_label := Label.new()
-		audio_label.text = tr("ui_music" if bus == "Music" else "ui_effects")
-		audio_label.set_meta("translation_key", "ui_music" if bus == "Music" else "ui_effects")
-		content.add_child(audio_label)
-		var slider := HSlider.new()
-		slider.name = bus + "Volume"
-		slider.min_value = 0
-		slider.max_value = 1
-		slider.step = 0.01
-		slider.value = AudioManager.get_preferred_level(bus)
-		slider.custom_minimum_size.y = 40
-		slider.value_changed.connect(_set_audio_level.bind(bus))
-		content.add_child(slider)
-	var vibration_label := Label.new()
-	vibration_label.text = tr("ui_vibration")
-	vibration_label.set_meta("translation_key", "ui_vibration")
-	content.add_child(vibration_label)
-	var vibration_slider := HSlider.new()
-	vibration_slider.name = "VibrationIntensity"
-	vibration_slider.max_value = 1.0
-	vibration_slider.step = 0.05
-	vibration_slider.value = FishingHaptics.intensity
-	vibration_slider.custom_minimum_size.y = 40
-	vibration_slider.value_changed.connect(_set_vibration_intensity)
-	content.add_child(vibration_slider)
-	var label := Label.new()
-	label.text = tr("ui_language")
-	label.set_meta("translation_key", "ui_language")
-	content.add_child(label)
-	var language := OptionButton.new()
-	language.name = "LanguageSelect"
-	language.add_item("Português")
-	language.add_item("English")
-	language.select(1 if TranslationServer.get_locale().begins_with("en") else 0)
-	language.item_selected.connect(_select_language)
-	language.get_popup().visibility_changed.connect(_align_language_popup.bind(language), CONNECT_DEFERRED)
-	content.add_child(language)
-	var motion_toggle := CheckButton.new()
-	motion_toggle.name = "ReducedMotion"
-	motion_toggle.text = tr("ui_reduce_motion")
-	motion_toggle.set_meta("translation_key", "ui_reduce_motion")
-	Motion.load_preferences()
-	motion_toggle.button_pressed = Motion.reduced
-	motion_toggle.toggled.connect(_set_reduced_motion)
-	content.add_child(motion_toggle)
-	_options_status = Label.new()
-	_options_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_options_status.hide()
-	content.add_child(_options_status)
-	var close := Button.new()
-	close.name = "CloseOptions"
-	close.text = tr("back")
-	UISkin.menu_icon(close, UISkin.MENU_BACK_ICON, 22)
-	close.set_meta("translation_key", "back")
-	close.pressed.connect(_close_options)
-	content.add_child(close)
-	_options_panel.hide()
-
-func _align_language_popup(language: OptionButton) -> void:
-	var popup := language.get_popup()
-	if popup.visible and get_window().gui_embed_subwindows:
-		var anchor := language.get_global_rect()
-		var bottom := get_viewport_rect().end.y
-		var y := anchor.end.y + 4.0
-		if y + popup.size.y > bottom:
-			y = maxf(0.0, anchor.position.y - popup.size.y - 4.0)
-		popup.position = Vector2i(anchor.position.x, y)
+	_options_panel.closed.connect(_close_options)
+	_options_panel.language_changed.connect(_refresh_translations)
 
 func _close_options() -> void:
 	AudioManager.play_ui_click()
-	Motion.reset(_options_panel)
-	_options_panel.hide()
+	_options_panel.close_panel()
 	$VBox.show()
 	Motion.reveal($VBox)
 	_presentation.show()
 	_focus_primary()
-
-func _select_language(index: int) -> void:
-	AudioManager.play_ui_click()
-	var error := Localization.set_language("pt_BR" if index == 0 else "en")
-	_refresh_translations()
-	_options_status.text = tr("ui_preferences_failed") if error != OK else ""
-	_options_status.visible = error != OK
-
-func _set_audio_level(value: float, bus: String) -> void:
-	var error := AudioManager.set_preferred_level(bus, value)
-	_options_status.text = tr("ui_audio_preferences_failed") if error != OK else ""
-	_options_status.visible = error != OK
-
-func _set_vibration_intensity(value: float) -> void:
-	var error := FishingHaptics.set_intensity(value)
-	_options_status.text = tr("ui_preferences_failed") if error != OK else ""
-	_options_status.visible = error != OK
 
 func _refresh_translations() -> void:
 	_how_to_button.text = "How to Play" if TranslationServer.get_locale().begins_with("en") else "Como Jogar"
@@ -474,19 +389,16 @@ func _align_focus_marker(immediate: bool) -> void:
 	_focus_marker.show()
 
 func _set_reduced_motion(value: bool) -> void:
-	var error := Motion.set_reduced(value)
-	Motion.reset(_options_panel)
+	_options_panel._set_reduced_motion(value)
 	Motion.reset($VBox)
 	_realign_focus_marker()
-	_options_status.text = tr("ui_motion_preferences_failed") if error != OK else ""
-	_options_status.visible = error != OK
 
 func _make_menu_shade() -> TextureRect:
 	var gradient := Gradient.new()
 	gradient.offsets = PackedFloat32Array([0.0, 0.32, 0.65, 1.0])
 	gradient.colors = PackedColorArray([
-		Color(0.07, 0.08, 0.09, 0.95), Color(0.07, 0.08, 0.09, 0.86),
-		Color(0.07, 0.08, 0.09, 0.20), Color(0.07, 0.08, 0.09, 0.0),
+		Color(0.05, 0.14, 0.15, 0.83), Color(0.05, 0.14, 0.15, 0.55),
+		Color(0.05, 0.14, 0.15, 0.12), Color(0.05, 0.14, 0.15, 0.0),
 	])
 	var texture := GradientTexture2D.new()
 	texture.gradient = gradient

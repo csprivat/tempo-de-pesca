@@ -19,8 +19,9 @@ func configure(title: String, detail: String, state: String) -> void:
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_caption_style = UISkin.menu_theme().get_stylebox("normal", "Button").duplicate() as StyleBoxFlat
 	var box := _caption_style
+	box.bg_color = Color("fff4de")
 	box.set_border_width_all(2)
-	box.border_color = Color(UISkin.MENU_ACCENT, 0.0)
+	box.border_color = Color("d1bfa1")
 	box.content_margin_left = 16
 	box.content_margin_right = 16
 	box.content_margin_top = 8
@@ -34,13 +35,13 @@ func configure(title: String, detail: String, state: String) -> void:
 	var name_label := Label.new()
 	name_label.text = title
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UISkin.menu_command_text(name_label, 23)
+	UISkin.menu_command_text(name_label, 23, UISkin.PAPER_INK)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.add_child(name_label)
 	var status := Label.new()
 	status.text = detail
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UISkin.menu_command_text(status, 18, UISkin.MENU_MUTED)
+	UISkin.menu_command_text(status, 18, Color("425d53"))
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.add_child(status)
 	caption.position = CAPTION_ORIGIN
@@ -70,7 +71,7 @@ func refresh_highlight() -> void:
 
 func _set_highlight(value: float) -> void:
 	_highlight = value
-	_caption_style.border_color = Color(UISkin.MENU_ACCENT, value)
+	_caption_style.border_color = Color("d1bfa1").lerp(Color("356461"), value)
 	var lift := 0.0 if Motion.reduced else CAPTION_LIFT * value
 	caption.position = CAPTION_ORIGIN - Vector2(0, lift)
 	queue_redraw()

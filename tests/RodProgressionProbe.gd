@@ -50,6 +50,8 @@ func _run() -> void:
 		var entry := EquipmentRegistry.get_rod_entry(id)
 		GameState.money = int(entry.price)
 		ui._on_rod_button_pressed(id)
+		check(GameState.has_rod(id) and GameState.equipped_rod_id != id and GameState.money == 0, "purchase leaves equipment unchanged " + id)
+		ui._on_rod_button_pressed(id)
 		check(GameState.has_rod(id) and GameState.equipped_rod_id == id and GameState.money == 0, "exact price purchases and equips " + id)
 		var strength := 65.0 if int(entry.level) == 2 else 100.0
 		check(GameState.get_line_strength() == strength, "real fight benefit " + id)

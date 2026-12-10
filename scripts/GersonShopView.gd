@@ -133,7 +133,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		var button := ui.create_bait_button(bait_id)
 		button.custom_minimum_size.y = 50
 		button.size_flags_horizontal = Control.SIZE_SHRINK_END
-		details.add_child(button)
+		_add_equipment_action(button, details)
 	var rod_grade := _art_grade(0.99, 0.96, 0.94, 0.04)
 	for rod: Dictionary in EquipmentRegistry.get_all_rods():
 		var row := _card(pages[1], 166)
@@ -151,7 +151,7 @@ func build(ui: SharedRuntimeUI) -> void:
 		button.custom_minimum_size.y = 50
 		button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		button.pressed.connect(ui._on_rod_button_pressed.bind(String(rod.id)))
-		details.add_child(button)
+		_add_equipment_action(button, details)
 		ui._rod_buttons[String(rod.id)] = button
 	for item: Control in [ui.inventory_header_label, ui.inventory_list, ui.inventory_value_label, ui.sell_all_button]:
 		item.reparent(pages[2])
@@ -398,6 +398,25 @@ func _turn_page(direction: int) -> void:
 		next_page.grab_focus()
 	elif focused == next_page and next_page.disabled:
 		previous_page.grab_focus()
+
+func _add_equipment_action(button: Button, details: VBoxContainer) -> void:
+	var action_row := HBoxContainer.new()
+	details.add_child(action_row)
+	var indicator := Label.new()
+	indicator.name = "EquippedIndicator"
+	indicator.text = tr("equipped")
+	indicator.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	UISkin.menu_command_text(indicator, 22, UISkin.GOLD)
+	indicator.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	action_row.add_child(indicator)
+	button.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	action_row.add_child(button)
+
+func refresh_equipped(button: Button, equipped: bool) -> void:
+	var indicator := button.get_parent().get_node("EquippedIndicator") as Label
+	indicator.text = tr("equipped")
+	indicator.visible = equipped
+	button.visible = not equipped
 
 func focus_current_tab() -> void:
 	tabs[active_tab].grab_focus()
