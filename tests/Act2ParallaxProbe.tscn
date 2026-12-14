@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/Act2ParallaxProbe.gd" id="1"]
-[node name="Act2ParallaxProbe" type="Node"]
+[gd_scene format=3 uid="uid://dn5v1lhg5a6dt"]
+
+[ext_resource type="Script" uid="uid://cj8hftqjbos4l" path="res://tests/Act2ParallaxProbe.gd" id="1"]
+
+[node name="Act2ParallaxProbe" type="Node" unique_id=1035771398]
 script = ExtResource("1")

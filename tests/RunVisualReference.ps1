@@ -1,23 +1,24 @@
 param(
-    [string]$GodotPath = 'D:/Tempo de Pesca/Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe',
+    [string]$GodotPath = $(if ($env:GODOT4) { $env:GODOT4 } else { "godot" }),
     [ValidatePattern('^[a-zA-Z][a-zA-Z0-9_]*$')][string]$Label = 'baseline',
     [switch]$Headless
 )
 $ErrorActionPreference = 'Stop'
+$GodotPath = (Get-Command $GodotPath -CommandType Application -ErrorAction Stop).Source
+$version = & $GodotPath --version
+if ($version -notmatch '^4\.8\.') { throw "Godot 4.8 required, found $version" }
 $projectDir = Split-Path $PSScriptRoot -Parent
 $outputDir = Join-Path $projectDir '.validation/visual-reference'
 $priorAppData = $env:APPDATA
 $priorLocalAppData = $env:LOCALAPPDATA
 try {
-    $version = & $GodotPath --version
-    if ($version -notmatch '^4\.7\.1\.') { throw "Godot 4.7.1 required; found $version" }
     foreach ($resolution in @(@(1920,1080), @(1280,720))) {
         $width, $height = $resolution
         $runDir = Join-Path $outputDir "$Label/${width}x${height}"
         $env:APPDATA = Join-Path $runDir 'profile'
         $env:LOCALAPPDATA = $env:APPDATA
         New-Item -ItemType Directory -Force -Path $env:APPDATA | Out-Null
-        $arguments = @('--rendering-method','gl_compatibility','--audio-driver','Dummy','--path',('"' + $projectDir + '"'),'--windowed','--resolution',"${width}x${height}",'--fixed-fps','60','res://tests/VisualReference.tscn','--quit-after','1200','--',"$width","$height",$Label)
+        $arguments = @('--rendering-method','gl_compatibility','--audio-driver','Dummy','--path',('"' + $projectDir + '"'),'--windowed','--borderless','--resolution',"${width}x${height}",'--fixed-fps','60','res://tests/VisualReference.tscn','--quit-after','1200','--',"$width","$height",$Label)
         if ($Headless) { $arguments = @('--headless') + $arguments }
         $arguments -join ' ' | Set-Content (Join-Path $runDir 'command.txt')
         $process = Start-Process -FilePath $GodotPath -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runDir 'stdout.log') -RedirectStandardError (Join-Path $runDir 'stderr.log')

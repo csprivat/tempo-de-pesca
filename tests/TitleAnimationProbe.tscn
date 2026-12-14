@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/TitleAnimationProbe.gd" id="1"]
-[node name="TitleAnimationProbe" type="Node"]
+[gd_scene format=3 uid="uid://dselsylgi0ea7"]
+
+[ext_resource type="Script" uid="uid://g03l3m2tk401" path="res://tests/TitleAnimationProbe.gd" id="1"]
+
+[node name="TitleAnimationProbe" type="Node" unique_id=304619284]
 script = ExtResource("1")

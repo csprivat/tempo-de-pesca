@@ -220,3 +220,21 @@ A pasta jogável local é TempoDePesca-Windows-20261210. O ZIP de 752.875.135 by
 ## 10/12/2026 — Segunda edição Windows
 
 O executável iniciou no Ato I com uma partida da primeira edição de 10/12 no perfil isolado e retomou a própria partida em outro processo com 843 moedas. Os três mapas e lojas abriram. O ZIP passou pela leitura integral e a cópia local foi conferida por SHA-256. A pasta local se chama TempoDePesca-Windows-20261210-r2.
+
+## 14/12/2026 — Revisão local no Godot 4.8 RC1
+
+O projeto já estava importado. O executável usado foi 4.8.rc1.official.7c97c2977. A comparação com a cópia 4.7 confirmou scripts e shaders de produção idênticos, ações de entrada equivalentes após normalizar espaços e os mesmos nomes e quantidades de nós nas 17 cenas. A cena do Dique deixou de declarar duas texturas de repouso sem referência. A verificação de carregamento percorreu 132 recursos em scenes, scripts e shaders sem erro.
+
+Com perfis isolados, 46 testes com nomes terminados em Probe emitiram indicação de sucesso funcional na última execução de cada um. A câmera foi verificada em 1280×720 e 1920×1080 nos três atos. RodMapMatrixProbe percorreu 12 combinações e 2.056 quadros. RunEquipmentBalance passou, incluindo integração, retomada e partida concluída. UIFinalReview passou na gravação e na leitura das preferências em processos separados. O fluxo de Pituaçu abriu e fechou o envelope, retomou a caminhada e voltou ao menu pelos créditos. O envelope exibe uma dedicatória em texto. O vídeo dos créditos é independente.
+
+A inspeção das oito capturas OpenGL na RTX 2080 SUPER cobriu os três mapas em navegação e a loja nas duas resoluções. O teste de animação do título, o da introdução e o dos cardumes de Pituaçu também foram executados com renderização.
+
+Algumas execuções registraram instâncias e recursos em uso ao sair. No teste isolado de créditos, o log detalhado identificou o MP3 do título e instâncias de reprodução. O teste de alternância entre menu e introdução passou com e sem carregamento em segundo plano. Esses resultados não descartam vazamentos durante sessões prolongadas.
+
+Faltam a validação no Godot 4.8 estável, o teste com controle físico e uma partida manual completa. Não houve exportação ou teste de um novo pacote Windows. O ambiente tinha modelos de exportação 4.7.1.
+
+## 14/12/2026 — Entrega Windows para revisão
+
+A branch parte da main em 52c82dc. O projeto importou e foi exportado com o Godot 4.8 RC1 (7c97c2977) e o modelo Windows x86_64 oficial correspondente. A importação reutilizou o cache local. O executável e o PCK foram testados em processos separados com um perfil isolado. O teste gravou uma partida usando o pacote de 10/12 r2, confirmou o Ato I e a ausência de Continue na nova edição e verificou a retomada de uma partida da edição atual com 843 moedas. O executável também registrou o carregamento inicial e a retomada esperados. O Godot reportou recursos em uso ao encerrar ao menos um dos processos de teste. A validação desta edição foi automatizada.
+
+O ZIP passou por leitura integral. A pasta jogável e o ZIP foram conferidos por SHA-256 após a cópia para D:/Tempo de Pesca. Tamanho: 721.440.625 bytes. SHA-256: 90f1901ac1d78044e0f982ca1ab064df34ea8c6e37e9ca1633ecd3f5dc5dd617.

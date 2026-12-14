@@ -762,7 +762,7 @@
     "casting": {
       "source": "C:\\Users\\crist\\Downloads\\Arthur - ATO II-casting.png",
       "sha256": "68582c27a52518a3cbc56f2a7abaf101f4752709bcda4f9b09db747ecec7c2b9",
-      "texture": "res://assets/acts/act_2/characters/arthur/frames/arthur_casting_sheet.png",
+      "texture": "res://arquivo/Matriz/assets/acts/act_2/characters/arthur/frames/arthur_casting_sheet.png",
       "regions": [
         [
           0,

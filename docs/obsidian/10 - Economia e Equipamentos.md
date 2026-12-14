@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-10
+atualizado: 2026-12-14
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -29,7 +29,7 @@ As novas capturas usam as faixas de comprimento por espécie. Essa padronizaçã
 | Brisa | 600 | Resistência 65 |
 | Correnteza | 1800 | Resistência 100 |
 
-A compra desbloqueia a isca. Para usá-la, selecione Equipar na loja. O desbloqueio é permanente e reequipar é gratuito. Camarão e Sardinha usam o símbolo de anzol no catálogo e no HUD.
+Comprar uma isca desbloqueia o item permanentemente e mantém a isca em uso. Equipar é uma ação separada e gratuita. Camarão e Sardinha usam o símbolo de anzol no catálogo e no HUD.
 
 Em descida livre, a Isca de fundo desacelera e continua até o fundo pescável. O comando de afundar chega ao mesmo limite mais rápido. O limite considera o tamanho e a oscilação do plug para mantê-lo dentro da água. A isca continua subindo devagar ao recolher.
 
@@ -44,6 +44,3 @@ Referências: docs/ECONOMIA.md, docs/BALANCEAMENTO_BRIGA.md e código atual. Ver
 ## Apresentação das compras
 
 A loja do Gerson usa artes próprias e abas. SharedRuntimeUI bloqueia a compra de varas e iscas quando o saldo é insuficiente, informa o preço e distingue itens equipados, adquiridos e ainda compráveis. O catálogo é construído a partir do cadastro de equipamentos e também lista itens que ainda dependem de um mapa ou de um presente da história. Ver [[06 - UI-UX]].
-
-
-A interface usa ilustrações próprias para camarão, sardinha e isca de fundo. Os ícones integram o catálogo e a interface de pesca.

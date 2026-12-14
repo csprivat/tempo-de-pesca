@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c7x10se5cdys5"]
 
-[ext_resource type="Script" path="res://tests/UIMotionProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://berx7wk772jle" path="res://tests/UIMotionProbe.gd" id="1"]
 
-[node name="UIMotionProbe" type="Node"]
+[node name="UIMotionProbe" type="Node" unique_id=127584686]
 script = ExtResource("1")

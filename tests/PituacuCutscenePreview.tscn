@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/PituacuCutscenePreview.gd" id="1"]
-[node name="PituacuCutscenePreview" type="Node"]
+[gd_scene format=3 uid="uid://db3hjxq4gnfdf"]
+
+[ext_resource type="Script" uid="uid://5qfemxh27rfq" path="res://tests/PituacuCutscenePreview.gd" id="1"]
+
+[node name="PituacuCutscenePreview" type="Node" unique_id=120620702]
 script = ExtResource("1")

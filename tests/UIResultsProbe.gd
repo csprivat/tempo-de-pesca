@@ -41,10 +41,12 @@ func _run() -> void:
 	card.present("tilapia", 1.25)
 	await settle()
 	check(card.mouse_filter == Control.MOUSE_FILTER_IGNORE, "card cannot intercept world pointer")
-	check(card.get_global_rect().end.y <= 200, "card stays above fishing area")
+	check(card.get_global_rect().end.y < act1.WATER_SURFACE_Y, "card stays above fishing area")
 	check(not card.effect.sprite_frames.get_animation_loop(&"capture"), "capture effect is one-shot")
 	await capture("01_capture_act1.png")
 	card._process(3.1)
+	check(card.visible, "capture remains available for the inventory shortcut")
+	card._process(2.0)
 	await get_tree().create_timer(0.2).timeout
 	check(not card.visible and GameState.fish_inventory.size() == inventory_count, "card expires without inventory effects")
 	GameState.act_1_completed = true

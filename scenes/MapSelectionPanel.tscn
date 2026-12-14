@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://urjgfuigc7gb"]
 
-[ext_resource type="Script" path="res://scripts/MapSelectionPanel.gd" id="1_map_selection"]
+[ext_resource type="Script" uid="uid://sy3wgkc7gtj6" path="res://scripts/MapSelectionPanel.gd" id="1_map_selection"]
 
-[node name="MapSelectionPanel" type="Control"]
+[node name="MapSelectionPanel" type="Control" unique_id=382487444]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_map_selection")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=66772224]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,33 +19,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=997511206]
 custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=179045404]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1329757045]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBox" unique_id=1397798221]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83137256, 0.65882355, 0.2627451, 1)
 theme_override_font_sizes/font_size = 32
 text = "Selecionar mapa"
 horizontal_alignment = 1
 
-[node name="Entries" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+[node name="Entries" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBox" unique_id=197624116]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BtnBack" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox"]
+[node name="BtnBack" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBox" unique_id=1694736594]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Voltar"

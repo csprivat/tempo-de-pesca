@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://6vajnql2qqqf"]
 
-[ext_resource type="Script" path="res://scripts/SharedRuntimeUI.gd" id="1_shared"]
+[ext_resource type="Script" uid="uid://b8nx1fo4tb1p" path="res://scripts/SharedRuntimeUI.gd" id="1_shared"]
 
-[node name="SharedRuntimeUI" type="Node"]
+[node name="SharedRuntimeUI" type="Node" unique_id=1964461532]
 process_mode = 3
 script = ExtResource("1_shared")
 
-[node name="ActionUI" type="CanvasLayer" parent="."]
+[node name="ActionUI" type="CanvasLayer" parent="." unique_id=168263232]
 layer = 2
 
-[node name="HUD" type="Control" parent="ActionUI"]
+[node name="HUD" type="Control" parent="ActionUI" unique_id=429611782]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,25 +18,25 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PauseButton" type="Button" parent="ActionUI/HUD"]
+[node name="PauseButton" type="Button" parent="ActionUI/HUD" unique_id=911152898]
 process_mode = 3
+layout_mode = 0
 offset_left = 1740.0
 offset_top = 20.0
 offset_right = 1890.0
 offset_bottom = 65.0
-mouse_filter = 0
 
-[node name="ShopButton" type="Button" parent="ActionUI/HUD"]
+[node name="ShopButton" type="Button" parent="ActionUI/HUD" unique_id=1573542890]
+layout_mode = 0
 offset_left = 1570.0
 offset_top = 20.0
 offset_right = 1720.0
 offset_bottom = 65.0
-mouse_filter = 0
 
-[node name="ShopUI" type="CanvasLayer" parent="."]
+[node name="ShopUI" type="CanvasLayer" parent="." unique_id=1558745665]
 layer = 2
 
-[node name="ShopPanel" type="Control" parent="ShopUI"]
+[node name="ShopPanel" type="Control" parent="ShopUI" unique_id=990432446]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -44,9 +44,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Panel" type="PanelContainer" parent="ShopUI/ShopPanel"]
+[node name="Panel" type="PanelContainer" parent="ShopUI/ShopPanel" unique_id=813870323]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -60,23 +59,23 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Margin" type="MarginContainer" parent="ShopUI/ShopPanel/Panel"]
+[node name="Margin" type="MarginContainer" parent="ShopUI/ShopPanel/Panel" unique_id=1954269021]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="ShopUI/ShopPanel/Panel/Margin" unique_id=994510747]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TitleLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="TitleLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=1873567204]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
-[node name="ShopFeedbackLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="ShopFeedbackLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=1788587379]
 visible = false
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
@@ -84,39 +83,36 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
-mouse_filter = 2
 
-[node name="BalanceLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="BalanceLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=679051801]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="InventoryLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="InventoryLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=1677348772]
 layout_mode = 2
 
-[node name="InventoryList" type="RichTextLabel" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="InventoryList" type="RichTextLabel" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=213185333]
 custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
-bbcode_enabled = false
-fit_content = false
 
-[node name="InventoryValueLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="InventoryValueLabel" type="Label" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=810144473]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="SellAllButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="SellAllButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=899427404]
 layout_mode = 2
 
-[node name="Separator" type="HSeparator" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="Separator" type="HSeparator" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=309816452]
 layout_mode = 2
 
-[node name="CloseButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox"]
+[node name="CloseButton" type="Button" parent="ShopUI/ShopPanel/Panel/Margin/VBox" unique_id=1746255418]
 layout_mode = 2
 
-[node name="PauseUI" type="CanvasLayer" parent="."]
+[node name="PauseUI" type="CanvasLayer" parent="." unique_id=1408627898]
 process_mode = 3
 layer = 4
 
-[node name="PauseMenu" type="Control" parent="PauseUI"]
+[node name="PauseMenu" type="Control" parent="PauseUI" unique_id=2029717873]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -124,9 +120,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Panel" type="PanelContainer" parent="PauseUI/PauseMenu"]
+[node name="Panel" type="PanelContainer" parent="PauseUI/PauseMenu" unique_id=1655606258]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -139,28 +134,27 @@ offset_bottom = 260.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="PauseUI/PauseMenu/Panel"]
+[node name="Margin" type="MarginContainer" parent="PauseUI/PauseMenu/Panel" unique_id=1891146322]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="PauseUI/PauseMenu/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="PauseUI/PauseMenu/Panel/Margin" unique_id=266599140]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+[node name="Title" type="Label" parent="PauseUI/PauseMenu/Panel/Margin/VBox" unique_id=1031555919]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83137256, 0.65882355, 0.2627451, 1)
 theme_override_font_sizes/font_size = 32
 text = "Pausado"
-horizontal_alignment = 0
 
-[node name="ResumeButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+[node name="ResumeButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox" unique_id=40144163]
 custom_minimum_size = Vector2(320, 42)
 layout_mode = 2
 
-[node name="MapsButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox"]
+[node name="MapsButton" type="Button" parent="PauseUI/PauseMenu/Panel/Margin/VBox" unique_id=2145119630]
 custom_minimum_size = Vector2(320, 42)
 layout_mode = 2

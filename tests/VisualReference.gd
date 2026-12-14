@@ -44,6 +44,9 @@ func run() -> void:
 	if size not in [Vector2i(1920, 1080), Vector2i(1280, 720)] or not String(args[2]).is_valid_identifier():
 		get_tree().quit(1)
 		return
+	if DisplayServer.get_name() != "headless":
+		get_tree().root.mode = Window.MODE_WINDOWED
+		await settle()
 	get_tree().root.size = size
 	get_viewport().gui_disable_input = true
 	output = "res://.validation/visual-reference/%s/%dx%d" % [args[2], size.x, size.y]
@@ -104,7 +107,7 @@ func capture(id: String, scene: Node, camera: Camera2D, size: Vector2i) -> void:
 		await RenderingServer.frame_post_draw
 		var image := get_viewport().get_texture().get_image()
 		if image.get_size() != size or image.save_png(output + "/" + id + ".png") != OK:
-			push_error("VISUAL_REFERENCE_FAILED: wrong image size or write failure")
+			push_error("VISUAL_REFERENCE_FAILED: expected %s, got %s, output %s" % [size, image.get_size(), output])
 			get_tree().quit(1)
 			return
 		record["png_size"] = [image.get_width(), image.get_height()]

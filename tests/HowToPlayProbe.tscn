@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dqpwrq2n484au"]
 
-[ext_resource type="Script" path="res://tests/HowToPlayProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://bbt43hvximalq" path="res://tests/HowToPlayProbe.gd" id="1"]
 
-[node name="HowToPlayProbe" type="Node"]
+[node name="HowToPlayProbe" type="Node" unique_id=675960142]
 process_mode = 3
 script = ExtResource("1")

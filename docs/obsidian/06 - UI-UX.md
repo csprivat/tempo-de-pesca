@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-10
+atualizado: 2026-11-29
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -74,7 +74,7 @@ A partir da referência de água estilizada de GameIdea, a versão 2D passou a c
 
 ## Abertura no Windows
 
-Na primeira abertura, o padrão é tela cheia. As opções do menu principal e da pausa permitem alternar para janela. O jogo recupera a escolha na abertura seguinte. A interface usa a resolução de referência de 1920 × 1080. O teste de referência visual abre em janela para reproduzir as dimensões escolhidas na captura.
+O jogo inicia em tela cheia. A interface usa a resolução de referência de 1920 × 1080. O teste de referência visual abre em janela para reproduzir as dimensões escolhidas na captura.
 
 ## Ícones de ação
 
@@ -89,6 +89,3 @@ O inventário exibe as espécies já capturadas em ordem de descoberta. A ficha 
 As dicas de pesca acompanham o último dispositivo utilizado e usam a nomenclatura do controle Xbox. Reduzir animações conserva os estados de aviso e desativa as transições novas do cartão, do ícone de peixe cansado e do inventário.
 
 Na Loja do Gerson, Comprar adiciona o item ao conjunto de itens adquiridos. Equipar é uma ação separada e gratuita. O item ativo mostra o estado Equipado no espaço da ação.
-
-
-Os marcadores de destino e a interface durante a pesca foram revisados. Os balões de diálogo ajustam a apresentação do texto, e a sequência de Pituaçu ganhou a interação com o envelope.

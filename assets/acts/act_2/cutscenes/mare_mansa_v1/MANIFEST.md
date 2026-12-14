@@ -18,5 +18,5 @@
 | `characters/fabio_celebration_v1.png` | Celebration pose | 887×1774 | Yes |
 | `characters/arthur_receive_mare_mansa_v1.png` | Receiving pose | 1024×1536 | Yes |
 | `characters/arthur_reward_reaction_v1.png` | Reward reaction pose | 1024×1536 | Yes |
-| `props/mare_mansa_v1.png` | Isolated rod/reel | 1774×887 | Yes |
+| `res://assets/acts/act_2/equipment/mare_mansa/rod_fabio_mare_mansa_v1.png` | Isolated rod/reel | 1774×887 | Yes |
 | `reference/cutscene_approved_board.png` | Approved visual reference | 1672×941 | No |

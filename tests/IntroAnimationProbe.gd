@@ -29,8 +29,8 @@ func _run() -> void:
 	intro._advance()
 	assert(intro.current_scene == 0)
 	await RenderingServer.frame_post_draw
-	DirAccess.make_dir_recursive_absolute("res://art_review/ui/intro_preparativos_v1")
-	get_viewport().get_texture().get_image().save_png("res://art_review/ui/intro_preparativos_v1/intro_1080.png")
+	DirAccess.make_dir_recursive_absolute("res://.validation/intro_preparativos_v1")
+	get_viewport().get_texture().get_image().save_png("res://.validation/intro_preparativos_v1/intro_1080.png")
 	await get_tree().create_timer(2.1).timeout
 	assert(player.is_playing())
 	assert(is_equal_approx(player.scale.x, player.scale.y))
@@ -44,7 +44,7 @@ func _run() -> void:
 	intro._advance()
 	await get_tree().create_timer(0.4).timeout
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("res://art_review/ui/intro_preparativos_v1/intro_02_1080.png")
+	get_viewport().get_texture().get_image().save_png("res://.validation/intro_preparativos_v1/intro_02_1080.png")
 	var second_frame := player.frame
 	await get_tree().create_timer(2.2).timeout
 	assert(player.is_playing() and player.frame != second_frame)

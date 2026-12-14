@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://drvpmmnnb73qp"]
 
-[ext_resource type="Script" path="res://scripts/FishingFightHUD.gd" id="1_hud"]
-[ext_resource type="Theme" path="res://assets/shared/ui/themes/tempo_de_pesca_v2.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/icons/rod_v1.svg" id="3_rod"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/icons/fish_v1.svg" id="4_fish"]
+[ext_resource type="Script" uid="uid://bnxiaqli4xddu" path="res://scripts/FishingFightHUD.gd" id="1_hud"]
+[ext_resource type="Theme" uid="uid://bu7c6pu8tpios" path="res://assets/shared/ui/themes/tempo_de_pesca_v2.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://65nxdgrcdf7y" path="res://assets/shared/ui/icons/rod_v1.svg" id="3_rod"]
+[ext_resource type="Texture2D" uid="uid://bm68p51chlcvv" path="res://assets/shared/ui/icons/fish_v1.svg" id="4_fish"]
 
 [sub_resource type="StyleBoxFlat" id="track"]
 draw_center = false
@@ -31,10 +31,9 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="FishingFightHUD" type="Control"]
+[node name="FishingFightHUD" type="Control" unique_id=633138302]
 visible = false
 layout_mode = 3
-anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.285
 anchor_right = 0.5
@@ -46,7 +45,8 @@ mouse_filter = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_hud")
 
-[node name="LineIcon" type="TextureRect" parent="."]
+[node name="LineIcon" type="TextureRect" parent="." unique_id=990794690]
+layout_mode = 0
 offset_left = 19.0
 offset_top = 15.0
 offset_right = 43.0
@@ -54,28 +54,30 @@ offset_bottom = 39.0
 mouse_filter = 2
 texture = ExtResource("3_rod")
 
-[node name="LineTensionLabel" type="Label" parent="."]
+[node name="LineTensionLabel" type="Label" parent="." unique_id=1637976505]
+layout_mode = 0
 offset_left = 50.0
 offset_top = 12.0
 offset_right = 217.0
 offset_bottom = 42.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.86)
 theme_override_constants/outline_size = 4
 vertical_alignment = 1
 
-[node name="LineTensionBar" type="ProgressBar" parent="."]
+[node name="LineTensionBar" type="ProgressBar" parent="." unique_id=1508501202]
+layout_mode = 0
 offset_left = 19.0
 offset_top = 49.0
 offset_right = 219.0
 offset_bottom = 59.0
 mouse_filter = 2
-step = 0.0
-show_percentage = false
 theme_override_styles/background = SubResource("track")
 theme_override_styles/fill = SubResource("tension")
+step = 0.0
+show_percentage = false
 
-[node name="Threshold" type="ColorRect" parent="LineTensionBar"]
+[node name="Threshold" type="ColorRect" parent="LineTensionBar" unique_id=294515944]
+layout_mode = 0
 offset_left = -1.0
 offset_top = -2.0
 offset_right = 1.0
@@ -83,7 +85,8 @@ offset_bottom = 12.0
 mouse_filter = 2
 color = Color(0.945098, 0.933333, 0.909804, 1)
 
-[node name="FishIcon" type="TextureRect" parent="."]
+[node name="FishIcon" type="TextureRect" parent="." unique_id=1330245987]
+layout_mode = 0
 offset_left = 244.0
 offset_top = 15.0
 offset_right = 268.0
@@ -91,49 +94,50 @@ offset_bottom = 39.0
 mouse_filter = 2
 texture = ExtResource("4_fish")
 
-[node name="FishStaminaLabel" type="Label" parent="."]
+[node name="FishStaminaLabel" type="Label" parent="." unique_id=1597674333]
+layout_mode = 0
 offset_left = 275.0
 offset_top = 12.0
 offset_right = 442.0
 offset_bottom = 42.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.86)
 theme_override_constants/outline_size = 4
 vertical_alignment = 1
 
-[node name="FishStaminaBar" type="ProgressBar" parent="."]
+[node name="FishStaminaBar" type="ProgressBar" parent="." unique_id=2105848037]
+layout_mode = 0
 offset_left = 244.0
 offset_top = 49.0
 offset_right = 444.0
 offset_bottom = 59.0
 mouse_filter = 2
-step = 0.0
-show_percentage = false
 theme_override_styles/background = SubResource("track")
 theme_override_styles/fill = SubResource("stamina")
+step = 0.0
+show_percentage = false
 
-[node name="LineWarning" type="Label" parent="."]
+[node name="LineWarning" type="Label" parent="." unique_id=792836812]
+layout_mode = 0
 offset_left = 19.0
 offset_top = 72.0
 offset_right = 219.0
 offset_bottom = 97.0
-mouse_filter = 2
-horizontal_alignment = 1
 theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.9)
 theme_override_constants/outline_size = 4
+horizontal_alignment = 1
 
-[node name="Status" type="Label" parent="."]
+[node name="Status" type="Label" parent="." unique_id=1858288131]
+layout_mode = 0
 offset_left = 19.0
 offset_top = 72.0
 offset_right = 445.0
 offset_bottom = 97.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 0.9)
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="IntroTimer" type="Timer" parent="."]
+[node name="IntroTimer" type="Timer" parent="." unique_id=48528457]
 one_shot = true
 
 [connection signal="timeout" from="IntroTimer" to="." method="cancel_intro"]

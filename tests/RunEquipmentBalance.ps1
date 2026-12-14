@@ -1,5 +1,8 @@
-param([string]$GodotPath = 'D:/Tempo de Pesca/Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe')
+param([string]$GodotPath = $(if ($env:GODOT4) { $env:GODOT4 } else { "godot" }))
 $ErrorActionPreference = 'Stop'
+$GodotPath = (Get-Command $GodotPath -CommandType Application -ErrorAction Stop).Source
+$version = & $GodotPath --version
+if ($version -notmatch '^4\.8\.') { throw "Godot 4.8 required, found $version" }
 $projectDir = Split-Path $PSScriptRoot -Parent
 $validationDir = Join-Path $projectDir '.validation/equipment-balance'
 $priorAppData = $env:APPDATA

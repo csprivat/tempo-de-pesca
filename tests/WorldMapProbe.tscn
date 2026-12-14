@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dvs8bcopjetu5"]
 
-[ext_resource type="Script" path="res://tests/WorldMapProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://c4lwpp4yfidof" path="res://tests/WorldMapProbe.gd" id="1"]
 
-[node name="WorldMapProbe" type="Node"]
+[node name="WorldMapProbe" type="Node" unique_id=1641197350]
 process_mode = 3
 script = ExtResource("1")

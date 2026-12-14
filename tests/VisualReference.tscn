@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cvrlk1s2aarsl"]
 
-[ext_resource type="Script" path="res://tests/VisualReference.gd" id="1"]
+[ext_resource type="Script" uid="uid://be2fgcld518pm" path="res://tests/VisualReference.gd" id="1"]
 
-[node name="VisualReference" type="Node"]
+[node name="VisualReference" type="Node" unique_id=266156369]
 script = ExtResource("1")

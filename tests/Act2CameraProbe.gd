@@ -9,6 +9,10 @@ func _run() -> void:
 	if not ".validation" in OS.get_user_data_dir():
 		get_tree().quit(1)
 		return
+	if DisplayServer.get_name() == "headless":
+		# The dummy display defaults to 64x64 even with --resolution.
+		get_tree().root.size = Vector2i(1280, 720) if "--720p" in OS.get_cmdline_user_args() else Vector2i(1920, 1080)
+		await get_tree().process_frame
 	GameState.reset_new_game()
 	if "--act1" in OS.get_cmdline_user_args():
 		await _run_boat()

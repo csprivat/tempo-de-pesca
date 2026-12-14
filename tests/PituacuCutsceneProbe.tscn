@@ -1,5 +1,7 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/PituacuCutsceneProbe.gd" id="1"]
-[node name="PituacuCutsceneProbe" type="Node"]
+[gd_scene format=3 uid="uid://dt33gaoai7dgf"]
+
+[ext_resource type="Script" uid="uid://b4rer83fkeve" path="res://tests/PituacuCutsceneProbe.gd" id="1"]
+
+[node name="PituacuCutsceneProbe" type="Node" unique_id=557083883]
 process_mode = 3
 script = ExtResource("1")

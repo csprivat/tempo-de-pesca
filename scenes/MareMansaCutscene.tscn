@@ -1,23 +1,39 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=3 uid="uid://bn5q00ao0myim"]
 
-[ext_resource type="Script" path="res://scripts/MareMansaCutscene.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_05_sky_stars_moon.png" id="2_sky"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/background_layers/layer_04_clouds_overscan_v2.png" id="3_clouds"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_03_mountains_islands.png" id="4_mountains"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_02_ocean_reflections.png" id="5_ocean"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_01_village_palms_lights.png" id="6_village"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_00_beach_foreground.png" id="7_beach"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/actor_plates/shot_01_fabio_presents_to_arthur_v2.png" id="8_shot_01"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/actor_plates/shot_02_shared_handoff_v2.png" id="9_shot_02"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/actor_plates/shot_03_emotional_reward_v2.png" id="10_shot_03"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_07_village_light_glow_overlay.png" id="11_glow"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_06_particles_overlay.png" id="12_particles"]
+[ext_resource type="Script" uid="uid://b7wgyx60kx887" path="res://scripts/MareMansaCutscene.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://blgjtj7y0v0c6" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_05_sky_stars_moon.png" id="2_sky"]
+[ext_resource type="Texture2D" uid="uid://cl5a545wyn7up" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/background_layers/layer_04_clouds_overscan_v2.png" id="3_clouds"]
+[ext_resource type="Texture2D" uid="uid://r2id0svqaeec" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_03_mountains_islands.png" id="4_mountains"]
+[ext_resource type="Texture2D" uid="uid://b1c75lkm6xecd" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_02_ocean_reflections.png" id="5_ocean"]
+[ext_resource type="Texture2D" uid="uid://dh0tfb6hb2mkw" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_01_village_palms_lights.png" id="6_village"]
+[ext_resource type="Texture2D" uid="uid://dh40qfdfjyjb0" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_00_beach_foreground.png" id="7_beach"]
+[ext_resource type="Texture2D" uid="uid://dcxskmkfcaha0" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/actor_plates/shot_01_fabio_presents_to_arthur_v2.png" id="8_shot_01"]
+[ext_resource type="Texture2D" uid="uid://dghamre175khw" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/actor_plates/shot_02_shared_handoff_v2.png" id="9_shot_02"]
+[ext_resource type="Texture2D" uid="uid://d1d1s1wj1pww5" path="res://assets/acts/act_2/cutscenes/mare_mansa_v2/actor_plates/shot_03_emotional_reward_v2.png" id="10_shot_03"]
+[ext_resource type="Texture2D" uid="uid://dlplfq77prccc" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_07_village_light_glow_overlay.png" id="11_glow"]
+[ext_resource type="Texture2D" uid="uid://1quf78aqnl2j" path="res://assets/acts/act_2/cutscenes/mare_mansa_v1/background_layers/layer_06_particles_overlay.png" id="12_particles"]
 
 [sub_resource type="Shader" id="Shader_ocean"]
-code = "shader_type canvas_item;\nrender_mode unshaded;\n\nuniform float wave_amplitude = 0.0012;\nuniform float wave_speed = 0.55;\n\nvoid fragment() {\n\tvec2 uv = UV;\n\tuv.x += sin(uv.y * 72.0 + TIME * wave_speed) * wave_amplitude;\n\tuv = clamp(uv, vec2(0.001), vec2(0.999));\n\tvec4 tex = texture(TEXTURE, uv);\n\tfloat shimmer = 1.0 + sin(TIME * 0.7 + uv.x * 9.0) * 0.018;\n\tCOLOR = vec4(tex.rgb * shimmer, tex.a) * COLOR;\n}\n"
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform float wave_amplitude = 0.0012;
+uniform float wave_speed = 0.55;
+
+void fragment() {
+	vec2 uv = UV;
+	uv.x += sin(uv.y * 72.0 + TIME * wave_speed) * wave_amplitude;
+	uv = clamp(uv, vec2(0.001), vec2(0.999));
+	vec4 tex = texture(TEXTURE, uv);
+	float shimmer = 1.0 + sin(TIME * 0.7 + uv.x * 9.0) * 0.018;
+	COLOR = vec4(tex.rgb * shimmer, tex.a) * COLOR;
+}
+"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ocean"]
 shader = SubResource("Shader_ocean")
+shader_parameter/wave_amplitude = 0.0012
+shader_parameter/wave_speed = 0.55
 
 [sub_resource type="StyleBoxFlat" id="Style_dialogue"]
 bg_color = Color(0.025, 0.075, 0.14, 0.94)
@@ -44,7 +60,7 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-shadow_color = Color(0.02, 0.55, 0.72, 0.30)
+shadow_color = Color(0.02, 0.55, 0.72, 0.3)
 shadow_size = 16
 
 [sub_resource type="Animation" id="Animation_cloud_drift"]
@@ -57,10 +73,17 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("Background/Clouds:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 20, 40, 60, 80), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector2(960, 540), Vector2(1060, 540), Vector2(960, 540), Vector2(860, 540), Vector2(960, 540)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20, 40, 60, 80),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(960, 540), Vector2(1060, 540), Vector2(960, 540), Vector2(860, 540), Vector2(960, 540)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cloud"]
-_data = {&"cloud_drift": SubResource("Animation_cloud_drift")}
+_data = {
+&"cloud_drift": SubResource("Animation_cloud_drift")
+}
 
 [sub_resource type="Animation" id="Animation_ambient"]
 resource_name = "ambient_motion"
@@ -72,38 +95,65 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("Background/Mountains:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 4, 8), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector2(0, 0), Vector2(-3, 0), Vector2(0, 0)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3, 0), Vector2(0, 0)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Background/Ocean:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0, 4, 8), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector2(0, -1), Vector2(0, 1), Vector2(0, -1)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1), Vector2(0, 1), Vector2(0, -1)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Overlays/VillageGlow:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/keys = {"times": PackedFloat32Array(0, 4, 8), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 0.68), Color(1, 1, 1, 0.84), Color(1, 1, 1, 0.68)]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.68), Color(1, 1, 1, 0.84), Color(1, 1, 1, 0.68)]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("Overlays/Particles:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/keys = {"times": PackedFloat32Array(0, 4, 8), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector2(-4, 3), Vector2(5, -4), Vector2(-4, 3)]}
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-4, 3), Vector2(5, -4), Vector2(-4, 3)]
+}
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("Overlays/Particles:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
-tracks/4/keys = {"times": PackedFloat32Array(0, 4, 8), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 0.42), Color(1, 1, 1, 0.60), Color(1, 1, 1, 0.42)]}
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.42), Color(1, 1, 1, 0.6), Color(1, 1, 1, 0.42)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ambient"]
-_data = {&"ambient_motion": SubResource("Animation_ambient")}
+_data = {
+&"ambient_motion": SubResource("Animation_ambient")
+}
 
 [sub_resource type="Animation" id="Animation_shot_1"]
 resource_name = "shot_1"
@@ -114,14 +164,24 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("ActorPlates/Shot01ActorPlate:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.8), "transitions": PackedFloat32Array(1.8, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1.8, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Presentation/DialoguePanel:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.8), "transitions": PackedFloat32Array(1.8, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1.8, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_shot_2"]
 resource_name = "shot_2"
@@ -132,21 +192,36 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("ActorPlates/Shot01ActorPlate:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("ActorPlates/Shot02ActorPlate:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.35, 0.85), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Presentation/DialoguePanel:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/keys = {"times": PackedFloat32Array(0, 0.3, 0.85), "transitions": PackedFloat32Array(1, 1.6, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.85),
+"transitions": PackedFloat32Array(1, 1.6, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_shot_3"]
 resource_name = "shot_3"
@@ -157,116 +232,145 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("ActorPlates/Shot02ActorPlate:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.38), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.38),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("ActorPlates/Shot03ActorPlate:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.38, 0.9), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.38, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Presentation/DialoguePanel:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/keys = {"times": PackedFloat32Array(0, 0.5), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("Presentation/RewardCard:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/keys = {"times": PackedFloat32Array(0, 0.9), "transitions": PackedFloat32Array(1.7, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1.7, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("Presentation/RewardCard:scale")
 tracks/4/interp = 2
 tracks/4/loop_wrap = true
-tracks/4/keys = {"times": PackedFloat32Array(0, 0.9), "transitions": PackedFloat32Array(1.7, 1), "update": 0, "values": [Vector2(0.96, 0.96), Vector2(1, 1)]}
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1.7, 1),
+"update": 0,
+"values": [Vector2(0.96, 0.96), Vector2(1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_shots"]
-_data = {&"shot_1": SubResource("Animation_shot_1"), &"shot_2": SubResource("Animation_shot_2"), &"shot_3": SubResource("Animation_shot_3")}
+_data = {
+&"shot_1": SubResource("Animation_shot_1"),
+&"shot_2": SubResource("Animation_shot_2"),
+&"shot_3": SubResource("Animation_shot_3")
+}
 
-[node name="MareMansaCutscene" type="CanvasLayer"]
-layer = 100
+[node name="MareMansaCutscene" type="CanvasLayer" unique_id=1937248291]
 process_mode = 3
+layer = 100
 script = ExtResource("1_script")
 
-[node name="Letterbox" type="ColorRect" parent="."]
+[node name="Letterbox" type="ColorRect" parent="." unique_id=539548614]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0.005, 0.008, 0.018, 1)
 
-[node name="ReferenceCanvas" type="Control" parent="."]
+[node name="ReferenceCanvas" type="Control" parent="." unique_id=388681176]
 layout_mode = 3
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="Background" type="Node2D" parent="ReferenceCanvas"]
+[node name="Background" type="Node2D" parent="ReferenceCanvas" unique_id=1435602609]
 
-[node name="SkyStarsMoon" type="Sprite2D" parent="ReferenceCanvas/Background"]
+[node name="SkyStarsMoon" type="Sprite2D" parent="ReferenceCanvas/Background" unique_id=163237174]
 texture = ExtResource("2_sky")
 centered = false
 
-[node name="Clouds" type="Sprite2D" parent="ReferenceCanvas/Background"]
+[node name="Clouds" type="Sprite2D" parent="ReferenceCanvas/Background" unique_id=31446977]
 position = Vector2(960, 540)
 texture = ExtResource("3_clouds")
 
-[node name="Mountains" type="Sprite2D" parent="ReferenceCanvas/Background"]
+[node name="Mountains" type="Sprite2D" parent="ReferenceCanvas/Background" unique_id=1203552348]
 texture = ExtResource("4_mountains")
 centered = false
 
-[node name="Ocean" type="Sprite2D" parent="ReferenceCanvas/Background"]
+[node name="Ocean" type="Sprite2D" parent="ReferenceCanvas/Background" unique_id=2037244383]
 material = SubResource("ShaderMaterial_ocean")
 texture = ExtResource("5_ocean")
 centered = false
 
-[node name="VillagePalms" type="Sprite2D" parent="ReferenceCanvas/Background"]
+[node name="VillagePalms" type="Sprite2D" parent="ReferenceCanvas/Background" unique_id=1284637233]
 texture = ExtResource("6_village")
 centered = false
 
-[node name="BeachForeground" type="Sprite2D" parent="ReferenceCanvas/Background"]
+[node name="BeachForeground" type="Sprite2D" parent="ReferenceCanvas/Background" unique_id=1660748560]
 texture = ExtResource("7_beach")
 centered = false
 
-[node name="ActorPlates" type="Node2D" parent="ReferenceCanvas"]
+[node name="ActorPlates" type="Node2D" parent="ReferenceCanvas" unique_id=788896209]
 
-[node name="Shot01ActorPlate" type="Sprite2D" parent="ReferenceCanvas/ActorPlates"]
-position = Vector2(960, 540)
+[node name="Shot01ActorPlate" type="Sprite2D" parent="ReferenceCanvas/ActorPlates" unique_id=1199410944]
 modulate = Color(1, 1, 1, 0)
+position = Vector2(960, 540)
 texture = ExtResource("8_shot_01")
 
-[node name="Shot02ActorPlate" type="Sprite2D" parent="ReferenceCanvas/ActorPlates"]
-position = Vector2(960, 540)
+[node name="Shot02ActorPlate" type="Sprite2D" parent="ReferenceCanvas/ActorPlates" unique_id=659197339]
 modulate = Color(1, 1, 1, 0)
+position = Vector2(960, 540)
 texture = ExtResource("9_shot_02")
 
-[node name="Shot03ActorPlate" type="Sprite2D" parent="ReferenceCanvas/ActorPlates"]
-position = Vector2(960, 540)
+[node name="Shot03ActorPlate" type="Sprite2D" parent="ReferenceCanvas/ActorPlates" unique_id=456454207]
 modulate = Color(1, 1, 1, 0)
+position = Vector2(960, 540)
 texture = ExtResource("10_shot_03")
 
-[node name="Overlays" type="Node2D" parent="ReferenceCanvas"]
+[node name="Overlays" type="Node2D" parent="ReferenceCanvas" unique_id=194566172]
 
-[node name="VillageGlow" type="Sprite2D" parent="ReferenceCanvas/Overlays"]
+[node name="VillageGlow" type="Sprite2D" parent="ReferenceCanvas/Overlays" unique_id=251334080]
 modulate = Color(1, 1, 1, 0.68)
 texture = ExtResource("11_glow")
 centered = false
 
-[node name="Particles" type="Sprite2D" parent="ReferenceCanvas/Overlays"]
+[node name="Particles" type="Sprite2D" parent="ReferenceCanvas/Overlays" unique_id=1322506009]
 modulate = Color(1, 1, 1, 0.42)
 texture = ExtResource("12_particles")
 centered = false
 
-[node name="Presentation" type="Control" parent="ReferenceCanvas"]
+[node name="Presentation" type="Control" parent="ReferenceCanvas" unique_id=1816177588]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -275,72 +379,73 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="DialoguePanel" type="PanelContainer" parent="ReferenceCanvas/Presentation"]
+[node name="DialoguePanel" type="PanelContainer" parent="ReferenceCanvas/Presentation" unique_id=614855611]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 270.0
 offset_top = 805.0
 offset_right = 1650.0
 offset_bottom = 1010.0
-modulate = Color(1, 1, 1, 0)
 theme_override_styles/panel = SubResource("Style_dialogue")
 
-[node name="Margin" type="MarginContainer" parent="ReferenceCanvas/Presentation/DialoguePanel"]
+[node name="Margin" type="MarginContainer" parent="ReferenceCanvas/Presentation/DialoguePanel" unique_id=156737227]
 layout_mode = 2
 theme_override_constants/margin_left = 42
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 42
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="ReferenceCanvas/Presentation/DialoguePanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="ReferenceCanvas/Presentation/DialoguePanel/Margin" unique_id=1769100613]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Speaker" type="Label" parent="ReferenceCanvas/Presentation/DialoguePanel/Margin/VBox"]
+[node name="Speaker" type="Label" parent="ReferenceCanvas/Presentation/DialoguePanel/Margin/VBox" unique_id=1010484466]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.88, 0.96, 1)
 theme_override_font_sizes/font_size = 32
 text = "FÁBIO:"
 
-[node name="Dialogue" type="Label" parent="ReferenceCanvas/Presentation/DialoguePanel/Margin/VBox"]
+[node name="Dialogue" type="Label" parent="ReferenceCanvas/Presentation/DialoguePanel/Margin/VBox" unique_id=683842380]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.97, 0.92, 1)
 theme_override_font_sizes/font_size = 30
-text = "Essa é a Maré Mansa.\nCuida bem dela, Arthur."
+text = "Essa é a Maré Mansa.
+Cuida bem dela, Arthur."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="RewardCard" type="PanelContainer" parent="ReferenceCanvas/Presentation"]
+[node name="RewardCard" type="PanelContainer" parent="ReferenceCanvas/Presentation" unique_id=767765311]
 visible = false
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 70.0
 offset_top = 660.0
 offset_right = 620.0
 offset_bottom = 865.0
 pivot_offset = Vector2(275, 102.5)
-modulate = Color(1, 1, 1, 0)
 theme_override_styles/panel = SubResource("Style_reward")
 
-[node name="Margin" type="MarginContainer" parent="ReferenceCanvas/Presentation/RewardCard"]
+[node name="Margin" type="MarginContainer" parent="ReferenceCanvas/Presentation/RewardCard" unique_id=1129837062]
 layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="ReferenceCanvas/Presentation/RewardCard/Margin"]
+[node name="VBox" type="VBoxContainer" parent="ReferenceCanvas/Presentation/RewardCard/Margin" unique_id=1336718077]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Title" type="Label" parent="ReferenceCanvas/Presentation/RewardCard/Margin/VBox"]
+[node name="Title" type="Label" parent="ReferenceCanvas/Presentation/RewardCard/Margin/VBox" unique_id=843996600]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.76, 0.3, 1)
 theme_override_font_sizes/font_size = 42
 text = "MARÉ MANSA"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="ReferenceCanvas/Presentation/RewardCard/Margin/VBox"]
+[node name="Message" type="Label" parent="ReferenceCanvas/Presentation/RewardCard/Margin/VBox" unique_id=1791176868]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.88, 0.96, 1)
 theme_override_font_sizes/font_size = 26
@@ -348,7 +453,7 @@ text = "★ Vara com molinete recebida!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="SaveError" type="Label" parent="ReferenceCanvas/Presentation"]
+[node name="SaveError" type="Label" parent="ReferenceCanvas/Presentation" unique_id=1925682711]
 visible = false
 layout_mode = 0
 offset_left = 420.0
@@ -363,11 +468,11 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CloudAnimationPlayer" type="AnimationPlayer" parent="ReferenceCanvas"]
-libraries = {&"": SubResource("AnimationLibrary_cloud")}
+[node name="CloudAnimationPlayer" type="AnimationPlayer" parent="ReferenceCanvas" unique_id=592428108]
+libraries/ = SubResource("AnimationLibrary_cloud")
 
-[node name="AmbientAnimationPlayer" type="AnimationPlayer" parent="ReferenceCanvas"]
-libraries = {&"": SubResource("AnimationLibrary_ambient")}
+[node name="AmbientAnimationPlayer" type="AnimationPlayer" parent="ReferenceCanvas" unique_id=2144896602]
+libraries/ = SubResource("AnimationLibrary_ambient")
 
-[node name="ShotAnimationPlayer" type="AnimationPlayer" parent="ReferenceCanvas"]
-libraries = {&"": SubResource("AnimationLibrary_shots")}
+[node name="ShotAnimationPlayer" type="AnimationPlayer" parent="ReferenceCanvas" unique_id=1912962599]
+libraries/ = SubResource("AnimationLibrary_shots")

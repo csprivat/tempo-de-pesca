@@ -49,6 +49,9 @@ func _run() -> void:
 				break
 			fishing._physics_process(1.0 / 60.0)
 		check(fishing.current_phase == fishing.Phase.WAIT and not audio._player.playing, map_id + " cast and passive wait are silent")
+		# Let the lure sink before reeling so it stays in the water during the checks.
+		for tick in range(120):
+			fishing._physics_process(1.0 / 60.0)
 		fishing.set_physics_process(true)
 		Input.action_press("recolher")
 		await wait_seconds(0.15)
@@ -89,12 +92,11 @@ func _run() -> void:
 		# Drive the existing HOOK/FIGHT presentation with a valid local fish.
 		encounter.selected_fish = encounter.get_active_fish()[0]
 		fishing._enter_phase(fishing.Phase.HOOK)
-		Input.action_press("recolher")
 		await wait_seconds(0.15)
-		check(not audio._player.playing, map_id + " hook opportunity remains clear of reel")
-		fishing._enter_phase(fishing.Phase.FIGHT)
+		check(fishing.current_phase == fishing.Phase.HOOK and not audio._player.playing, map_id + " hook opportunity remains clear of reel")
+		Input.action_press("recolher")
 		await wait_seconds(0.12)
-		check(audio._player.playing, map_id + " FIGHT retrieval plays reel")
+		check(fishing.current_phase == fishing.Phase.FIGHT and audio._player.playing, map_id + " FIGHT retrieval plays reel")
 		# Hold the last real request while checking the audio seam independently of fish RNG.
 		fishing.set_physics_process(false)
 		audio._player.seek(8.65)

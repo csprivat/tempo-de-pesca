@@ -34,7 +34,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="BtnMaps" type="Button" parent="VBox"]
+[node name="BtnMaps" type="Button" parent="VBox" unique_id=1499326994]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 

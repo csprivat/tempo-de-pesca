@@ -225,3 +225,23 @@ Na preparação da entrega corrigimos a inicialização do ícone do peixe ao ab
 ## 10/12/2026 — Segunda edição Windows
 
 A revisão inclui a sequência do envelope de Pituaçu, ajustes nos balões e nas interfaces do mapa e da pesca, além das ilustrações de iscas. A base Git da edição é a integração da PR #2 (781443e).
+
+## 14/12/2026 — Revisão da migração para Godot 4.8
+
+A revisão partiu dos fontes já importados e preservou a cópia 4.7. Os executores de teste agora verificam a série 4.8. Os testes passaram a usar as dimensões corretas de janela, a sequência de quadros de Arthur de cada ato, a compra separada da equipagem, o painel de opções atual, o tempo do cartão de captura e as regras vigentes de áudio e fisgada. As capturas da introdução ficam na pasta local de validação. Nenhum ajuste de mecânica, arte ou preço foi aplicado nesta revisão. Resultados e pendências em [[11 - Validação e Entrega Windows]].
+
+## 14/12/2026 — Limpeza de recursos sem uso, fase 1
+
+Foram retirados 17 arquivos de versões anteriores do barco, de Itacimirim, de Pituaçu e do mapa, além de 16 metadados de importação e identificação. A arte antiga da vara Maré Mansa era idêntica à cópia usada pelo jogo. O panorama original de Itacimirim ficou preservado na cópia local de recuperação. O efeito atual das folhas usa pituacu_leaf_group_wind.gdshader. A mecânica do jogo permanece igual.
+
+No Godot 4.8 RC1, passaram WorldMapProbe, Act1BoatIdleProbe, PituacuTreeWindProbe, RodMapMatrixProbe e UIFlowProbe. A importação em cópia isolada sem cache terminou com código 0. Nela, 128 recursos de cenas, scripts e shaders carregaram sem erro, e os testes de mapa e das 12 combinações de vara e local passaram novamente. As seis capturas dos mapas e a da loja em 1080p foram idênticas antes e depois. Na loja em 720p, a diferença ficou na região da saudação variável de Gerson. O verificador de caminhos literais indicou apenas windows_save_profile.id, gerado pelo plugin na exportação Windows. Nenhum pacote foi gerado.
+
+## 14/12/2026 — Arquivamento das artes de produção, fase 2
+
+Foram transferidos 59 materiais de produção, 8 poses de caminhada e 17 referências artísticas, além de 78 arquivos de importação, para arquivo/Matriz no repositório. Como a pasta Matriz externa estava sem acesso de escrita, foi mantida uma cópia local organizada pelos caminhos originais, isolada por .gdignore. Os 162 arquivos foram comparados por SHA-256 com os originais e com o ZIP de transferência. A ferramenta de separação das camadas de Pituaçu conseguiu ler o panorama arquivado com 3840 × 1080. O manifesto do Ato II aponta para a folha de arremesso arquivada.
+
+No Godot 4.8 RC1, passaram Act1BoatIdleProbe, DiqueParallaxProbe, PituacuTreeWindProbe, ArthurAct2SheetsProbe, RodMapMatrixProbe e UIFlowProbe. As 12 combinações de mapa e vara cobriram 2.056 quadros. As oito comparações em 720p e 1080p mantiveram o enquadramento. Sete capturas foram idênticas e a diferença da loja em 720p ficou restrita à saudação variável. A checagem de 503 caminhos indicou apenas windows_save_profile.id, gerado durante a exportação. Não houve nova exportação ou medição do tamanho de um pacote Windows.
+
+## 14/12/2026 — Preparação da edição Windows
+
+A entrega reúne a migração para Godot 4.8 e a limpeza revisada de recursos. Em arquivo/Matriz, o commit inclui somente a folha citada no manifesto do Ato II e o panorama necessário à ferramenta de Pituaçu. As demais matrizes arquivadas continuam na cópia local de produção. O pacote e seus testes constam em [[11 - Validação e Entrega Windows]].
