@@ -30,7 +30,7 @@ Extraia o ZIP e mantenha `TempoDePesca.exe` e `TempoDePesca.pck` na mesma pasta.
 
 ## Desenvolvimento
 
-Projeto desenvolvido no Godot 4.7.1, com renderização Compatibility. Para abrir, importe o arquivo `project.godot` no editor. Na primeira abertura, o Godot prepara os recursos e recria seu cache local.
+Projeto configurado para Godot 4.8, com renderização Compatibility. A revisão local de 14/12/2026 usou o Godot 4.8 RC1. Para uma nova entrega Windows, valide na edição estável e use os modelos de exportação correspondentes. Para abrir, importe o arquivo `project.godot` no editor. Na primeira abertura, o Godot prepara os recursos e recria seu cache local.
 
 Os recursos do jogo estão em `assets/`, as cenas em `scenes/` e os scripts em `scripts/`. A pasta `docs/` registra decisões e evolução do projeto; `tests/` e `tools/` contêm verificações e ferramentas de manutenção.
 

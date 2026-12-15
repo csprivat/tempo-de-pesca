@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/PituacuBirdPassProbe.gd" id="1"]
-[node name="PituacuBirdPassProbe" type="Node"]
+[gd_scene format=3 uid="uid://dht2y68ojyjgq"]
+
+[ext_resource type="Script" uid="uid://1cw2b4wn24kt" path="res://tests/PituacuBirdPassProbe.gd" id="1"]
+
+[node name="PituacuBirdPassProbe" type="Node" unique_id=1151889778]
 script = ExtResource("1")

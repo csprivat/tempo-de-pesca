@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b11ui7brrxpar"]
 
-[ext_resource type="Script" path="res://tests/RodProgressionProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://fep81bk03qnr" path="res://tests/RodProgressionProbe.gd" id="1"]
 
-[node name="RodProgressionProbe" type="Node"]
+[node name="RodProgressionProbe" type="Node" unique_id=1286769685]
 script = ExtResource("1")

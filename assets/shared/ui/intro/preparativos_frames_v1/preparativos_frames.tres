@@ -1,12 +1,12 @@
-[gd_resource type="SpriteFrames" load_steps=57 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://by2s4wxk3ix6c"]
 
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_00.png" id="p0"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_01.png" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_02.png" id="p2"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_03.png" id="p3"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_04.png" id="p4"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_05.png" id="p5"]
-[ext_resource type="Texture2D" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_06.png" id="p6"]
+[ext_resource type="Texture2D" uid="uid://d3j1arukbxp7s" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_00.png" id="p0"]
+[ext_resource type="Texture2D" uid="uid://b1ddamew2r30u" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_01.png" id="p1"]
+[ext_resource type="Texture2D" uid="uid://ds00ir0pprg35" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_02.png" id="p2"]
+[ext_resource type="Texture2D" uid="uid://b8k7tseducyae" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_03.png" id="p3"]
+[ext_resource type="Texture2D" uid="uid://cddcg70cb3ydk" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_04.png" id="p4"]
+[ext_resource type="Texture2D" uid="uid://ctu160khh6iyx" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_05.png" id="p5"]
+[ext_resource type="Texture2D" uid="uid://bs0tnv13gtv77" path="res://assets/shared/ui/intro/preparativos_frames_v1/preparativos_atlas_06.png" id="p6"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("p0")
@@ -255,55 +255,155 @@ filter_clip = true
 
 [resource]
 animations = [{
-"frames": [
-{"duration": 1.0, "texture": SubResource("f0")},
-{"duration": 1.0, "texture": SubResource("f1")},
-{"duration": 1.0, "texture": SubResource("f2")},
-{"duration": 1.0, "texture": SubResource("f3")},
-{"duration": 1.0, "texture": SubResource("f4")},
-{"duration": 1.0, "texture": SubResource("f5")},
-{"duration": 1.0, "texture": SubResource("f6")},
-{"duration": 1.0, "texture": SubResource("f7")},
-{"duration": 1.0, "texture": SubResource("f8")},
-{"duration": 1.0, "texture": SubResource("f9")},
-{"duration": 1.0, "texture": SubResource("f10")},
-{"duration": 1.0, "texture": SubResource("f11")},
-{"duration": 1.0, "texture": SubResource("f12")},
-{"duration": 1.0, "texture": SubResource("f13")},
-{"duration": 1.0, "texture": SubResource("f14")},
-{"duration": 1.0, "texture": SubResource("f15")},
-{"duration": 1.0, "texture": SubResource("f16")},
-{"duration": 1.0, "texture": SubResource("f17")},
-{"duration": 1.0, "texture": SubResource("f18")},
-{"duration": 1.0, "texture": SubResource("f19")},
-{"duration": 1.0, "texture": SubResource("f20")},
-{"duration": 1.0, "texture": SubResource("f21")},
-{"duration": 1.0, "texture": SubResource("f22")},
-{"duration": 1.0, "texture": SubResource("f23")},
-{"duration": 1.0, "texture": SubResource("f24")},
-{"duration": 1.0, "texture": SubResource("f25")},
-{"duration": 1.0, "texture": SubResource("f26")},
-{"duration": 1.0, "texture": SubResource("f27")},
-{"duration": 1.0, "texture": SubResource("f28")},
-{"duration": 1.0, "texture": SubResource("f29")},
-{"duration": 1.0, "texture": SubResource("f30")},
-{"duration": 1.0, "texture": SubResource("f31")},
-{"duration": 1.0, "texture": SubResource("f32")},
-{"duration": 1.0, "texture": SubResource("f33")},
-{"duration": 1.0, "texture": SubResource("f34")},
-{"duration": 1.0, "texture": SubResource("f35")},
-{"duration": 1.0, "texture": SubResource("f36")},
-{"duration": 1.0, "texture": SubResource("f37")},
-{"duration": 1.0, "texture": SubResource("f38")},
-{"duration": 1.0, "texture": SubResource("f39")},
-{"duration": 1.0, "texture": SubResource("f40")},
-{"duration": 1.0, "texture": SubResource("f41")},
-{"duration": 1.0, "texture": SubResource("f42")},
-{"duration": 1.0, "texture": SubResource("f43")},
-{"duration": 1.0, "texture": SubResource("f44")},
-{"duration": 1.0, "texture": SubResource("f45")},
-{"duration": 1.0, "texture": SubResource("f46")},
-{"duration": 1.0, "texture": SubResource("f47")},
-{"duration": 1.0, "texture": SubResource("f48")}
-], "loop": true, "name": &"preparativos", "speed": 24.0
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("f9")
+}, {
+"duration": 1.0,
+"texture": SubResource("f10")
+}, {
+"duration": 1.0,
+"texture": SubResource("f11")
+}, {
+"duration": 1.0,
+"texture": SubResource("f12")
+}, {
+"duration": 1.0,
+"texture": SubResource("f13")
+}, {
+"duration": 1.0,
+"texture": SubResource("f14")
+}, {
+"duration": 1.0,
+"texture": SubResource("f15")
+}, {
+"duration": 1.0,
+"texture": SubResource("f16")
+}, {
+"duration": 1.0,
+"texture": SubResource("f17")
+}, {
+"duration": 1.0,
+"texture": SubResource("f18")
+}, {
+"duration": 1.0,
+"texture": SubResource("f19")
+}, {
+"duration": 1.0,
+"texture": SubResource("f20")
+}, {
+"duration": 1.0,
+"texture": SubResource("f21")
+}, {
+"duration": 1.0,
+"texture": SubResource("f22")
+}, {
+"duration": 1.0,
+"texture": SubResource("f23")
+}, {
+"duration": 1.0,
+"texture": SubResource("f24")
+}, {
+"duration": 1.0,
+"texture": SubResource("f25")
+}, {
+"duration": 1.0,
+"texture": SubResource("f26")
+}, {
+"duration": 1.0,
+"texture": SubResource("f27")
+}, {
+"duration": 1.0,
+"texture": SubResource("f28")
+}, {
+"duration": 1.0,
+"texture": SubResource("f29")
+}, {
+"duration": 1.0,
+"texture": SubResource("f30")
+}, {
+"duration": 1.0,
+"texture": SubResource("f31")
+}, {
+"duration": 1.0,
+"texture": SubResource("f32")
+}, {
+"duration": 1.0,
+"texture": SubResource("f33")
+}, {
+"duration": 1.0,
+"texture": SubResource("f34")
+}, {
+"duration": 1.0,
+"texture": SubResource("f35")
+}, {
+"duration": 1.0,
+"texture": SubResource("f36")
+}, {
+"duration": 1.0,
+"texture": SubResource("f37")
+}, {
+"duration": 1.0,
+"texture": SubResource("f38")
+}, {
+"duration": 1.0,
+"texture": SubResource("f39")
+}, {
+"duration": 1.0,
+"texture": SubResource("f40")
+}, {
+"duration": 1.0,
+"texture": SubResource("f41")
+}, {
+"duration": 1.0,
+"texture": SubResource("f42")
+}, {
+"duration": 1.0,
+"texture": SubResource("f43")
+}, {
+"duration": 1.0,
+"texture": SubResource("f44")
+}, {
+"duration": 1.0,
+"texture": SubResource("f45")
+}, {
+"duration": 1.0,
+"texture": SubResource("f46")
+}, {
+"duration": 1.0,
+"texture": SubResource("f47")
+}, {
+"duration": 1.0,
+"texture": SubResource("f48")
+}],
+"loop": 1,
+"name": &"preparativos",
+"speed": 24.0
 }]

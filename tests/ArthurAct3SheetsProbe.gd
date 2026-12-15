@@ -23,7 +23,7 @@ func run() -> void:
 		visual.play_state(state)
 		check(is_equal_approx(visual.sprite.scale.x, 0.7875), "consistent world scale")
 		check(is_equal_approx((grounds[animation] - 256.0 + visual.sprite.offset.y) * visual.sprite.scale.y, 122.4), "%s ground anchor" % animation)
-		var expected := 1 if animation == &"wait" else 25
+		var expected := 25
 		check(frames.get_frame_count(animation) == expected, "%s frame count" % animation)
 		for i in range(expected):
 			var texture := frames.get_frame_texture(animation, i) as AtlasTexture
@@ -40,7 +40,7 @@ func run() -> void:
 	check(not frames.get_animation_loop(&"cast") and not frames.get_animation_loop(&"hook") and not frames.get_animation_loop(&"catch"), "actions play once")
 	visual.play_state(ArthurAct2Visual.State.WAIT)
 	await create_timer(0.25).timeout
-	check(visual.sprite.frame == 0, "waiting hands remain still")
+	check(visual.sprite.frame > 0 and frames.get_animation_loop(&"wait"), "waiting animation advances and loops")
 	var events: Array[StringName] = []
 	visual.presentation_event.connect(func(event: StringName, _state: int, _frame: int): events.append(event))
 	visual.play_state(ArthurAct2Visual.State.HOOK)

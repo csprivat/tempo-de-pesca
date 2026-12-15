@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c70ojyxud0hgl"]
 
-[ext_resource type="Script" path="res://tests/GersonShopProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://crw64vib54tl1" path="res://tests/GersonShopProbe.gd" id="1"]
 
-[node name="GersonShopProbe" type="Node"]
+[node name="GersonShopProbe" type="Node" unique_id=1888991579]
 script = ExtResource("1")

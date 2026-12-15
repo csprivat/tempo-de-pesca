@@ -3,8 +3,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-directory = Path(__file__).resolve().parents[1] / 'assets/acts/act_3/landscape/pituacu/parallax'
-source = cv2.imread(str(directory / 'pituacu_far_lagoon_v1.png'))
+root = Path(__file__).resolve().parents[1]
+directory = root / 'assets/acts/act_3/landscape/pituacu/parallax'
+panorama = directory / 'pituacu_far_lagoon_v1.png'
+if not panorama.is_file():
+    panorama = root / 'arquivo/Matriz' / panorama.relative_to(root)
+source = cv2.imread(str(panorama))
+if source is None:
+    raise FileNotFoundError(f'Não foi possível ler o panorama de Pituaçu em {panorama}')
 b, g, r = (source[:, :, i].astype(np.float32) for i in range(3))
 candidate = ((b > r * 1.10) & (b > g * 1.025)) | ((r > 170) & (g > 175) & (b > 175))
 candidate[760:, :] = False

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b7386c25e00g3"]
 
-[ext_resource type="Script" path="res://tests/JumpAudioProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://bq67cf76ojqjl" path="res://tests/JumpAudioProbe.gd" id="1"]
 
-[node name="JumpAudioProbe" type="Node"]
+[node name="JumpAudioProbe" type="Node" unique_id=819992223]
 script = ExtResource("1")

@@ -1,110 +1,90 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://vylf003hj2ov"]
 
-[ext_resource type="Shader" path="res://shaders/dique_water_tile_blend.gdshader" id="dique_water_blend"]
-[ext_resource type="Script" path="res://scripts/DiqueBoatWaterContact.gd" id="dique_boat_contact"]
-[ext_resource type="Shader" path="res://shaders/dique_underwater_atmosphere.gdshader" id="dique_atmosphere"]
-[ext_resource type="Shader" path="res://shaders/dique_foreground_leaf_wind.gdshader" id="dique_leaf_wind"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/seabed/dique_sediment_v1.png" id="dique_sediment"]
-[ext_resource type="Script" path="res://scripts/DiqueSeabedVegetation.gd" id="dique_bed_plants"]
-[ext_resource type="Script" path="res://scripts/DiqueOrnamentalShoal.gd" id="dique_shoal"]
-[ext_resource type="PackedScene" path="res://scenes/UnderwaterBubbles.tscn" id="dique_bubbles"]
-[ext_resource type="Script" path="res://scripts/FishingSpot.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/DiqueBackgroundParallax.gd" id="background_parallax"]
-[ext_resource type="Script" path="res://scripts/DiqueWaterSurface.gd" id="dique_water_surface"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l1_sky.png" id="2_sky"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l2_city.png" id="3_city"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l3_shore_sparse_v2.png" id="4_shore"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/water_base_no_static_rays_v1.png" id="5_water"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/l5_foreground.png" id="6_foreground"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_01_navy.png" id="7_statue_01"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_02_white.png" id="8_statue_02"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_03_red.png" id="9_statue_03"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_04_white.png" id="10_statue_04"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/fountain.png" id="11_fountain"]
-[ext_resource type="SpriteFrames" path="res://assets/acts/act_1/landscape/dique/statues/fountain_animation_v1/fountain_frames.tres" id="fountain_flow"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_05_blue.png" id="12_statue_05"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_06_green.png" id="13_statue_06"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_07_purple.png" id="14_statue_07"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/landscape/dique/statues/statue_08_ochre.png" id="15_statue_08"]
-[ext_resource type="Shader" path="res://shaders/city_blur.gdshader" id="16_city_blur"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_boy_idle_right.png" id="17_boat_boy_idle_right"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_boy_idle_left.png" id="18_boat_boy_idle_left"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/casting/boat_boy_cast_aim_right.png" id="19_boat_boy_cast_aim_right"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/casting/boat_boy_cast_release_right.png" id="20_boat_boy_cast_release_right"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/casting/boat_boy_cast_followthrough_right.png" id="21_boat_boy_cast_followthrough_right"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/fishing/boat_boy_wait_right.png" id="22_boat_boy_wait_right"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/fishing/boat_boy_hook_bite_right.png" id="23_boat_boy_hook_bite_right"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/fishing/boat_boy_hook_react_right.png" id="24_boat_boy_hook_react_right"]
-[ext_resource type="Script" path="res://scripts/TrajectoryPreview.gd" id="25_trajectory_preview"]
+[ext_resource type="Script" uid="uid://bg87cqnyvkvv6" path="res://scripts/FishingSpot.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b70egggp8e5qu" path="res://assets/acts/act_1/landscape/dique/l1_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" uid="uid://b26oqf6hml7g7" path="res://assets/acts/act_1/landscape/dique/l2_city.png" id="3_city"]
+[ext_resource type="Texture2D" uid="uid://xhskikn7of5a" path="res://assets/acts/act_1/landscape/dique/l3_shore_sparse_v2.png" id="4_shore"]
+[ext_resource type="Texture2D" uid="uid://bjf244k4t4i8f" path="res://assets/acts/act_1/landscape/dique/water_base_no_static_rays_v1.png" id="5_water"]
+[ext_resource type="Texture2D" uid="uid://c0dnfsyd3l0yk" path="res://assets/acts/act_1/landscape/dique/l5_foreground.png" id="6_foreground"]
+[ext_resource type="Texture2D" uid="uid://gqbpcxqykhio" path="res://assets/acts/act_1/landscape/dique/statues/statue_01_navy.png" id="7_statue_01"]
+[ext_resource type="Texture2D" uid="uid://bxxvvbxqerps0" path="res://assets/acts/act_1/landscape/dique/statues/statue_02_white.png" id="8_statue_02"]
+[ext_resource type="Texture2D" uid="uid://b2fur4bjab2wm" path="res://assets/acts/act_1/landscape/dique/statues/statue_03_red.png" id="9_statue_03"]
+[ext_resource type="Texture2D" uid="uid://crh677nfje60u" path="res://assets/acts/act_1/landscape/dique/statues/statue_04_white.png" id="10_statue_04"]
+[ext_resource type="Texture2D" uid="uid://b73v10c0vgq8l" path="res://assets/acts/act_1/landscape/dique/statues/fountain.png" id="11_fountain"]
+[ext_resource type="Texture2D" uid="uid://dqnghqtx18vk3" path="res://assets/acts/act_1/landscape/dique/statues/statue_05_blue.png" id="12_statue_05"]
+[ext_resource type="Texture2D" uid="uid://taqb7wj4wu7i" path="res://assets/acts/act_1/landscape/dique/statues/statue_06_green.png" id="13_statue_06"]
+[ext_resource type="Texture2D" uid="uid://bmuw018tm37pa" path="res://assets/acts/act_1/landscape/dique/statues/statue_07_purple.png" id="14_statue_07"]
+[ext_resource type="Texture2D" uid="uid://bgn8sqp1nevdg" path="res://assets/acts/act_1/landscape/dique/statues/statue_08_ochre.png" id="15_statue_08"]
+[ext_resource type="Shader" uid="uid://dt1twqcfjvsja" path="res://shaders/city_blur.gdshader" id="16_city_blur"]
+[ext_resource type="Texture2D" uid="uid://5b5ldhhaljnf" path="res://assets/acts/act_1/characters/arthur/casting/boat_boy_cast_aim_right.png" id="19_boat_boy_cast_aim_right"]
+[ext_resource type="Texture2D" uid="uid://gr13m4onxwhe" path="res://assets/acts/act_1/characters/arthur/casting/boat_boy_cast_release_right.png" id="20_boat_boy_cast_release_right"]
+[ext_resource type="Texture2D" uid="uid://burvavlahsxmn" path="res://assets/acts/act_1/characters/arthur/casting/boat_boy_cast_followthrough_right.png" id="21_boat_boy_cast_followthrough_right"]
+[ext_resource type="Texture2D" uid="uid://bf3v5glrueox3" path="res://assets/acts/act_1/characters/arthur/fishing/boat_boy_wait_right.png" id="22_boat_boy_wait_right"]
+[ext_resource type="Texture2D" uid="uid://qprpq58kvesu" path="res://assets/acts/act_1/characters/arthur/fishing/boat_boy_hook_bite_right.png" id="23_boat_boy_hook_bite_right"]
+[ext_resource type="Texture2D" uid="uid://be2qhos83l076" path="res://assets/acts/act_1/characters/arthur/fishing/boat_boy_hook_react_right.png" id="24_boat_boy_hook_react_right"]
+[ext_resource type="Script" uid="uid://b1kgf8vn8x4rf" path="res://scripts/TrajectoryPreview.gd" id="25_trajectory_preview"]
 [ext_resource type="PackedScene" path="res://scenes/ui/FishingFightHUD.tscn" id="26_fight_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SharedRuntimeUI.tscn" id="27_runtime_ui"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/equipment/fishing/universal_hook_v1.png" id="28_terminal_hook"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/equipment/fishing/sinker_v1.png" id="29_terminal_sinker"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_2/equipment/fishing/midwater_plug_right_v1.png" id="30_terminal_plug"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/equipment/baits/worm_bait_v1.png" id="31_worm_bait"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/equipment/baits/dough_bait_v1.png" id="32_dough_bait"]
-
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_00.png" id="boat_idle_00"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_01.png" id="boat_idle_01"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_02.png" id="boat_idle_02"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_03.png" id="boat_idle_03"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_04.png" id="boat_idle_04"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_05.png" id="boat_idle_05"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_06.png" id="boat_idle_06"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_07.png" id="boat_idle_07"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_08.png" id="boat_idle_08"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_09.png" id="boat_idle_09"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_10.png" id="boat_idle_10"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_11.png" id="boat_idle_11"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_12.png" id="boat_idle_12"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_13.png" id="boat_idle_13"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_14.png" id="boat_idle_14"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_15.png" id="boat_idle_15"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_16.png" id="boat_idle_16"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_17.png" id="boat_idle_17"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_18.png" id="boat_idle_18"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_19.png" id="boat_idle_19"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_20.png" id="boat_idle_20"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_21.png" id="boat_idle_21"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_22.png" id="boat_idle_22"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_23.png" id="boat_idle_23"]
-[ext_resource type="Texture2D" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_24.png" id="boat_idle_24"]
+[ext_resource type="Texture2D" uid="uid://vn5d7g6ag3pq" path="res://assets/acts/act_2/equipment/fishing/universal_hook_v1.png" id="28_terminal_hook"]
+[ext_resource type="Texture2D" uid="uid://badn1308lnkbc" path="res://assets/acts/act_2/equipment/fishing/sinker_v1.png" id="29_terminal_sinker"]
+[ext_resource type="Texture2D" uid="uid://d4nx5erau4vyb" path="res://assets/acts/act_2/equipment/fishing/midwater_plug_right_v1.png" id="30_terminal_plug"]
+[ext_resource type="Texture2D" uid="uid://bjf0x4cwl22mu" path="res://assets/acts/act_1/equipment/baits/worm_bait_v1.png" id="31_worm_bait"]
+[ext_resource type="Texture2D" uid="uid://bveppjp575r4" path="res://assets/acts/act_1/equipment/baits/dough_bait_v1.png" id="32_dough_bait"]
+[ext_resource type="Script" uid="uid://biwd2p0poygng" path="res://scripts/DiqueBackgroundParallax.gd" id="background_parallax"]
+[ext_resource type="Texture2D" uid="uid://cot4nnlv620jf" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_00.png" id="boat_idle_00"]
+[ext_resource type="Texture2D" uid="uid://bqrrgrgb22n3v" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_01.png" id="boat_idle_01"]
+[ext_resource type="Texture2D" uid="uid://c63bc26mlcuaf" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_02.png" id="boat_idle_02"]
+[ext_resource type="Texture2D" uid="uid://hfo1qtwxwrfg" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_03.png" id="boat_idle_03"]
+[ext_resource type="Texture2D" uid="uid://bs2q7dyjskmrj" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_04.png" id="boat_idle_04"]
+[ext_resource type="Texture2D" uid="uid://bch26mxjdhkwe" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_05.png" id="boat_idle_05"]
+[ext_resource type="Texture2D" uid="uid://bhr2rfu6og0fc" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_06.png" id="boat_idle_06"]
+[ext_resource type="Texture2D" uid="uid://de08ibxuxhm4h" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_07.png" id="boat_idle_07"]
+[ext_resource type="Texture2D" uid="uid://br70c45egrygk" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_08.png" id="boat_idle_08"]
+[ext_resource type="Texture2D" uid="uid://dvbuusxr82nki" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_09.png" id="boat_idle_09"]
+[ext_resource type="Texture2D" uid="uid://blbxsftruric4" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_10.png" id="boat_idle_10"]
+[ext_resource type="Texture2D" uid="uid://dr25v2mhj7irs" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_11.png" id="boat_idle_11"]
+[ext_resource type="Texture2D" uid="uid://doi0vyhw8ehxs" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_12.png" id="boat_idle_12"]
+[ext_resource type="Texture2D" uid="uid://c5f2w1ntqhq0a" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_13.png" id="boat_idle_13"]
+[ext_resource type="Texture2D" uid="uid://d2egpposel74x" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_14.png" id="boat_idle_14"]
+[ext_resource type="Texture2D" uid="uid://c0txktq06cjae" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_15.png" id="boat_idle_15"]
+[ext_resource type="Texture2D" uid="uid://c77m08hgdvjd6" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_16.png" id="boat_idle_16"]
+[ext_resource type="Texture2D" uid="uid://ca4uffmdrlr8n" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_17.png" id="boat_idle_17"]
+[ext_resource type="Texture2D" uid="uid://cxbp5ux50g225" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_18.png" id="boat_idle_18"]
+[ext_resource type="Texture2D" uid="uid://c7jw2cnnh66af" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_19.png" id="boat_idle_19"]
+[ext_resource type="Texture2D" uid="uid://c5slcfxiij4ty" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_20.png" id="boat_idle_20"]
+[ext_resource type="Texture2D" uid="uid://bfwj60l1fov7b" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_21.png" id="boat_idle_21"]
+[ext_resource type="Texture2D" uid="uid://cfvhvy71cvxhx" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_22.png" id="boat_idle_22"]
+[ext_resource type="Texture2D" uid="uid://d4mxebxt2vso0" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_23.png" id="boat_idle_23"]
+[ext_resource type="Texture2D" uid="uid://ry4xmhphbb15" path="res://assets/acts/act_1/characters/arthur/idle/boat_idle_frames/boat_idle_24.png" id="boat_idle_24"]
+[ext_resource type="Shader" uid="uid://b35xdrd7rla31" path="res://shaders/dique_underwater_atmosphere.gdshader" id="dique_atmosphere"]
+[ext_resource type="Script" uid="uid://b8ewbpt8ubmf6" path="res://scripts/DiqueSeabedVegetation.gd" id="dique_bed_plants"]
+[ext_resource type="Script" uid="uid://cp10tohxfdnyt" path="res://scripts/DiqueBoatWaterContact.gd" id="dique_boat_contact"]
+[ext_resource type="PackedScene" path="res://scenes/UnderwaterBubbles.tscn" id="dique_bubbles"]
+[ext_resource type="Shader" uid="uid://c4kpx6rf8wamv" path="res://shaders/dique_foreground_leaf_wind.gdshader" id="dique_leaf_wind"]
+[ext_resource type="Texture2D" uid="uid://b8pjkqyst2quy" path="res://assets/acts/act_1/landscape/dique/seabed/dique_sediment_v1.png" id="dique_sediment"]
+[ext_resource type="Script" uid="uid://bduqi8pq4maed" path="res://scripts/DiqueOrnamentalShoal.gd" id="dique_shoal"]
+[ext_resource type="Shader" uid="uid://doe58l1x84q52" path="res://shaders/dique_water_tile_blend.gdshader" id="dique_water_blend"]
+[ext_resource type="Script" uid="uid://71ai8lg1fj6l" path="res://scripts/DiqueWaterSurface.gd" id="dique_water_surface"]
+[ext_resource type="SpriteFrames" path="res://assets/acts/act_1/landscape/dique/statues/fountain_animation_v1/fountain_frames.tres" id="fountain_flow"]
 [ext_resource type="PackedScene" path="res://scenes/FishingWaterEntrySplash.tscn" id="water_entry_splash"]
 
-[sub_resource type="ShaderMaterial" id="DiqueForegroundWind"]
-resource_local_to_scene = true
-shader = ExtResource("dique_leaf_wind")
-
 [sub_resource type="FastNoiseLite" id="DiqueLightNoise"]
-noise_type = 1
 frequency = 0.012
 
 [sub_resource type="NoiseTexture2D" id="DiqueLightNoiseTexture"]
 width = 256
 height = 256
-seamless = true
 noise = SubResource("DiqueLightNoise")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dique_water_blend"]
-shader = ExtResource("dique_water_blend")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dique_atmosphere"]
 shader = ExtResource("dique_atmosphere")
 shader_parameter/light_noise = SubResource("DiqueLightNoiseTexture")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_far"]
-shader = ExtResource("16_city_blur")
-shader_parameter/blur_intensity = 0.65
-shader_parameter/saturation = 0.86
-shader_parameter/shadow_gamma = 0.84
-shader_parameter/exposure = 1.05
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_middle"]
-shader = ExtResource("16_city_blur")
-shader_parameter/blur_intensity = 0.3
-shader_parameter/saturation = 0.84
-shader_parameter/shadow_gamma = 0.78
-shader_parameter/exposure = 1.08
+[sub_resource type="ShaderMaterial" id="DiqueForegroundWind"]
+resource_local_to_scene = true
+shader = ExtResource("dique_leaf_wind")
+shader_parameter/wind_clock = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_statues"]
 resource_local_to_scene = true
@@ -113,40 +93,156 @@ shader_parameter/blur_intensity = 0.2
 shader_parameter/saturation = 0.88
 shader_parameter/shadow_gamma = 0.88
 shader_parameter/exposure = 1.03
+shader_parameter/water_clock = 0.0
+shader_parameter/reflection_amplitude = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_far"]
+shader = ExtResource("16_city_blur")
+shader_parameter/blur_intensity = 0.65
+shader_parameter/saturation = 0.86
+shader_parameter/shadow_gamma = 0.84
+shader_parameter/exposure = 1.05
+shader_parameter/water_clock = 0.0
+shader_parameter/reflection_amplitude = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dique_water_blend"]
+shader = ExtResource("dique_water_blend")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_depth_middle"]
+shader = ExtResource("16_city_blur")
+shader_parameter/blur_intensity = 0.3
+shader_parameter/saturation = 0.84
+shader_parameter/shadow_gamma = 0.78
+shader_parameter/exposure = 1.08
+shader_parameter/water_clock = 0.0
+shader_parameter/reflection_amplitude = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_boat_boy"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("boat_idle_00")}, {"duration": 1.0, "texture": ExtResource("boat_idle_01")}, {"duration": 1.0, "texture": ExtResource("boat_idle_02")}, {"duration": 1.0, "texture": ExtResource("boat_idle_03")}, {"duration": 1.0, "texture": ExtResource("boat_idle_04")}, {"duration": 1.0, "texture": ExtResource("boat_idle_05")}, {"duration": 1.0, "texture": ExtResource("boat_idle_06")}, {"duration": 1.0, "texture": ExtResource("boat_idle_07")}, {"duration": 1.0, "texture": ExtResource("boat_idle_08")}, {"duration": 1.0, "texture": ExtResource("boat_idle_09")}, {"duration": 1.0, "texture": ExtResource("boat_idle_10")}, {"duration": 1.0, "texture": ExtResource("boat_idle_11")}, {"duration": 1.0, "texture": ExtResource("boat_idle_12")}, {"duration": 1.0, "texture": ExtResource("boat_idle_13")}, {"duration": 1.0, "texture": ExtResource("boat_idle_14")}, {"duration": 1.0, "texture": ExtResource("boat_idle_15")}, {"duration": 1.0, "texture": ExtResource("boat_idle_16")}, {"duration": 1.0, "texture": ExtResource("boat_idle_17")}, {"duration": 1.0, "texture": ExtResource("boat_idle_18")}, {"duration": 1.0, "texture": ExtResource("boat_idle_19")}, {"duration": 1.0, "texture": ExtResource("boat_idle_20")}, {"duration": 1.0, "texture": ExtResource("boat_idle_21")}, {"duration": 1.0, "texture": ExtResource("boat_idle_22")}, {"duration": 1.0, "texture": ExtResource("boat_idle_23")}, {"duration": 1.0, "texture": ExtResource("boat_idle_24")}],
-"loop": true,
-"name": &"idle",
-"speed": 12.5
-}, {
-"frames": [{"duration": 1.0, "texture": ExtResource("19_boat_boy_cast_aim_right")}],
-"loop": false,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_boat_boy_cast_aim_right")
+}],
+"loop": 0,
 "name": &"aim",
 "speed": 1.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("20_boat_boy_cast_release_right")}, {"duration": 2.5, "texture": ExtResource("21_boat_boy_cast_followthrough_right")}],
-"loop": false,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_boat_boy_cast_release_right")
+}, {
+"duration": 2.5,
+"texture": ExtResource("21_boat_boy_cast_followthrough_right")
+}],
+"loop": 0,
 "name": &"cast",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("22_boat_boy_wait_right")}],
-"loop": false,
-"name": &"wait",
-"speed": 1.0
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_boat_boy_hook_bite_right")
 }, {
-"frames": [{"duration": 1.0, "texture": ExtResource("23_boat_boy_hook_bite_right")}, {"duration": 1.6667, "texture": ExtResource("24_boat_boy_hook_react_right")}],
-"loop": false,
+"duration": 1.6667,
+"texture": ExtResource("24_boat_boy_hook_react_right")
+}],
+"loop": 0,
 "name": &"hook",
 "speed": 5.5556
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("boat_idle_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("boat_idle_24")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_boat_boy_wait_right")
+}],
+"loop": 0,
+"name": &"wait",
+"speed": 1.0
 }]
 
-[node name="FishingSpot" type="Node2D"]
+[node name="FishingSpot" type="Node2D" unique_id=688583162]
 script = ExtResource("1")
-population_preferred_local_min = 4
-population_preferred_local_max = 7
-population_hard_local_max = 8
+boat_idle_visual_scale = 0.54
+boat_idle_visual_offset = Vector2(0, -16.333334)
+boat_idle_rod_tips = PackedVector2Array(76.68, -65.52, 77.22, -65.52, 77.22, -64.98, 77.76, -64.872, 78.3, -64.44, 78.84, -63.792, 79.92, -62.974285, 80.46, -62.434284, 81.54, -61.308, 82.08, -60.66, 82.62, -59.58, 83.16, -59.472, 83.7, -59.148, 83.7, -59.04, 83.7, -59.04, 83.16, -59.148, 82.08, -59.85, 81.54, -60.66, 80.46, -61.47, 79.38, -62.712, 78.84, -63.72, 77.76, -64.332, 77.22, -64.98, 76.14, -65.674286, 76.14, -65.79)
 population_allowed_species_ids = Array[String](["tilapia", "carpa", "tambaqui", "tucunare"])
 population_encounter_configs = Array[Dictionary]([{
 "activation_padding": 0.0,
@@ -209,42 +305,40 @@ population_encounter_configs = Array[Dictionary]([{
 "speed_variation": 0.08,
 "trophy_separation": 190.0
 }])
-boat_idle_visual_scale = 0.54
-boat_idle_visual_offset = Vector2(0, -16.33333333)
-boat_idle_rod_tips = PackedVector2Array(76.680000, -65.520000, 77.220000, -65.520000, 77.220000, -64.980000, 77.760000, -64.872000, 78.300000, -64.440000, 78.840000, -63.792000, 79.920000, -62.974286, 80.460000, -62.434286, 81.540000, -61.308000, 82.080000, -60.660000, 82.620000, -59.580000, 83.160000, -59.472000, 83.700000, -59.148000, 83.700000, -59.040000, 83.700000, -59.040000, 83.160000, -59.148000, 82.080000, -59.850000, 81.540000, -60.660000, 80.460000, -61.470000, 79.380000, -62.712000, 78.840000, -63.720000, 77.760000, -64.332000, 77.220000, -64.980000, 76.140000, -65.674286, 76.140000, -65.790000)
 
-[node name="DiqueSedimentLeft" type="Sprite2D" parent="."]
+[node name="DiqueSedimentLeft" type="Sprite2D" parent="." unique_id=461624782]
 z_index = -15
 position = Vector2(0, 654)
 scale = Vector2(1, 0.6)
 texture = ExtResource("dique_sediment")
 centered = false
 
-[node name="DiqueSedimentRight" type="Sprite2D" parent="."]
+[node name="DiqueSedimentRight" type="Sprite2D" parent="." unique_id=1653326532]
 z_index = -15
 position = Vector2(2172, 654)
 scale = Vector2(1, 0.6)
 texture = ExtResource("dique_sediment")
 centered = false
 
-[node name="DiqueSeabedVegetation" type="Node2D" parent="."]
+[node name="DiqueSeabedVegetation" type="Node2D" parent="." unique_id=253247509]
 z_index = -17
 script = ExtResource("dique_bed_plants")
 
-[node name="UnderwaterBubbles" parent="." instance=ExtResource("dique_bubbles")]
+[node name="UnderwaterBubbles" parent="." unique_id=306562665 instance=ExtResource("dique_bubbles")]
 z_index = -16
 emission_points = PackedVector2Array(280, 875, 330, 902, 590, 866, 865, 915, 920, 895, 1190, 854, 1440, 913, 1490, 890, 1750, 866, 2045, 905, 2090, 885, 2390, 875, 2640, 902, 2685, 913, 2970, 865, 3250, 886, 3300, 910, 3580, 874)
+emission_colors = PackedColorArray()
 
-[node name="OrnamentalShoal" type="Node2D" parent="."]
+[node name="OrnamentalShoal" type="Node2D" parent="." unique_id=648468646]
 z_index = -16
 script = ExtResource("dique_shoal")
 
-[node name="OrnamentalShoalRight" type="Node2D" parent="."]
+[node name="OrnamentalShoalRight" type="Node2D" parent="." unique_id=167935337]
 z_index = -16
 script = ExtResource("dique_shoal")
 enter_from_right = true
 
-[node name="UnderwaterAtmosphere" type="ColorRect" parent="."]
+[node name="UnderwaterAtmosphere" type="ColorRect" parent="." unique_id=1252353934]
 z_index = -17
 material = SubResource("ShaderMaterial_dique_atmosphere")
 offset_top = 540.0
@@ -252,278 +346,274 @@ offset_right = 3840.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="StableBackground" type="Node2D" parent="."]
+[node name="StableBackground" type="Node2D" parent="." unique_id=636273848]
 z_index = -20
 script = ExtResource("background_parallax")
 foreground_wind = SubResource("DiqueForegroundWind")
 
-[node name="WaterSurfaceMotion" type="Node" parent="StableBackground"]
+[node name="WaterSurfaceMotion" type="Node" parent="StableBackground" unique_id=1636967893]
 script = ExtResource("dique_water_surface")
 reflection_material = SubResource("ShaderMaterial_depth_statues")
 
-[node name="WorldBackdrop" type="Polygon2D" parent="StableBackground"]
-polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 1080, 0, 1080)
+[node name="WorldBackdrop" type="Polygon2D" parent="StableBackground" unique_id=2017158785]
 color = Color(0.58, 0.65, 0.65, 1)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 1080, 0, 1080)
 
-[node name="SkyLeft" type="Sprite2D" parent="StableBackground"]
-position = Vector2(1024, 384)
+[node name="SkyLeft" type="Sprite2D" parent="StableBackground" unique_id=441451259]
 texture_filter = 4
 material = SubResource("ShaderMaterial_depth_far")
+position = Vector2(1024, 384)
 texture = ExtResource("2_sky")
 
-[node name="SkyRight" type="Sprite2D" parent="StableBackground"]
-position = Vector2(3072, 384)
+[node name="SkyRight" type="Sprite2D" parent="StableBackground" unique_id=1397369681]
 texture_filter = 4
 material = SubResource("ShaderMaterial_depth_far")
+position = Vector2(3072, 384)
 texture = ExtResource("2_sky")
 flip_h = true
 
-[node name="CityArtwork" type="Sprite2D" parent="StableBackground"]
+[node name="CityArtwork" type="Sprite2D" parent="StableBackground" unique_id=581666651]
 z_index = 1
+texture_filter = 4
+material = SubResource("ShaderMaterial_depth_far")
 position = Vector2(1920, -65.475)
 scale = Vector2(1.95, 1.95)
-texture_filter = 4
-material = SubResource("ShaderMaterial_depth_far")
 texture = ExtResource("3_city")
 
-[node name="WaterBaseLeft" type="Sprite2D" parent="StableBackground"]
+[node name="WaterBaseLeft" type="Sprite2D" parent="StableBackground" unique_id=1355426888]
 z_index = 2
+texture_filter = 4
 position = Vector2(836, 1010.5)
-texture_filter = 4
 texture = ExtResource("5_water")
 
-[node name="WaterBaseCenter" type="Sprite2D" parent="StableBackground"]
+[node name="WaterBaseCenter" type="Sprite2D" parent="StableBackground" unique_id=1772019847]
 z_index = 2
+texture_filter = 4
+material = SubResource("ShaderMaterial_dique_water_blend")
 position = Vector2(2408, 1010.5)
-material = SubResource("ShaderMaterial_dique_water_blend")
-texture_filter = 4
 texture = ExtResource("5_water")
 
-[node name="WaterBaseRight" type="Sprite2D" parent="StableBackground"]
+[node name="WaterBaseRight" type="Sprite2D" parent="StableBackground" unique_id=1614905338]
 z_index = 2
-position = Vector2(3980, 1010.5)
-material = SubResource("ShaderMaterial_dique_water_blend")
 texture_filter = 4
+material = SubResource("ShaderMaterial_dique_water_blend")
+position = Vector2(3980, 1010.5)
 texture = ExtResource("5_water")
 
-[node name="ShoreLeft" type="Sprite2D" parent="StableBackground"]
+[node name="ShoreLeft" type="Sprite2D" parent="StableBackground" unique_id=640669833]
 z_index = 3
+texture_filter = 4
+material = SubResource("ShaderMaterial_depth_middle")
 position = Vector2(992, 241.525)
 scale = Vector2(1.05, 1.05)
-texture_filter = 4
-material = SubResource("ShaderMaterial_depth_middle")
 texture = ExtResource("4_shore")
 
-[node name="ShoreRight" type="Sprite2D" parent="StableBackground"]
+[node name="ShoreRight" type="Sprite2D" parent="StableBackground" unique_id=1617070636]
 z_index = 3
-position = Vector2(2880, 241.525)
-scale = Vector2(1.05, 1.05)
 texture_filter = 4
 material = SubResource("ShaderMaterial_depth_middle")
+position = Vector2(2880, 241.525)
+scale = Vector2(1.05, 1.05)
 texture = ExtResource("4_shore")
 flip_h = true
 
-[node name="StatuesParallax" type="Parallax2D" parent="."]
+[node name="StatuesParallax" type="Parallax2D" parent="." unique_id=1918564448]
 z_index = -1
-scroll_scale = Vector2(0.6, 1)
 texture_filter = 4
+scroll_scale = Vector2(0.6, 1)
 
-[node name="Silhouettes" type="Polygon2D" parent="StatuesParallax"]
+[node name="Silhouettes" type="Polygon2D" parent="StatuesParallax" unique_id=1053878656]
 visible = false
-polygon = PackedVector2Array(-600, 540, -600, 500, 120, 500, 120, 350, 180, 300, 240, 350, 240, 500, 880, 500, 880, 330, 950, 270, 1020, 330, 1020, 500, 1660, 500, 1660, 350, 1720, 300, 1780, 350, 1780, 500, 2420, 500, 2420, 330, 2490, 270, 2560, 330, 2560, 500, 3200, 500, 3200, 350, 3260, 300, 3320, 350, 3320, 500, 3960, 500, 3960, 330, 4030, 270, 4100, 330, 4100, 500, 4440, 500, 4440, 540)
 color = Color(0.3, 0.32, 0.28, 0.9)
+polygon = PackedVector2Array(-600, 540, -600, 500, 120, 500, 120, 350, 180, 300, 240, 350, 240, 500, 880, 500, 880, 330, 950, 270, 1020, 330, 1020, 500, 1660, 500, 1660, 350, 1720, 300, 1780, 350, 1780, 500, 2420, 500, 2420, 330, 2490, 270, 2560, 330, 2560, 500, 3200, 500, 3200, 350, 3260, 300, 3320, 350, 3320, 500, 3960, 500, 3960, 330, 4030, 270, 4100, 330, 4100, 500, 4440, 500, 4440, 540)
 
-[node name="Statue01" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue01" type="Sprite2D" parent="StatuesParallax" unique_id=1740721162]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(360, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("7_statue_01")
+offset = Vector2(0, -29)
 
-[node name="Statue02" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue02" type="Sprite2D" parent="StatuesParallax" unique_id=1097746035]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(760, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("8_statue_02")
+offset = Vector2(0, -29)
 
-[node name="Statue03" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue03" type="Sprite2D" parent="StatuesParallax" unique_id=1237943238]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(1160, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("9_statue_03")
+offset = Vector2(0, -29)
 
-[node name="Statue04" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue04" type="Sprite2D" parent="StatuesParallax" unique_id=38874014]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(1560, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("10_statue_04")
+offset = Vector2(0, -29)
 
-[node name="FountainReflection" type="Sprite2D" parent="StatuesParallax"]
+[node name="FountainReflection" type="Sprite2D" parent="StatuesParallax" unique_id=527508006]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(1920, 557.28)
 scale = Vector2(0.54, 0.54)
+texture = ExtResource("11_fountain")
 centered = false
 offset = Vector2(-95, 0)
-material = SubResource("ShaderMaterial_depth_statues")
-texture = ExtResource("11_fountain")
 region_enabled = true
 region_rect = Rect2(0, 225, 190, 228)
 
-[node name="Fountain" type="AnimatedSprite2D" parent="StatuesParallax"]
+[node name="Fountain" type="AnimatedSprite2D" parent="StatuesParallax" unique_id=739804908]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(1920, 557.28)
 scale = Vector2(0.3, 0.3)
-centered = false
-offset = Vector2(-272, -365)
-material = SubResource("ShaderMaterial_depth_statues")
 sprite_frames = ExtResource("fountain_flow")
 animation = &"flow"
 autoplay = "flow"
+centered = false
+offset = Vector2(-272, -365)
 
-[node name="Statue05" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue05" type="Sprite2D" parent="StatuesParallax" unique_id=1473886016]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(2280, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("12_statue_05")
+offset = Vector2(0, -29)
 
-[node name="Statue06" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue06" type="Sprite2D" parent="StatuesParallax" unique_id=674245340]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(2680, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("13_statue_06")
+offset = Vector2(0, -29)
 
-[node name="Statue07" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue07" type="Sprite2D" parent="StatuesParallax" unique_id=251649029]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(3080, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("14_statue_07")
+offset = Vector2(0, -29)
 
-[node name="Statue08" type="Sprite2D" parent="StatuesParallax"]
+[node name="Statue08" type="Sprite2D" parent="StatuesParallax" unique_id=1085853215]
+material = SubResource("ShaderMaterial_depth_statues")
 position = Vector2(3480, 573.75)
 scale = Vector2(0.54, 0.54)
-offset = Vector2(0, -29)
-material = SubResource("ShaderMaterial_depth_statues")
 texture = ExtResource("15_statue_08")
+offset = Vector2(0, -29)
 
-[node name="CornerForeground" type="Node2D" parent="."]
+[node name="CornerForeground" type="Node2D" parent="." unique_id=32589461]
 z_index = 2
 
-[node name="ForegroundLeft" type="Sprite2D" parent="CornerForeground"]
+[node name="ForegroundLeft" type="Sprite2D" parent="CornerForeground" unique_id=2120742520]
+texture_filter = 4
 material = SubResource("DiqueForegroundWind")
 position = Vector2(557.789, 540)
 scale = Vector2(1.147715, 1.147715)
-texture_filter = 4
 texture = ExtResource("6_foreground")
 flip_h = true
 region_enabled = true
 region_rect = Rect2(700, 0, 972, 941)
 region_filter_clip_enabled = true
 
-[node name="ForegroundRight" type="Sprite2D" parent="CornerForeground"]
+[node name="ForegroundRight" type="Sprite2D" parent="CornerForeground" unique_id=1104040458]
+texture_filter = 4
 material = SubResource("DiqueForegroundWind")
 position = Vector2(3282.211, 540)
 scale = Vector2(1.147715, 1.147715)
-texture_filter = 4
 texture = ExtResource("6_foreground")
 region_enabled = true
 region_rect = Rect2(700, 0, 972, 941)
 region_filter_clip_enabled = true
 
-[node name="Boat" type="CharacterBody2D" parent="."]
+[node name="Boat" type="CharacterBody2D" parent="." unique_id=663254209]
 position = Vector2(960, 530)
 
-[node name="WaterContact" type="Node2D" parent="Boat"]
+[node name="WaterContact" type="Node2D" parent="Boat" unique_id=1082280587]
 script = ExtResource("dique_boat_contact")
-enabled = true
 
-[node name="PullRig" type="Node2D" parent="Boat"]
+[node name="PullRig" type="Node2D" parent="Boat" unique_id=1229789974]
 
-[node name="BoatVisual" type="AnimatedSprite2D" parent="Boat/PullRig"]
-position = Vector2(0, 0)
-scale = Vector2(0.54, 0.54)
+[node name="BoatVisual" type="AnimatedSprite2D" parent="Boat/PullRig" unique_id=1051058694]
 z_index = 1
 texture_filter = 4
-centered = true
+scale = Vector2(0.54, 0.54)
 sprite_frames = SubResource("SpriteFrames_boat_boy")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -16.33333333)
+offset = Vector2(0, -16.333334)
 
-[node name="RodTip" type="Marker2D" parent="Boat/PullRig"]
-position = Vector2(80, -69)
+[node name="RodTip" type="Marker2D" parent="Boat/PullRig" unique_id=1695804344]
 z_index = 1
+position = Vector2(80, -69)
 
-[node name="Hull" type="Polygon2D" parent="Boat"]
+[node name="Hull" type="Polygon2D" parent="Boat" unique_id=1952022421]
 visible = false
 scale = Vector2(1.2, 1.2)
-polygon = PackedVector2Array(-70, -15, 70, -15, 45, 25, -45, 25)
 color = Color(0.42, 0.2, 0.08, 1)
+polygon = PackedVector2Array(-70, -15, 70, -15, 45, 25, -45, 25)
 
-[node name="Camera2D" type="Camera2D" parent="Boat"]
+[node name="Camera2D" type="Camera2D" parent="Boat" unique_id=1437021183]
 position = Vector2(0, 30)
-position_smoothing_enabled = true
-position_smoothing_speed = 5.0
 limit_left = 0
 limit_top = 0
 limit_right = 3840
 limit_bottom = 1080
+position_smoothing_enabled = true
 
-[node name="Hook" type="Sprite2D" parent="."]
+[node name="Hook" type="Sprite2D" parent="." unique_id=1720311616]
 visible = false
 
-[node name="NaturalBaitVisual" type="Node2D" parent="Hook"]
+[node name="NaturalBaitVisual" type="Node2D" parent="Hook" unique_id=881577646]
 
-[node name="Leader" type="Line2D" parent="Hook/NaturalBaitVisual"]
+[node name="Leader" type="Line2D" parent="Hook/NaturalBaitVisual" unique_id=1887157840]
 points = PackedVector2Array(0, 0, 0, 24)
 width = 1.25
 default_color = Color(0.94, 0.94, 0.94, 0.8)
 antialiased = true
 
-[node name="Sinker" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
+[node name="Sinker" type="Sprite2D" parent="Hook/NaturalBaitVisual" unique_id=1645585218]
+texture_filter = 4
 position = Vector2(-7.68, -2.56)
 scale = Vector2(0.16, 0.16)
-texture_filter = 4
 texture = ExtResource("29_terminal_sinker")
 centered = false
 
-[node name="UniversalHook" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
+[node name="UniversalHook" type="Sprite2D" parent="Hook/NaturalBaitVisual" unique_id=1713439175]
+texture_filter = 4
 position = Vector2(-10.24, 21.44)
 scale = Vector2(0.16, 0.16)
-texture_filter = 4
 texture = ExtResource("28_terminal_hook")
 centered = false
 
-[node name="BiteContact" type="Marker2D" parent="Hook/NaturalBaitVisual/UniversalHook"]
+[node name="BiteContact" type="Marker2D" parent="Hook/NaturalBaitVisual/UniversalHook" unique_id=1911667079]
 position = Vector2(78, 65)
 
-[node name="WormBait" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
+[node name="WormBait" type="Sprite2D" parent="Hook/NaturalBaitVisual" unique_id=641960872]
+texture_filter = 4
 position = Vector2(2.24, 31.84)
 scale = Vector2(0.011, 0.011)
-texture_filter = 4
 texture = ExtResource("31_worm_bait")
 
-[node name="DoughBait" type="Sprite2D" parent="Hook/NaturalBaitVisual"]
+[node name="DoughBait" type="Sprite2D" parent="Hook/NaturalBaitVisual" unique_id=1833548606]
 visible = false
+texture_filter = 4
 position = Vector2(2.24, 31.84)
 scale = Vector2(0.014, 0.014)
-texture_filter = 4
 texture = ExtResource("32_dough_bait")
 
-[node name="ArtificialBaitVisual" type="Node2D" parent="Hook"]
+[node name="ArtificialBaitVisual" type="Node2D" parent="Hook" unique_id=1923029418]
 visible = false
 
-[node name="Plug" type="Sprite2D" parent="Hook/ArtificialBaitVisual"]
+[node name="Plug" type="Sprite2D" parent="Hook/ArtificialBaitVisual" unique_id=963669250]
+texture_filter = 4
 position = Vector2(-35.84, -10.24)
 scale = Vector2(0.16, 0.16)
-texture_filter = 4
 texture = ExtResource("30_terminal_plug")
 centered = false
 
-[node name="FishingLine" type="Line2D" parent="."]
+[node name="FishingLine" type="Line2D" parent="." unique_id=326288076]
 visible = false
 width = 1.65
 default_color = Color(0.95, 0.95, 0.85, 0.8)
@@ -531,27 +621,22 @@ joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="WaterEntrySplash" parent="." instance=ExtResource("water_entry_splash")]
+[node name="WaterEntrySplash" parent="." unique_id=600312101 instance=ExtResource("water_entry_splash")]
 
-[node name="FishContainer" type="Node2D" parent="."]
+[node name="FishContainer" type="Node2D" parent="." unique_id=2051354840]
 
-[node name="UI" type="CanvasLayer" parent="."]
-layer = 1
+[node name="UI" type="CanvasLayer" parent="." unique_id=1174807813]
 
-[node name="AimLine" type="Node2D" parent="."]
-visible = false
-script = ExtResource("25_trajectory_preview")
-
-[node name="PowerBar" type="ProgressBar" parent="UI"]
+[node name="PowerBar" type="ProgressBar" parent="UI" unique_id=1236223918]
 visible = false
 offset_left = 760.0
 offset_top = 950.0
 offset_right = 1160.0
 offset_bottom = 980.0
 
-[node name="FishingFightHUD" parent="UI" instance=ExtResource("26_fight_hud")]
+[node name="FishingFightHUD" parent="UI" unique_id=949802611 instance=ExtResource("26_fight_hud")]
 
-[node name="HookPrompt" type="Label" parent="UI"]
+[node name="HookPrompt" type="Label" parent="UI" unique_id=1608036259]
 visible = false
 offset_left = 810.0
 offset_top = 150.0
@@ -560,7 +645,7 @@ offset_bottom = 220.0
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
-[node name="MessageLabel" type="Label" parent="UI"]
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1470565252]
 visible = false
 offset_left = 710.0
 offset_top = 250.0
@@ -569,7 +654,7 @@ offset_bottom = 370.0
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
-[node name="InstructionLabel" type="Label" parent="UI"]
+[node name="InstructionLabel" type="Label" parent="UI" unique_id=644182971]
 offset_left = 560.0
 offset_top = 85.0
 offset_right = 1360.0
@@ -577,9 +662,8 @@ offset_bottom = 130.0
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 autowrap_mode = 2
-mouse_filter = 2
 
-[node name="HUD" type="Control" parent="UI"]
+[node name="HUD" type="Control" parent="UI" unique_id=548323583]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -588,17 +672,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BaitLabel" type="Label" parent="UI/HUD"]
+[node name="BaitLabel" type="Label" parent="UI/HUD" unique_id=745498462]
+layout_mode = 0
 offset_left = 30.0
 offset_top = 25.0
 offset_right = 330.0
 offset_bottom = 65.0
 theme_override_font_sizes/font_size = 24
 
-[node name="ModalUI" type="CanvasLayer" parent="."]
+[node name="AimLine" type="Node2D" parent="." unique_id=1208329551]
+visible = false
+script = ExtResource("25_trajectory_preview")
+
+[node name="ModalUI" type="CanvasLayer" parent="." unique_id=1677065408]
 layer = 3
 
-[node name="ActCompletionPanel" type="Control" parent="ModalUI"]
+[node name="ActCompletionPanel" type="Control" parent="ModalUI" unique_id=1351962249]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -606,9 +695,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Panel" type="PanelContainer" parent="ModalUI/ActCompletionPanel"]
+[node name="Panel" type="PanelContainer" parent="ModalUI/ActCompletionPanel" unique_id=602107255]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -621,31 +709,31 @@ offset_bottom = 220.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="ModalUI/ActCompletionPanel/Panel"]
+[node name="Margin" type="MarginContainer" parent="ModalUI/ActCompletionPanel/Panel" unique_id=1243832453]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="VBox" type="VBoxContainer" parent="ModalUI/ActCompletionPanel/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="ModalUI/ActCompletionPanel/Panel/Margin" unique_id=1245683093]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="TitleLabel" type="Label" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox"]
+[node name="TitleLabel" type="Label" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox" unique_id=1348128827]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
-[node name="TextLabel" type="Label" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox"]
+[node name="TextLabel" type="Label" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox" unique_id=84760300]
 layout_mode = 2
-autowrap_mode = 2
 horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="KeepFishingButton" type="Button" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox"]
+[node name="KeepFishingButton" type="Button" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox" unique_id=534028114]
 layout_mode = 2
 
-[node name="ReturnToMenuButton" type="Button" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox"]
+[node name="ReturnToMenuButton" type="Button" parent="ModalUI/ActCompletionPanel/Panel/Margin/VBox" unique_id=2116033313]
 layout_mode = 2
 
-[node name="SharedRuntimeUI" parent="." instance=ExtResource("27_runtime_ui")]
+[node name="SharedRuntimeUI" parent="." unique_id=2066432769 instance=ExtResource("27_runtime_ui")]

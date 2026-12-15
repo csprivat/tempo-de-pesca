@@ -15,7 +15,9 @@ Em um Windows x64 com Git e Git LFS instalados, abra o PowerShell em uma pasta v
 ```powershell
 $base = (Get-Location).Path
 $rev = 'windows-2026-12-10'
+$env:GIT_LFS_SKIP_SMUDGE = '1'
 git clone https://github.com/csprivat/tempo-de-pesca.git repositorio
+Remove-Item Env:GIT_LFS_SKIP_SMUDGE
 if ($LASTEXITCODE) { throw 'Falha ao clonar o repositório privado' }
 Set-Location repositorio
 git show-ref --verify --quiet "refs/tags/$rev"
@@ -125,3 +127,7 @@ Em 10/12/2026, o GitHub confirmou acesso administrativo e recusou a criação da
 ## Recuperação da segunda edição de 10/12/2026
 
 Use o procedimento acima com a referência origin/codex/proxima-edicao-20261210 durante a revisão e com windows-2026-12-10-r2 após a integração e a criação da tag. O ZIP via Git LFS, no caminho de distribuição descrito acima, tem 757.721.085 bytes. SHA-256: cc7f4d975a027cb95a6cd7d00daa343c503ced4874948fd69a2a613afe8cf9f3. Mantenha o executável e o PCK juntos.
+
+## Recuperação da edição de 14/12/2026
+
+No procedimento acima, use a revisão origin/codex/edicao-windows-20261214 enquanto o PR estiver em revisão. Após a integração e a publicação da tag, use windows-2026-12-14. O ZIP segue no mesmo caminho de distribuição e tem 721440625 bytes. Confira o SHA-256 90f1901ac1d78044e0f982ca1ab064df34ea8c6e37e9ca1633ecd3f5dc5dd617 antes de extrair. Mantenha o executável e o PCK juntos. Para recriar esta edição, use Godot 4.8 RC1 e os modelos 4.8.rc1 oficiais, mantendo o preset Windows Desktop e seu identificador de partida por exportação. A folha do Ato II e o panorama usado pela ferramenta de Pituaçu estão em arquivo/Matriz.

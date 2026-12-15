@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://gdfxmmqw7fv3"]
 
-[ext_resource type="Script" path="res://tests/TitleMusicProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://dqtiikirinfwf" path="res://tests/TitleMusicProbe.gd" id="1"]
 
-[node name="TitleMusicProbe" type="Node"]
+[node name="TitleMusicProbe" type="Node" unique_id=62395982]
 script = ExtResource("1")

@@ -23,7 +23,7 @@ func _run() -> void:
 	check(player.playing, "approved theme starts on title screen")
 	check(player.stream.resource_path.ends_with("growing_up_scott_buckley.mp3"), "official asset used")
 	check(player.stream.get_length() > 60.0, "complete track decodes")
-	check(not player.stream.loop, "original ending preserved without hard loop")
+	check(player.stream.loop, "title theme loops while the menu remains open")
 	check(player.volume_db < -50.0, "quiet start for fade in")
 	await get_tree().create_timer(2.7).timeout
 	check(is_equal_approx(player.volume_db, -12.0), "fade reaches title mix level")
@@ -38,18 +38,13 @@ func _run() -> void:
 	check(not AudioServer.is_bus_mute(AudioServer.get_bus_index("Music")), "options restore theme")
 	check(is_equal_approx(db_to_linear(AudioManager.get_bus_volume("Music")), 0.37), "saved preference controls bus independently of fade")
 	main._close_options()
-	var credit: Label = main.find_child("TitleMusicCredit", true, false)
-	check(credit != null and credit.is_visible_in_tree(), "attribution visible on title screen")
-	check("Scott Buckley" in credit.text and "creativecommons.org/licenses/by/4.0/" in credit.text, "author and license credited")
-	await get_tree().process_frame
-	check(credit.get_minimum_size().y <= credit.size.y, "credit fits reserved height")
-	print("TITLE_CREDIT_LAYOUT rect=%s minimum=%s lines=%d" % [credit.get_rect(), credit.get_minimum_size(), credit.get_line_count()])
-	check(credit.position.y + credit.size.y <= 1018.0, "credit stays inside sidebar")
+	var credits := preload("res://scripts/FinalCredits.gd").TEXT
+	check("Growing Up" in credits and "Scott Buckley" in credits and "creativecommons.org/licenses/by/4.0/" in credits, "author and license in final credits")
 	check(SceneTransition.change_to("res://scenes/Intro.tscn") == OK, "title can transition to intro")
 	while SceneTransition.busy:
 		await get_tree().process_frame
-	await get_tree().create_timer(1.0).timeout
-	check(not player.playing, "theme fades out after leaving title")
+	await get_tree().create_timer(1.5).timeout
+	check(player.playing and is_equal_approx(player.volume_db, -16.0), "intro takes over at its own mix level")
 	check(get_tree().current_scene.scene_file_path == "res://scenes/Intro.tscn", "intro remains destination")
 	check(SceneTransition.change_to("res://scenes/Main.tscn") == OK, "return to title accepted")
 	while SceneTransition.busy:

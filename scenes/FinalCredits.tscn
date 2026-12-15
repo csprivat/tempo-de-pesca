@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://58jt7aic7qmt"]
 
-[ext_resource type="Script" path="res://scripts/FinalCredits.gd" id="1"]
+[ext_resource type="Script" uid="uid://bdbjkaxyy533u" path="res://scripts/FinalCredits.gd" id="1"]
 
-[node name="FinalCredits" type="CanvasLayer"]
+[node name="FinalCredits" type="CanvasLayer" unique_id=312866383]
 script = ExtResource("1")

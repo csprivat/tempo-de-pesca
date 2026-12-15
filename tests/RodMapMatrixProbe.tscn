@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://csnvytx5meomd"]
 
-[ext_resource type="Script" path="res://tests/RodMapMatrixProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://b2wd7snajehkj" path="res://tests/RodMapMatrixProbe.gd" id="1"]
 
-[node name="RodMapMatrixProbe" type="Node"]
+[node name="RodMapMatrixProbe" type="Node" unique_id=460060303]
 script = ExtResource("1")

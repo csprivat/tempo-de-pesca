@@ -1,32 +1,25 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://b371rdhdnh0tf"]
 
-[ext_resource type="Script" path="res://scripts/ArthurAct2Visual.gd" id="1_script"]
-[ext_resource type="SpriteFrames" path="res://assets/acts/act_2/characters/arthur/resources/arthur_ato2_sprite_frames.tres" id="2_sprite_frames"]
+[ext_resource type="Script" uid="uid://dc1c4fp4u6jga" path="res://scripts/ArthurAct2Visual.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://dru80sfuw7cfb" path="res://assets/acts/act_2/characters/arthur/resources/arthur_ato2_sprite_frames.tres" id="2_sprite_frames"]
 
-[node name="ArthurAct2Visual" type="Node2D"]
+[node name="ArthurAct2Visual" type="Node2D" unique_id=120917443]
 script = ExtResource("1_script")
-visual_scale_factor = 0.2
 walk_fps = 16.0
-initial_state = 0
-initial_facing_left = false
-debug_test_cycle = true
 state_ground_offsets_source_px = PackedFloat32Array(-4.571428, -4.571428, -4.571428, -2.571428, -0.571428, -2.571428, -4.571428, -4.571428)
 state_texture_scale_factors = PackedFloat32Array(3.9375, 3.9375, 3.9375, 3.9375, 3.9375, 3.9375, 3.9375, 3.9375)
 catch_hides_rod = true
 cast_release_frame = 12
 
-[node name="VisualRig" type="Node2D" parent="."]
+[node name="VisualRig" type="Node2D" parent="." unique_id=895719220]
 
-[node name="Sprite" type="AnimatedSprite2D" parent="VisualRig"]
-scale = Vector2(0.7875, 0.7875)
+[node name="Sprite" type="AnimatedSprite2D" parent="VisualRig" unique_id=317814821]
 z_index = 1
 texture_filter = 4
-centered = true
-offset = Vector2(0, -4.571428)
-flip_h = false
+scale = Vector2(0.7875, 0.7875)
 sprite_frames = ExtResource("2_sprite_frames")
 animation = &"idle"
+offset = Vector2(0, -4.571428)
 
-[node name="TestCamera" type="Camera2D" parent="."]
-position = Vector2(0, 0)
+[node name="TestCamera" type="Camera2D" parent="." unique_id=1922853312]
 enabled = false

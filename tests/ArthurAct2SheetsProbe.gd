@@ -1,5 +1,6 @@
 extends SceneTree
 
+const CAST_CELLS := [0, 0, 7, 7, 8, 9, 10, 11, 11, 10, 9, 8, 0, 7, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0]
 var failures := 0
 
 func check(condition: bool, description: String) -> void:
@@ -23,7 +24,8 @@ func run() -> void:
 			check(texture != null, "atlas frame loads")
 			if texture == null:
 				continue
-			check(texture.region == Rect2(index % 5 * 512, index / 5 * 512, 512, 512), "512px row-major region")
+			var cell: int = CAST_CELLS[index] if animation in [&"cast", &"casting"] else index
+			check(texture.region == Rect2(cell % 5 * 512, cell / 5 * 512, 512, 512), "authored 512px cell: %s %d" % [animation, index])
 			check(texture.atlas.get_image().get_pixel(0, 0).a == 0.0, "source transparency preserved")
 	check(frames.get_animation_loop(&"idle") and frames.get_animation_loop(&"walk"), "locomotion loops")
 	check(not frames.get_animation_loop(&"catch"), "victory holds final pose")

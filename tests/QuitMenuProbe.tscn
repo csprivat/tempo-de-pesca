@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bcxva7to3qck6"]
 
-[ext_resource type="Script" path="res://tests/QuitMenuProbe.gd" id="1"]
+[ext_resource type="Script" uid="uid://nevecj3uh3n2" path="res://tests/QuitMenuProbe.gd" id="1"]
 
-[node name="QuitMenuProbe" type="Node"]
+[node name="QuitMenuProbe" type="Node" unique_id=744848970]
 script = ExtResource("1")

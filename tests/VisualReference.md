@@ -1,6 +1,6 @@
 # Referência visual dos três mapas e da loja
 
-Fixture em `VisualReference.gd`/`.tscn`, sem mudanças em scripts, cenas ou arte de produção. Requer Godot 4.7.1 e usa Compatibility/OpenGL.
+Fixture em `VisualReference.gd`/`.tscn`, sem mudanças em scripts, cenas ou arte de produção. Requer Godot 4.8 e usa Compatibility/OpenGL. Os testes aceitam o caminho do executável de console por `-GodotPath` ou pela variável de ambiente `GODOT4`. Sem esses parâmetros, procuram `godot` no PATH. A captura força o modo janela antes do redimensionamento para respeitar a resolução solicitada mesmo com o jogo configurado para tela cheia.
 
 ## Executar
 

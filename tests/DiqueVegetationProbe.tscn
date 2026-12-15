@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/DiqueVegetationProbe.gd" id="1"]
-[node name="DiqueVegetationProbe" type="Node"]
+[gd_scene format=3 uid="uid://daalsy4jkx8sy"]
+
+[ext_resource type="Script" uid="uid://ci0pt0ws1l4kp" path="res://tests/DiqueVegetationProbe.gd" id="1"]
+
+[node name="DiqueVegetationProbe" type="Node" unique_id=2140738221]
 script = ExtResource("1")

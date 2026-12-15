@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://tests/UIResultsProbe.gd" id="1"]
-[node name="UIResultsProbe" type="Node"]
+[gd_scene format=3 uid="uid://cim5ox7u5vpoo"]
+
+[ext_resource type="Script" uid="uid://0syfas645afw" path="res://tests/UIResultsProbe.gd" id="1"]
+
+[node name="UIResultsProbe" type="Node" unique_id=2108710072]
 script = ExtResource("1")
