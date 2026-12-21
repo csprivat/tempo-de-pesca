@@ -28,6 +28,8 @@ As caixas de fala do encerramento usam fundo creme, contorno escuro e cantos de 
 
 Comemoração → PituacuCutscene → FinalCredits → menu principal. A cutscene combina caminhada, mídia e três falas sobre crescimento e próximas pescarias. Música Childhood, de Scott Buckley, contínua entre planos e falas, com ambiente de água/vento reduzido.
 
+Durante a caminhada final, clicar no envelope “Não abra” abre a janela “Para você, meu filho” e inicia a mensagem em vídeo. A caminhada e o áudio da cutscene ficam pausados. O botão “Voltar à caminhada”, a ação de cancelar ou o fim do vídeo retomam a caminhada do mesmo ponto. Se o jogador abrir o envelope novamente, a mensagem começa do início.
+
 Créditos finais: Growing Up, fotos reais, vídeo memoria.ogv, autoria/ferramentas, agradecimento a Ricardo Andrade e créditos de terceiros. Há opção de pular. O fim retorna ao menu; a cena isolada dos créditos também possui retorno de segurança ao menu.
 
 ## Verificação e pendências

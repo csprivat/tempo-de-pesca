@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-10
+atualizado: 2026-12-21
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -238,3 +238,9 @@ Faltam a validação no Godot 4.8 estável, o teste com controle físico e uma p
 A branch parte da main em 52c82dc. O projeto importou e foi exportado com o Godot 4.8 RC1 (7c97c2977) e o modelo Windows x86_64 oficial correspondente. A importação reutilizou o cache local. O executável e o PCK foram testados em processos separados com um perfil isolado. O teste gravou uma partida usando o pacote de 10/12 r2, confirmou o Ato I e a ausência de Continue na nova edição e verificou a retomada de uma partida da edição atual com 843 moedas. O executável também registrou o carregamento inicial e a retomada esperados. O Godot reportou recursos em uso ao encerrar ao menos um dos processos de teste. A validação desta edição foi automatizada.
 
 O ZIP passou por leitura integral. A pasta jogável e o ZIP foram conferidos por SHA-256 após a cópia para D:/Tempo de Pesca. Tamanho: 721.440.625 bytes. SHA-256: 90f1901ac1d78044e0f982ca1ab064df34ea8c6e37e9ca1633ecd3f5dc5dd617.
+
+## 21/12/2026 — Entrega Windows para revisão
+
+A edição foi exportada com Godot 4.8 RC1 (7c97c2977) e o modelo oficial Windows x86_64 da mesma versão. A importação na cópia isolada reutilizou o cache de recursos. Com uma partida gravada pelo pacote de 14/12 no perfil de teste, o novo pacote abriu no Ato I e mostrou o menu de partida nova. Em outro processo, o executável retomou a própria partida com as 843 moedas esperadas. Alguns processos registraram um recurso ainda em uso no encerramento.
+
+PituacuCutsceneProbe passou e o vídeo vertical de 432 × 768 reproduziu diretamente do PCK exportado. Os testes foram automatizados. A leitura integral do ZIP passou. A pasta TempoDePesca-Windows-20261221 e o ZIP com sufixo 20261221 foram copiados para D:/Tempo de Pesca e conferidos por hash. O ZIP tem 735.991.921 bytes e SHA-256 9b65b21dead9cc1ce2baaee63aaa8cc10220787e3f3d208c1e21bfeaa541bd25.

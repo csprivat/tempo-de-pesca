@@ -1,12 +1,12 @@
 ---
-atualizado: 2026-12-10
+atualizado: 2026-12-21
 projeto: Tempo de Pesca
 ---
 # Reconstrução e salvaguarda
 
-Comece aqui se o computador de desenvolvimento tiver sido perdido. Uma pessoa autorizada precisa de acesso de leitura ao repositório privado **csprivat/tempo-de-pesca**. O repositório guarda o projeto editável, inclusive arte, áudio, fontes, fotos e vídeo dos créditos. O cofre Obsidian fica em `docs/obsidian` no mesmo repositório. Para a edição de 10/12/2026, use a branch da entrega enquanto o PR aguarda revisão. A tag prevista após a integração é **windows-2026-12-10**.
+Comece aqui se o computador de desenvolvimento tiver sido perdido. Uma pessoa autorizada precisa de acesso de leitura ao repositório privado **csprivat/tempo-de-pesca**. O repositório guarda o projeto editável, inclusive arte, áudio, fontes, fotos e vídeo dos créditos. O cofre Obsidian fica em `docs/obsidian` no mesmo repositório. Para a edição de 21/12/2026, use a branch da entrega enquanto o PR aguarda revisão. A tag prevista após a integração é **windows-2026-12-21**.
 
-Há duas formas de recuperação. Para entregar ao Arthur exatamente a edição de 10/12, recupere o ZIP publicado. Para voltar a desenvolver ou produzir um executável novo, restaure os fontes dessa revisão. Cada nova exportação gera um identificador de partida próprio, portanto seu pacote e seu hash podem diferir do original mesmo usando o mesmo código.
+Há duas formas de recuperação. Para entregar ao Arthur exatamente a edição de 21/12, recupere o ZIP publicado. Para voltar a desenvolver ou produzir um executável novo, restaure os fontes dessa revisão. Cada nova exportação gera um identificador de partida próprio, portanto seu pacote e seu hash podem diferir do original mesmo usando o mesmo código.
 
 ## 1. Recuperar o repositório e conferir a versão publicada
 
@@ -14,14 +14,14 @@ Em um Windows x64 com Git e Git LFS instalados, abra o PowerShell em uma pasta v
 
 ```powershell
 $base = (Get-Location).Path
-$rev = 'windows-2026-12-10'
+$rev = 'windows-2026-12-21'
 $env:GIT_LFS_SKIP_SMUDGE = '1'
 git clone https://github.com/csprivat/tempo-de-pesca.git repositorio
 Remove-Item Env:GIT_LFS_SKIP_SMUDGE
 if ($LASTEXITCODE) { throw 'Falha ao clonar o repositório privado' }
 Set-Location repositorio
 git show-ref --verify --quiet "refs/tags/$rev"
-if ($LASTEXITCODE -ne 0) { $rev = 'origin/codex/atualizacao-jogo-20261210' }
+if ($LASTEXITCODE -ne 0) { $rev = 'origin/codex/edicao-windows-20261221' }
 git lfs install --local
 git worktree add --detach (Join-Path $base 'edicao') $rev
 if ($LASTEXITCODE) { throw 'Revisão de referência indisponível' }
@@ -34,7 +34,7 @@ $esperado = ((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip).Hash -ne $esperado) { throw 'ZIP incompleto ou de outra edição' }
 ```
 
-Para a edição de 10/12, o ZIP tem **752.875.135 bytes** e SHA-256 `36e34725d15cd3f11253ddef185326510eda4b70ba357cf7705f725d56a99e94`. Um arquivo de poucas linhas iniciado por `version https://git-lfs.github.com/spec/v1` é o ponteiro. Confira o login e repita o download LFS se encontrar apenas o ponteiro. Extraia o ZIP e mantenha o executável e o PCK juntos.
+Para a edição de 21/12, o ZIP tem **735.991.921 bytes** e SHA-256 `9b65b21dead9cc1ce2baaee63aaa8cc10220787e3f3d208c1e21bfeaa541bd25`. Um arquivo de poucas linhas iniciado por `version https://git-lfs.github.com/spec/v1` é o ponteiro. Confira o login e repita o download LFS se encontrar apenas o ponteiro. Extraia o ZIP e mantenha o executável e o PCK juntos.
 
 ```powershell
 $original = Join-Path $base 'Windows-original'
@@ -45,7 +45,7 @@ Para jogar essa edição, abra `Windows-original/TempoDePesca.exe`. Para reconst
 
 ## 2. Restaurar os fontes em uma pasta limpa
 
-Instale o **Godot 4.7.1 stable padrão para Windows x86_64** e os **export templates oficiais da mesma versão** pelo gerenciador de modelos de exportação do editor. O projeto usa GDScript e GL Compatibility. O modelo de release usado no ensaio foi `%APPDATA%/Godot/export_templates/4.7.1.stable/windows_release_x86_64.exe`. Guarde os instaladores com a cópia de segurança se precisar recuperar o projeto sem internet.
+Instale o **Godot 4.8 RC1 padrão para Windows x86_64** e os **export templates oficiais da mesma versão** pelo gerenciador de modelos de exportação do editor. O projeto usa GDScript e GL Compatibility. O modelo de release usado no ensaio foi `%APPDATA%/Godot/export_templates/4.8.rc1/windows_release_x86_64.exe`. Guarde os instaladores com a cópia de segurança se precisar recuperar o projeto sem internet.
 
 O clone completo já pode ser aberto pelo arquivo `project.godot`. Para reproduzir o ensaio limpo, extraia somente os arquivos de desenvolvimento necessários da revisão identificada. O comando inclui também os testes e a licença. Use uma pasta nova a cada ensaio.
 
@@ -55,7 +55,7 @@ $projeto = Join-Path $base 'Projeto-restaurado'
 git archive --format=zip -o $fontes $rev -- project.godot export_presets.cfg icon.svg icon.svg.import addons/windows_save_profile assets scenes scripts shaders translations tests LICENSE.md README.md
 if ($LASTEXITCODE) { throw 'Não foi possível extrair os fontes' }
 Expand-Archive -LiteralPath $fontes -DestinationPath $projeto
-$godot = Read-Host 'Caminho completo do executável de console do Godot 4.7.1'
+$godot = Read-Host 'Caminho completo do executável de console do Godot 4.8 RC1'
 & $godot --version
 & $godot --headless --editor --path $projeto --import
 if ($LASTEXITCODE) { throw 'Falha na importação' }
