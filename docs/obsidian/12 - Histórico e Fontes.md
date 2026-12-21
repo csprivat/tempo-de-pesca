@@ -1,5 +1,5 @@
 ---
-atualizado: 2026-12-10
+atualizado: 2026-12-21
 projeto: Tempo de Pesca
 status: documentação consolidada
 ---
@@ -245,3 +245,7 @@ No Godot 4.8 RC1, passaram Act1BoatIdleProbe, DiqueParallaxProbe, PituacuTreeWin
 ## 14/12/2026 — Preparação da edição Windows
 
 A entrega reúne a migração para Godot 4.8 e a limpeza revisada de recursos. Em arquivo/Matriz, o commit inclui somente a folha citada no manifesto do Ato II e o panorama necessário à ferramenta de Pituaçu. As demais matrizes arquivadas continuam na cópia local de produção. O pacote e seus testes constam em [[11 - Validação e Entrega Windows]].
+
+## 21/12/2026 — Vídeo no encerramento de Pituaçu
+
+O envelope da caminhada final abre a mensagem em vídeo, pausa a caminhada e o áudio da cena e retoma o mesmo ponto ao fechar. A mensagem recomeça ao reabrir o envelope. A nota do Ato III registra os controles e a nota de entrega Windows reúne a validação e o checksum.

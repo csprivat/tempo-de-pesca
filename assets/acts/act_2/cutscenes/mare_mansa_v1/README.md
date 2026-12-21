@@ -51,7 +51,7 @@ The background animation must remain subtle and must not compete with Fábio and
 - `characters/fabio_celebration_v1.png`: Bagre/catch celebration pose.
 - `characters/arthur_receive_mare_mansa_v1.png`: attentive receiving pose.
 - `characters/arthur_reward_reaction_v1.png`: happy reward reaction pose.
-- `props/mare_mansa_v1.png`: isolated rod and reel for reward UI or independent animation.
+- `res://assets/acts/act_2/equipment/mare_mansa/rod_fabio_mare_mansa_v1.png`: isolated rod and reel for reward UI or independent animation.
 
 ## Scope boundary
 

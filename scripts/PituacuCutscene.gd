@@ -5,6 +5,7 @@ signal completed
 
 const Motion = preload("res://scripts/UIMotion.gd")
 const MEDIA := "res://assets/acts/act_3/cutscenes/encerramento_pituacu/media/"
+const MESSAGE_VIDEO: VideoStream = preload(MEDIA + "tdp_video_final.ogv")
 const ENDING_MUSIC: AudioStream = preload("res://assets/audio/music/childhood_scott_buckley.mp3")
 const MUSIC_VOLUME_DB := -16.0
 const LINES := [
@@ -26,7 +27,11 @@ var dialogue: Label
 var advance: Button
 var shade: ColorRect
 var _envelope: Button
-var _letter: Button
+var _message_overlay: ColorRect
+var _message_video: VideoStreamPlayer
+var _close_message: Button
+var _skip: Button
+var _ambience: IntermittentAmbience
 var motion: Tween
 var transition: Tween
 var _was_paused := false
@@ -43,10 +48,10 @@ func _ready() -> void:
 	_build_presentation()
 	AudioManager.play_music(ENDING_MUSIC, "Music", MUSIC_VOLUME_DB, 2.5)
 	_music_started = true
-	var ambience := IntermittentAmbience.new()
-	ambience.source = preload("res://assets/audio/ambience/pituacu_water_wind.ogg")
-	ambience.volume_db = -20.0
-	add_child(ambience)
+	_ambience = IntermittentAmbience.new()
+	_ambience.source = preload("res://assets/audio/ambience/pituacu_water_wind.ogg")
+	_ambience.volume_db = -20.0
+	add_child(_ambience)
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 	_show_video(0)
@@ -61,6 +66,9 @@ func _exit_tree() -> void:
 	if is_instance_valid(video):
 		video.stop()
 		video.stream = null
+	if is_instance_valid(_message_video):
+		_message_video.stop()
+		_message_video.stream = null
 	if get_tree() != null:
 		get_tree().paused = _was_paused
 
@@ -130,13 +138,13 @@ func _build_presentation() -> void:
 	canvas.add_child(advance)
 	UISkin.place(advance, Rect2(1394, 950, 318, 60))
 	advance.pressed.connect(request_advance)
-	var skip := Button.new()
-	skip.theme = UISkin.menu_theme()
-	UISkin.menu_icon(skip, UISkin.MENU_NEXT_ICON, 20)
-	skip.text = tr("skip")
-	canvas.add_child(skip)
-	UISkin.place(skip, Rect2(1640, 42, 205, 48))
-	skip.pressed.connect(finish)
+	_skip = Button.new()
+	_skip.theme = UISkin.menu_theme()
+	UISkin.menu_icon(_skip, UISkin.MENU_NEXT_ICON, 20)
+	_skip.text = tr("skip")
+	canvas.add_child(_skip)
+	UISkin.place(_skip, Rect2(1640, 42, 205, 48))
+	_skip.pressed.connect(finish)
 	_build_envelope()
 	shade = ColorRect.new()
 	shade.color = Color.BLACK
@@ -151,30 +159,66 @@ func _build_envelope() -> void:
 	_envelope.hide()
 	_envelope.pressed.connect(_open_envelope)
 
-	_letter = Button.new()
-	_letter.text = "Para você, meu filho\n\nVoltar à caminhada"
-	UISkin.paper_menu_command(_letter)
-	_letter.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_letter.add_theme_stylebox_override("normal", UISkin.paper_menu_panel())
-	_letter.add_theme_stylebox_override("hover", UISkin.paper_menu_panel())
-	_letter.add_theme_stylebox_override("pressed", UISkin.paper_menu_panel())
-	canvas.add_child(_letter)
-	UISkin.place(_letter, Rect2(690, 400, 540, 280))
-	_letter.hide()
-	_letter.pressed.connect(_close_envelope)
+	_message_overlay = ColorRect.new()
+	_message_overlay.color = Color(0, 0, 0, 0.75)
+	canvas.add_child(_message_overlay)
+	UISkin.place(_message_overlay, Rect2(Vector2.ZERO, SIZE))
+	_message_overlay.hide()
+
+	var panel := Panel.new()
+	panel.add_theme_stylebox_override("panel", UISkin.paper_menu_panel())
+	_message_overlay.add_child(panel)
+	UISkin.place(panel, Rect2(712, 42, 496, 996))
+
+	var title := Label.new()
+	title.text = "Para você, meu filho"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UISkin.menu_command_text(title, 28, Color("241c15"))
+	panel.add_child(title)
+	UISkin.place(title, Rect2(16, 12, 464, 40))
+
+	_message_video = VideoStreamPlayer.new()
+	_message_video.expand = true
+	_message_video.stream = MESSAGE_VIDEO
+	_message_video.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_message_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(_message_video)
+	UISkin.place(_message_video, Rect2(14, 58, 468, 832))
+	_message_video.finished.connect(_close_envelope)
+
+	_close_message = Button.new()
+	_close_message.text = "Voltar à caminhada"
+	UISkin.paper_menu_command(_close_message)
+	_close_message.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(_close_message)
+	UISkin.place(_close_message, Rect2(48, 916, 400, 56))
+	_close_message.pressed.connect(_close_envelope)
 
 func _open_envelope() -> void:
-	if _done or _transitioning or shot_index != 4:
+	if _done or _transitioning or shot_index != 4 or _message_overlay.visible:
 		return
 	video.paused = true
+	_set_cutscene_audio_paused(true)
 	_envelope.hide()
-	_letter.show()
-	_letter.grab_focus()
+	_skip.hide()
+	_message_overlay.show()
+	_close_message.grab_focus()
+	_message_video.play()
 
 func _close_envelope() -> void:
-	_letter.hide()
+	_message_video.stop()
+	_message_overlay.hide()
+	_skip.show()
 	_envelope.show()
+	_envelope.grab_focus()
+	_set_cutscene_audio_paused(false)
 	video.paused = false
+
+func _set_cutscene_audio_paused(paused: bool) -> void:
+	_ambience.process_mode = Node.PROCESS_MODE_DISABLED if paused else Node.PROCESS_MODE_INHERIT
+	var music: AudioStreamPlayer = AudioManager.music_players.get("Music")
+	if is_instance_valid(music) and music.stream == ENDING_MUSIC:
+		music.stream_paused = paused
 
 func _fit() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
@@ -193,7 +237,7 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.echo:
 		return
-	if _letter.visible:
+	if _message_overlay.visible:
 		if event.is_action_pressed(&"ui_cancel"):
 			get_viewport().set_input_as_handled()
 			_close_envelope()
@@ -289,6 +333,8 @@ func finish() -> void:
 	if _done:
 		return
 	_done = true
+	if _message_overlay.visible:
+		_close_envelope()
 	_stop_ending_music(0.6)
 	video.stop()
 	get_tree().paused = _was_paused

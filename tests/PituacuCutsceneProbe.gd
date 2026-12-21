@@ -88,10 +88,21 @@ func _run() -> void:
 	check(cutscene.video.stream_position > held_position, "final walking resumes")
 	await capture("video_final")
 	check(cutscene._envelope.visible, "envelope appears during final walking")
+	var walk_position := cutscene.video.stream_position
 	cutscene._envelope.pressed.emit()
-	check(cutscene._letter.visible and cutscene.video.paused, "opening envelope pauses the final walk")
-	cutscene._letter.pressed.emit()
-	check(not cutscene._letter.visible and not cutscene.video.paused, "closing letter resumes the same walk")
+	check(cutscene._message_overlay.visible and cutscene.video.paused, "opening envelope pauses the final walk")
+	check(cutscene._close_message.has_focus() and music.stream_paused, "message takes focus and pauses the score")
+	await get_tree().create_timer(0.5).timeout
+	check(cutscene._message_video.is_playing() and cutscene._message_video.stream_position > 0.0, "personal message plays automatically")
+	check(cutscene._message_video.get_video_texture().get_size() == Vector2(432, 768), "personal video keeps portrait orientation")
+	check(is_equal_approx(cutscene.video.stream_position, walk_position), "walking frame is held during the message")
+	cutscene._close_message.pressed.emit()
+	check(not cutscene._message_overlay.visible and not cutscene.video.paused, "closing message resumes the same walk")
+	check(not cutscene._message_video.is_playing() and not music.stream_paused, "message stops and score resumes")
+	cutscene._envelope.pressed.emit()
+	check(is_zero_approx(cutscene._message_video.stream_position), "reopening starts the message from the beginning")
+	cutscene._message_video.finished.emit()
+	check(not cutscene._message_overlay.visible and not cutscene.video.paused, "message completion also resumes the walk")
 	var finish_deadline := Time.get_ticks_msec() + 5000
 	while completed_count == 0 and Time.get_ticks_msec() < finish_deadline:
 		await get_tree().process_frame
